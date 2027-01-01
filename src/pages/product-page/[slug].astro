@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import { img, listProducts, type Raw } from '../../lib/wix';
 import { richText } from '../../lib/richtext';
 const p = (await listProducts()).find((x) => x.slug === Astro.params.slug);
-if (!p) return Astro.rewrite('/404');
+// Links to a product that is no longer sold still arrive somewhere useful.
+if (!p) return Astro.redirect('/talks', 302);
 const stock = p.inventory?.availabilityStatus !== 'OUT_OF_STOCK';
 const texts = ((p.modifiers ?? []) as Raw[]).filter((m) => m.modifierRenderType === 'FREE_TEXT');
 // Products with sizes, colours or other choices need a picker that isn't built yet.

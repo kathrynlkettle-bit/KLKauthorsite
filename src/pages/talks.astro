@@ -2,7 +2,7 @@
 // The Shop. Shops and praise come from Site links and Site quotes; signed copies and their prices from Wix Store Products.
 import Base from '../layouts/Base.astro';
 import ChoiceBar from '../components/ChoiceBar.astro';
-import { away, books as allBooks } from '../lib/books';
+import { away, books as allBooks, ownCopies } from '../lib/books';
 import { links, quotes, words } from '../lib/content';
 import { img, listProducts, type Raw } from '../lib/wix';
 const w = await words('shop');
@@ -12,41 +12,29 @@ const productAt = (href?: string) => products.find((p) => href?.endsWith(`/produ
 const books = await Promise.all((await allBooks()).map(async (b) => ({
   ...b,
   stores: await links(`Buy ${b.title}`),
-  own: await links(`Buy from me: ${b.title}`),
+  own: (await ownCopies(b.title)).map((l) => ({ ...l, product: productAt(l.href) })),
   praise: await quotes(b.title),
 })));
-const own = books.flatMap((b) => b.own.map((l) => ({ ...l, product: productAt(l.href) })));
 // The lead is the first copy anyone can buy outright: in stock, with nothing to fill in.
-const lead = own.find(({ product: p }) => p && p.inventory?.availabilityStatus !== 'OUT_OF_STOCK' && !(p.modifiers ?? []).length && !(p.options ?? []).length);
-const others = own.filter((o) => o !== lead);
+const lead = books.flatMap((b) => b.own).find(({ product: p }) => p && p.inventory?.availabilityStatus !== 'OUT_OF_STOCK' && !(p.modifiers ?? []).length && !(p.options ?? []).length);
 const price = (p?: Raw) => p?.actualPriceRange?.minValue?.formattedAmount;
 ---
 <Base title="Shop" image="/images/the-boy-i-am-cover.jpg" bar>
   <section class="top"><h1 class="display" set:html={w('title')} /></section>
 
-  {own.length > 0 && (
+  {lead?.product && (
     <section class="mine">
       <div class="wide">
-        {lead?.product && (
-          <>
-            <a class="pic" href={lead.href} tabindex="-1" aria-hidden="true"><img src={img(lead.product.media?.main?.image?.url, 520)} alt="" width="260" height="399" /></a>
-            <div>
-              <h2 class="display"><a href={lead.href}>{lead.product.name}</a></h2>
-              <p class="price">{price(lead.product)}</p>
-              <div class="about" set:html={lead.product.plainDescription} />
-              <form method="post" action="/api/basket">
-                <input type="hidden" name="action" value="add" /><input type="hidden" name="product" value={lead.product.id} />
-                <button class="go">Add to Cart</button>
-              </form>
-            </div>
-          </>
-        )}
-        {others.length > 0 && (
-          <div class="others">
-            {lead && <p set:html={w('dedicated')} />}
-            <ul>{others.map((o) => <li><a href={o.href}>{o.label}</a> {price(o.product)}</li>)}</ul>
-          </div>
-        )}
+        <a class="pic" href={lead.href} tabindex="-1" aria-hidden="true"><img src={img(lead.product.media?.main?.image?.url, 520)} alt="" width="260" height="399" /></a>
+        <div>
+          <h2 class="display"><a href={lead.href}>{lead.product.name}</a></h2>
+          <p class="price">{price(lead.product)}</p>
+          <div class="about" set:html={lead.product.plainDescription} />
+          <form method="post" action="/api/basket">
+            <input type="hidden" name="action" value="add" /><input type="hidden" name="product" value={lead.product.id} />
+            <button class="go">Add to Cart</button>
+          </form>
+        </div>
       </div>
     </section>
   )}
@@ -59,6 +47,9 @@ const price = (p?: Raw) => p?.actualPriceRange?.minValue?.formattedAmount;
           <div>
             <h2 class="display">{b.title}</h2>
             <ul class="stores">{b.stores.map((s) => <li><a href={s.href} {...away(s.href)}>{s.label}</a></li>)}</ul>
+            {b.own.some((o) => o !== lead) && (
+              <p class="own"><Fragment set:html={w('dedicated')} /> {b.own.filter((o) => o !== lead).map((o) => <span><a href={o.href}>{o.label}</a> {price(o.product)}</span>)}</p>
+            )}
             {b.praise[0] && <figure><blockquote>{b.praise[0].quote}</blockquote><figcaption>{b.praise[0].who}</figcaption></figure>}
           </div>
         </div>
@@ -86,8 +77,6 @@ const price = (p?: Raw) => p?.actualPriceRange?.minValue?.formattedAmount;
   .about { max-width: 60ch; }
   .go { display: inline-flex; align-items: center; min-height: 48px; margin-top: 24px; padding: 8px 26px; border: 0; background: #000; color: #fff; font-weight: 600; cursor: pointer; }
   .go:hover { background: var(--deep-teal); }
-  .others { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; padding-top: 20px; border-top: 2px solid; }
-  .others a { display: inline-block; padding: 9px 0; font-weight: 600; }
   .mine :focus-visible { outline-color: #000; }
 
   .band { padding: 72px 0; color: #fff; }
@@ -99,6 +88,7 @@ const price = (p?: Raw) => p?.actualPriceRange?.minValue?.formattedAmount;
   .stores a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 22px; background: #fff; color: #000; font-weight: 600; text-decoration: none; }
   .stores a:hover { text-decoration: underline; }
   .band :focus-visible { outline-color: #fff; }
+  .own { margin-top: 18px; } .own span { display: inline-block; margin-left: 8px; } .own a { font-weight: 600; }
   .band figure { margin-top: 36px; max-width: 58ch; }
   .band blockquote { font-size: 24px; line-height: 1.4; margin-bottom: 8px; }
   .praise { columns: 2; column-gap: 64px; padding-block: 56px 40px; }

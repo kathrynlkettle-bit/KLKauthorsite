@@ -1489,7 +1489,7 @@
     {
       "key": "shop.dedicated",
       "page": "Shop",
-      "what": "Line before the other copies sold here",
+      "what": "Line before the copies that need an event code",
       "text": "Came to an event and missed out? You can order with your event code.",
       "order": 20
     }
