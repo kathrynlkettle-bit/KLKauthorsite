@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { listCategories, listEvents, listPosts, listProducts, SHOP_CATEGORIES } from '../lib/wix';
-const pages = ['', 'for-schools', 'for-schools/learning-from-you', 'for-festivals', 'feedback', 'free-cadbook-draw', 'for-writers', 'talks', 'event-support', 'blog', 'services-4', 'calendar', 'contact-8', 'pricing-plans/plans-pricing'];
+const pages = ['', 'for-schools', 'for-festivals', 'feedback', 'free-cadbook-draw', 'for-writers', 'talks', 'blog', 'services-4', 'calendar', 'contact-8', 'pricing-plans/plans-pricing'];
 
 export const GET: APIRoute = async ({ site }) => {
   const [posts, categories, events, products] = await Promise.all([listPosts(), listCategories(), listEvents(), listProducts()]);

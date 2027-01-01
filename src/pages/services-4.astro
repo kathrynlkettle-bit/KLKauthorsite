@@ -46,10 +46,12 @@ const sessions = talks.filter((t) => !t.price);
     <div class="wide">
       <div>
         <h2 class="display" set:html={w('form.title')} />
-        <div class="help">
-          <p set:html={w('help')} />
-          <a href={w.link('help.button')} set:html={w('help.button')} />
-        </div>
+        {w.plain('help') && (
+          <div class="help">
+            <p set:html={w('help')} />
+            {w.plain('help.button') && <a href={w.link('help.button')} set:html={w('help.button')} />}
+          </div>
+        )}
       </div>
       <div class="form"><WixForm id={FORMS.enquiry} /></div>
     </div>
