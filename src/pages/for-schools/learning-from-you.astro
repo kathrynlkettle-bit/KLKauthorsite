@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import WixForm from '../../components/WixForm.astro';
+import { FORMS } from '../../lib/wix';
+import { words } from '../../lib/content';
+const w = await words('learning');
+---
+<Base title="Learning from you">
+  <section class="top">
+    <div class="wrap">
+      <h1 set:html={w('title')} />
+      <p set:html={w('intro')} />
+    </div>
+  </section>
+  <section class="form"><WixForm id={FORMS.learning} labels="var(--blue)" choices="var(--coral)" buttonWidth="346px" /></section>
+</Base>
+<style>
+  .top { background: var(--ink); color: #fff; }
+  .top .wrap { display: grid; grid-template-columns: 330px 450px; gap: 120px; padding: 42px 0 60px 8px; min-height: 354px; }
+  h1 { line-height: 1.2; }
+  .top p { font-size: 16px; line-height: 28.8px; margin-top: 49px; }
+  .form { width: 716px; max-width: calc(100% - 40px); margin: 0 auto; padding: 52px 0 12px; }
+  @media (max-width: 960px) { .top .wrap { grid-template-columns: 1fr; gap: 0; padding: 32px 0; min-height: 0; } .top p { margin-top: 20px; } }
+</style>

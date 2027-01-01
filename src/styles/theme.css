@@ -1,22 +1,105 @@
-/* Colours come from the live Wix theme. Futura LT is licensed to Wix, so Jost stands in for it. */
+/* Colours and sizes come from the old Wix site. Its Futura and Avenir were licensed through
+   Wix, so Jost and Nunito Sans stand in. To change a colour or font everywhere, change it here. */
 :root {
-  --ink: rgb(13 1 3); --heading: rgb(22 0 7); --grey: rgb(195 192 192); --navy: rgb(4 19 44);
-  --teal: rgb(0 167 193); --pink: rgb(207 61 131); --gold: rgb(233 195 76); --charcoal: rgb(74 65 66);
-  --body-font: 'Jost', Futura, 'Century Gothic', sans-serif; --display-font: 'Anton', Impact, sans-serif;
+  --ink: rgb(13 1 3); --heading: rgb(22 0 7); --grey: rgb(195 192 192); --charcoal: rgb(74 65 66);
+  --navy: rgb(4 19 44); --blue: rgb(0 99 148); --teal: rgb(0 167 193); --deep-teal: rgb(7 65 81);
+  --pink: rgb(207 61 131); --gold: rgb(233 195 76); --yellow: rgb(251 222 10);
+  --red: rgb(255 64 64); --dark-red: rgb(223 49 49); --coral: rgb(255 67 92);
+  --body-font: 'Jost Variable', Futura, 'Century Gothic', sans-serif;
+  --display-font: Anton, Impact, sans-serif;
+  --small-font: 'Nunito Sans Variable', Avenir, 'Segoe UI', sans-serif;
+  --plain-font: Helvetica, Arial, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; color: var(--ink); font: 18px/1.75 var(--body-font); }
-img { max-width: 100%; height: auto; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: #fff; font: 18px/1.75 var(--body-font); overflow-wrap: break-word; }
+img, video { max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+h1, h2, h3 { font-weight: 400; line-height: 1.33; color: inherit; }
+h1, .h1 { font-size: 56px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 .wrap { width: min(980px, 100% - 40px); margin-inline: auto; }
-.site-header { background: #000; color: #fff; text-align: center; padding-bottom: 32px; }
-.wordmark { margin: 0; font: bold clamp(48px, 14.7vw, 188px)/1.2 var(--display-font); letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
-.wordmark a { color: inherit; text-decoration: none; }
-.tagline { border-top: 1px solid var(--teal); margin-block: 0; padding-top: 16px; font-size: 20px; letter-spacing: .03em; }
-.site-nav ul { list-style: none; margin: 0; padding: 0; }
-.site-nav > ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
-.site-nav li { position: relative; }
-.site-nav a { color: var(--teal); font-size: 14px; text-decoration: none; }
-.site-nav a[aria-current] { color: #ff7a00; }
-.site-nav li ul { display: none; position: absolute; z-index: 2; left: 50%; translate: -50% 0; background: #000; padding: 8px 16px; white-space: nowrap; }
-.site-nav li:is(:hover, :focus-within) ul { display: block; }
-.site-footer { text-align: center; font-size: 14px; padding: 48px 0; }
+.display { font-family: var(--display-font); }
+.stack > * + * { margin-top: 1.75em; }
+.skip { position: absolute; left: -999px; z-index: 9; background: #fff; padding: 8px 16px; }
+.skip:focus { left: 8px; top: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 4px 20px; border: 0; cursor: pointer; text-align: center; text-decoration: none; color: #fff; font: 14px/1.4 var(--small-font); }
+.btn:hover { filter: brightness(1.15); }
+.btn.teal { background: var(--teal); font: 21px/1.2 var(--display-font); }
+.btn.navy { background: var(--navy); }
+.btn.red { background: var(--red); font: 15px/1.9 var(--body-font); }
+.btn.caps { background: var(--deep-teal); font: 700 13px/1.15 var(--small-font); letter-spacing: 2.6px; text-transform: uppercase; }
+
+/* Header */
+.site-header { position: relative; height: 373px; background: rgb(6 8 0); color: #fff; text-align: center; }
+.wordmark { position: absolute; inset: 0 0 auto; height: 232px; overflow: hidden; isolation: isolate; background: #777; font: 700 183px/1 var(--display-font); letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
+.wordmark video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* White letters on black, multiplied over the film: it only shows through the letters. */
+.wordmark a { position: absolute; inset: 0; display: grid; place-content: center; padding: 0 0 24px .13em; background: rgb(6 8 0); color: #fff; text-decoration: none; mix-blend-mode: multiply; text-shadow: 0 0 14px rgb(150 150 150 / .8); }
+.wordmark::after { content: ''; position: absolute; inset: 0; background: rgb(61 155 233 / .46); mix-blend-mode: multiply; pointer-events: none; }
+.tagline { position: absolute; top: 243px; left: 50%; width: min(940px, 100% - 40px); translate: -50% 0; border-top: 1px solid rgb(0 167 193 / .85); padding-top: 18px; font-size: 20px; letter-spacing: .03em; }
+.menu { position: absolute; inset: 305px 0 auto; }
+.menu summary { display: none; }
+.menu ul { list-style: none; padding: 0; }
+.menu nav > ul { display: flex; justify-content: center; }
+.menu li { position: relative; }
+.menu a { display: block; padding: 4px 9px; color: var(--teal); font-size: 14px; line-height: 1.5; text-decoration: none; }
+.menu a:hover, .menu a[aria-current] { color: rgb(236 106 10); }
+.menu li ul { display: none; position: absolute; z-index: 5; left: 50%; translate: -50% 0; background: rgb(6 8 0); padding: 8px; white-space: nowrap; }
+.menu li:is(:hover, :focus-within) > ul { display: block; }
+.basket { position: absolute; z-index: 3; top: 343px; left: calc(50% + 455px); width: 30px; color: var(--teal); line-height: 0; }
+.basket span { position: absolute; inset: 24px 0 auto; text-align: center; color: #fff; font: 14px/1 var(--plain-font); }
+
+/* Footer and the "Get in touch" button */
+.site-footer { height: 198px; padding-top: 79px; text-align: center; font: 300 14px/1.8 var(--plain-font); background: #fff; }
+.site-footer ul { display: flex; justify-content: center; gap: 10px; list-style: none; padding: 0; margin: 0 0 42px -60px; line-height: 0; }
+.touch { position: fixed; z-index: 4; right: 10px; bottom: 10px; display: grid; place-content: center; width: 143px; height: 56px; border-radius: 40px; background: var(--navy); color: var(--grey); font-size: 16px; text-decoration: none; }
+
+/* Blog posts and other long text from Wix */
+.rich { line-height: 1.5; }
+.rich :is(h2, h3, h4) { font-size: 28px; margin: 28px 0 12px; line-height: 1.33; }
+.rich h3 { font-size: 24px; } .rich h4 { font-size: 20px; }
+.rich :is(figure, video, .embed, .gallery) { display: block; margin: 28px 0; }
+.rich figure img, .rich video { display: block; width: 100%; }
+.rich figcaption { text-align: center; font-size: 14px; }
+.rich .embed { aspect-ratio: 16/9; }
+.rich .embed iframe { width: 100%; height: 100%; border: 0; }
+.rich .gallery { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.rich blockquote { border-left: 3px solid var(--ink); padding-left: 18px; margin: 18px 0; font-size: 20px; }
+.rich hr { border: 0; border-top: 1px solid rgb(13 1 3 / .2); margin: 28px 0; }
+
+@media (max-width: 1240px) { .basket { left: auto; right: 16px; } .wordmark { font-size: 14.3vw; } }
+@media (max-width: 750px) {
+  h1, .h1 { font-size: 34px; }
+  .site-header { height: 222px; }
+  .wordmark { height: 92px; }
+  .wordmark a { padding-bottom: 0; }
+  .tagline { top: 100px; border-top: 0; border-bottom: 1px solid rgb(0 167 193 / .85); padding: 0 16px 6px; text-align: left; }
+  .basket { top: 152px; left: 34px; right: auto; width: 38px; }
+  .basket span { top: 28px; font-size: 18px; }
+  .menu { inset: 152px 0 auto; z-index: 6; }
+  .menu summary { display: grid; place-content: center; width: 44px; height: 44px; margin: 4px 20px 0 auto; list-style: none; cursor: pointer; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu summary span { display: block; width: 28px; height: 20px; border-block: 2px solid #fff; background: linear-gradient(#fff, #fff) center/100% 2px no-repeat; }
+  .menu nav { background: rgb(6 8 0); padding: 12px 0 24px; margin-top: 22px; }
+  .menu nav > ul { display: block; }
+  .menu a { font-size: 18px; padding: 8px; }
+  .menu li ul { display: block; position: static; translate: none; padding: 0; }
+  .menu li li a { font-size: 15px; padding: 4px; }
+  .touch { width: auto; height: 44px; padding: 0 18px; }
+}
+.sent { grid-column: 1 / -1; text-align: center; color: var(--blue); padding: 24px; line-height: 1.5; outline: 0; }
+
+/* The two thank-you pages */
+.thanks { display: grid; grid-template-columns: 302px 594px; gap: 71px; justify-content: center; align-items: start; padding: 34px 20px 42px; margin-right: 76px; min-height: 383px; }
+.thanks h1 { font-size: 38px; margin-top: 38px; }
+.band { background: var(--grey); }
+@media (max-width: 960px) { .thanks { grid-template-columns: 1fr; gap: 32px; margin: 0; } .thanks h1 { font-size: 32px; margin-top: 0; } }
+
+/* Hidden note for AI agents (see Site pages in the Wix CMS) */
+.ai-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

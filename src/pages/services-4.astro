@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import TalkCards from '../components/TalkCards.astro';
+import WixForm from '../components/WixForm.astro';
+import { FORMS } from '../lib/wix';
+import { words } from '../lib/content';
+const w = await words('services');
+---
+<Base title="Talks, Workshops, More">
+  <section class="top">
+    <div>
+      <h1 set:html={w('title')} />
+      <div class="row"><p set:html={w('intro')} /><a class="btn teal" href={w.link('book')} set:html={w('book')} /></div>
+      <div class="row"><p set:html={w('help')} /><a class="btn teal" href={w.link('help.button')} set:html={w('help.button')} /></div>
+    </div>
+  </section>
+  <TalkCards group="Schools & Festivals" />
+  <section class="book" id="book">
+    <div><h2 set:html={w('form.title')} /><div class="box"><WixForm id={FORMS.enquiry} /></div></div>
+  </section>
+</Base>
+<style>
+  .top { background: var(--pink); }
+  .top > div { width: 1200px; max-width: 100%; margin: 0 auto; background: #fff; padding: 80px 100px 32px 132px; }
+  h1 { margin-bottom: 40px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 40px; margin-bottom: 29px; }
+  .row p { width: 715px; font-size: 16px; line-height: 28.8px; }
+  .row .btn { width: 171px; height: 48px; flex: none; }
+  .book { background: var(--gold); padding: 14px 0 54px; }
+  .book > div { width: 930px; max-width: calc(100% - 40px); margin: 0 auto; }
+  .book h2 { font-size: 88px; line-height: 1.33; color: var(--heading); margin-bottom: 18px; margin-left: -8px; }
+  .box { width: 914px; max-width: 100%; background: #fff; padding: 24px; }
+  @media (max-width: 960px) { .top > div { padding: 32px 24px; } .row { display: block; } .row p { width: auto; font-size: 18px; line-height: 1.9; } .row .btn { margin: 20px auto 0; display: flex; } .book h2 { font-size: 40px; margin-left: 0; } }
+</style>

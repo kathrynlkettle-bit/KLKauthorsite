@@ -1,0 +1,45 @@
+// Sends a visitor's answers to a Wix Forms form, so they land in the Wix dashboard.
+import { getForm, wixFetch, type Raw } from './wix';
+
+const SUBMISSIONS = '/form-submission-service/v4/submissions';
+export const inputOf = (field: Raw) => field.inputOptions as Raw | undefined;
+export const componentOf = (input: Raw): Raw =>
+  input.stringOptions ?? input.arrayOptions ?? input.booleanOptions ?? input.numberOptions ?? input.wixFileOptions ?? {};
+/** The label, choices and help text, whatever the field type. */
+export const settingsOf = (input: Raw): Raw => {
+  const c = componentOf(input);
+  const key = Object.keys(c).find((k) => k.endsWith('Options') && c[k]?.label !== undefined);
+  return key ? c[key] : {};
+};
+
+async function upload(formId: string, file: File) {
+  const fileType = file.type || 'application/octet-stream';
+  const { uploadUrl } = await wixFetch('POST', `${SUBMISSIONS}/media-upload-url`, { formId, filename: file.name, mimeType: fileType });
+  const put = await fetch(`${uploadUrl}?filename=${encodeURIComponent(file.name)}`, { method: 'PUT', headers: { 'Content-Type': fileType }, body: file });
+  if (!put.ok) throw new Error(`Upload failed: ${put.status}`);
+  const done = ((await put.json().catch(() => ({}))) as Raw).file ?? {};
+  return { fileId: String(done.id ?? 'uploaded'), displayName: String(done.displayName ?? file.name), fileType, ...(done.url ? { url: done.url } : {}) };
+}
+
+export async function submitForm(formId: string, data: FormData): Promise<Raw> {
+  const form = await getForm(formId);
+  if (form.enabled === false) throw new Error('This form is closed');
+  const submissions: Raw = {};
+  for (const field of form.formFields as Raw[]) {
+    const input = inputOf(field);
+    if (!input || field.hidden) continue;
+    const values = data.getAll(input.target);
+    if (input.inputType === 'WIX_FILE') {
+      const files = values.filter((v): v is File => v instanceof File && v.size > 0);
+      if (files.length) submissions[input.target] = await Promise.all(files.map((f) => upload(formId, f)));
+      continue;
+    }
+    const words = values.map((v) => String(v).trim()).filter(Boolean);
+    if (!words.length) continue;
+    submissions[input.target] = input.inputType === 'ARRAY' ? words
+      : input.inputType === 'BOOLEAN' ? true
+      : input.inputType === 'NUMBER' ? Number(words[0]) : words[0];
+  }
+  await wixFetch('POST', SUBMISSIONS, { submission: { formId, submissions } });
+  return form;
+}

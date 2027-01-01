@@ -1,0 +1,94 @@
+---
+// Draws a form that is managed in the Wix dashboard (Forms). Change its questions there;
+// change how it looks here. Answers go back to the Wix dashboard.
+import { getForm, type Raw } from '../lib/wix';
+import { componentOf, inputOf, settingsOf } from '../lib/forms';
+import { plainText, richText } from '../lib/richtext';
+interface Props { id: string; next?: string; labels?: string; choices?: string; buttonWidth?: string }
+const { id, next, labels = 'var(--ink)', choices = 'var(--ink)', buttonWidth } = Astro.props;
+const form = await getForm(id);
+const fields = new Map<string, Raw>((form.formFields as Raw[]).map((f) => [f.id, f]));
+const rows = ((form.steps ?? []) as Raw[]).flatMap((s, step) => ((s.layout?.large?.items ?? []) as Raw[]).map((i) => ({ ...i, step, row: i.row ?? 0, column: i.column ?? 0, field: fields.get(i.fieldId) })))
+  .filter((i) => i.field && !i.field.hidden)
+  .sort((a, b) => a.step - b.step || a.row - b.row || a.column - b.column) as Raw[];
+const closed = form.enabled === false;
+const sent = Astro.url.searchParams.get('sent') === id;
+const problem = Astro.url.searchParams.get('problem') === id;
+const thanks = plainText(form.submitSettings?.thankYouMessageOptions?.richContent) || 'Thanks, we received your submission.';
+const closedText = plainText(form.disabledFormMessage?.richContent ?? form.disabledFormMessage) || 'Sorry, this form is now closed.';
+const auto: Raw = { CONTACTS_FIRST_NAME: 'given-name', CONTACTS_LAST_NAME: 'family-name', CONTACTS_EMAIL: 'email', CONTACTS_PHONE: 'tel', CONTACTS_ADDRESS: 'street-address' };
+---
+{closed ? <p class="closed">{closedText}</p> : sent ? <p class="thanks" id={`form-${id}`} role="status">{thanks}</p> : (
+  <form class="wix-form" id={`form-${id}`} method="post" action="/api/form" enctype="multipart/form-data" data-thanks={thanks} style={`--label:${labels};--choice:${choices};--button:${buttonWidth ?? 'auto'}`}>
+    <input type="hidden" name="_form" value={id} />
+    <input type="hidden" name="_back" value={Astro.url.pathname} />
+    {next && <input type="hidden" name="_next" value={next} />}
+    <p class="trap" aria-hidden="true"><label>Leave this empty <input name="_website" tabindex="-1" autocomplete="off" /></label></p>
+    {rows.map(({ field, column, width }) => {
+      const span = `grid-column:${column + 1}/span ${width ?? 12}`;
+      const input = inputOf(field);
+      if (!input) {
+        const d = field.displayOptions ?? {};
+        if (d.pageNavigationOptions) return <button class="btn navy" style={span} type="submit">{d.pageNavigationOptions.submitText ?? 'Submit'}</button>;
+        return <div class="note" style={span} set:html={richText(d.richContentOptions?.richContent)} />;
+      }
+      const s = settingsOf(input), c = componentOf(input), name = input.target, key = `${id.slice(0, 4)}-${name}`;
+      const label = plainText(s.label), required = !!input.required, kind = c.componentType;
+      const help = plainText(s.description);
+      const v = c.validation ?? {};
+      const star = required && <span aria-hidden="true">*</span>;
+      const options = (s.options ?? []) as Raw[];
+      if (kind === 'CHECKBOX') return <label class="tick" style={span}><input type="checkbox" name={name} value="true" required={required} checked={s.checked} /><span>{label} {star}</span></label>;
+      if (kind === 'CHECKBOX_GROUP' || kind === 'RADIO_GROUP') {
+        const type = kind === 'RADIO_GROUP' ? 'radio' : 'checkbox';
+        return (
+          <fieldset style={span} data-need-one={required && type === 'checkbox' ? '' : undefined}>
+            <legend>{label} {star}</legend>
+            <div class="choices" style={`--cols:${s.numberOfColumns === 'THREE' ? 3 : s.numberOfColumns === 'TWO' ? 2 : 1}`}>
+              {options.map((o) => <label class="tick"><input type={type} name={name} value={o.value} required={required && type === 'radio'} checked={o.default} /><span>{o.label}</span></label>)}
+              {s.customOption && <label class="tick"><input type={type} name={name} value="Other" required={required && type === 'radio'} /><span>{plainText(s.customOption.label) || 'Other'}</span></label>}
+            </div>
+          </fieldset>
+        );
+      }
+      const common = { id: key, name, required, placeholder: s.placeholder || undefined, autocomplete: auto[field.identifier], maxlength: v.maxLength };
+      return (
+        <div class="field" style={span}>
+          <label for={key}>{label} {star}</label>
+          {kind === 'DROPDOWN' ? <select id={key} name={name} required={required}><option value="">{s.placeholder ?? ''}</option>{options.map((o) => <option value={o.value}>{o.label}</option>)}</select>
+            : field.identifier === 'TEXT_AREA' ? <textarea {...common} rows="3"></textarea>
+            : kind === 'FILE_UPLOAD' ? <input id={key} name={name} type="file" required={required} multiple={(v.fileLimit ?? 1) > 1} />
+            : <input {...common} type={v.format === 'EMAIL' ? 'email' : v.format === 'PHONE' ? 'tel' : v.format === 'DATE' ? 'date' : v.format === 'URL' ? 'url' : input.inputType === 'NUMBER' ? 'number' : 'text'} />}
+          {help && <small>{help}</small>}
+        </div>
+      );
+    })}
+    <p class="status" role="status">{problem && 'Sorry, that didn’t send. Please check your answers and try again.'}</p>
+  </form>
+)}
+<style>
+  .wix-form { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; font-size: 14px; line-height: 1.4; }
+  .wix-form :global(.note) { font-size: 18px; line-height: 1.5; }
+  .wix-form :global(.note h2) { font-size: 22px; }
+  .field > label, legend { display: block; padding: 0; margin-bottom: 8px; color: var(--label); }
+  input:not([type=checkbox], [type=radio], [type=hidden]), select, textarea { display: block; width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--label) 60%, transparent); border-radius: 0; background: #fff; color: var(--ink); font-size: 16px; }
+  textarea { min-height: 92px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .choices { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 12px; }
+  .tick { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 24px; color: var(--choice); }
+  .tick input { flex: none; width: 16px; height: 16px; margin: 4px 0; }
+  .btn { font: 16px/1.2 var(--body-font); min-height: 41px; width: var(--button); }
+  small { display: block; margin-top: 8px; color: var(--charcoal); font-size: 14px; }
+  .trap { position: absolute; left: -9999px; }
+  .status { grid-column: 1 / -1; color: var(--dark-red); font-size: 16px; }
+  .status:empty { display: none; }
+  .thanks, .closed { text-align: center; color: var(--blue); padding: 24px; line-height: 1.5; }
+  @media (max-width: 750px) {
+    .wix-form > * { grid-column: 1 / -1 !important; }
+    .choices { grid-template-columns: 1fr; }
+  }
+</style>
+<script>
+  import { sendForms } from '../lib/send-form';
+  sendForms();
+</script>

@@ -8,15 +8,20 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "check": "astro check"
+    "check": "astro check",
+    "deploy": "cf deploy --prebuilt"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.1",
+    "@fontsource-variable/jost": "^6.0.2",
+    "@fontsource-variable/nunito-sans": "^6.0.2",
+    "@fontsource/anton": "^6.0.3",
     "astro": "^7.5.8",
     "wrangler": "^4.177.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "cf": "^1.4.0",
     "typescript": "^5.9.3"
   }
 }

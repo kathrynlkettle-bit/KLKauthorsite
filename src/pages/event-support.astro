@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import { words, links } from '../lib/content';
+const boxes = (part: string) => [1, 2, 3].map((n) => ({
+  title: w(`${part}.${n}.title`), text: w.paras(`${part}.${n}.text`), button: w(`${part}.${n}.button`), href: w.link(`${part}.${n}.button`),
+}));
+
+const headshots = ['headshot-1', 'headshot-2', 'headshot-3', 'headshot-4'];
+const covers = [['control-alter-delete-cover', 'Control Alter Delete cover'], ['the-boy-i-am-square', 'The Boy I Am cover'], ['jude-cover', 'Jestem Jude. Zniewolony cover'], ['banner-1', 'The Boy I Am banner'], ['banner-2', 'The Boy I Am wide banner']];
+const useful = await links('Event support useful links');
+const w = await words('support');
+---
+<Base title="Event Support" description="Information, links, documents and help for teachers, librarians, booksellers, book groups and organisers of events through klkettle.com">
+  <section class="hello">
+    <h1 set:html={w('title')} />
+    <p set:html={w('intro')} />
+  </section>
+  {[{ title: w('before.title'), list: boxes('before'), side: 'var(--blue)' }, { title: w('after.title'), list: boxes('after'), side: 'var(--navy)' }].map((part) => (
+    <section class="part" style={`background:${part.side}`}>
+      <div>
+        <h2 class="display" set:html={part.title} />
+        <ul>{part.list.map((i) => <li><h3 set:html={i.title} />{i.text.map((t) => <p set:html={t} />)}<a class="btn teal" href={i.href} download={i.href?.endsWith('.zip') ? 'KLKettle press pack.zip' : undefined} set:html={i.button} /></li>)}</ul>
+      </div>
+    </section>
+  ))}
+  <section class="half bio">
+    <div class="left"><h2 class="h1" set:html={w('bio.title')} /><a class="btn caps" href="/_files/ugd/e9101d_b1640f952f8e495496228ad4ea0b2037.docx" download="KLKettle Bio.docx">Download<span class="sr"> author bio</span></a></div>
+    <div class="right stack">
+      <h3 set:html={w('bio.subtitle')} />
+      {w.paras('bio.text').map((p) => <p set:html={p} />)}
+    </div>
+  </section>
+  <section class="half promo">
+    <div class="pics">
+      <h2 set:html={w('headshots')} />
+      <ul>{headshots.map((h, i) => <li><a href={`/images/${h}.jpg`} target="_blank"><img src={`/images/${h}.jpg`} alt={`K.L. Kettle headshot ${i + 1}`} loading="lazy" /></a></li>)}</ul>
+      <h2 set:html={w('covers')} />
+      <ul>{covers.map(([file, alt]) => <li><a href={`/images/${file}.jpg`} target="_blank"><img src={`/images/${file}.jpg`} alt={alt} loading="lazy" /></a></li>)}</ul>
+    </div>
+    <div class="left all"><h2 class="h1" set:html={w('promo')} /><a class="btn caps" href="/_files/archives/e9101d_89dc2aebdf30449ab1f22aa36d1128fd.zip" download="KLKettle Promo images package.zip">Download all</a></div>
+  </section>
+  <section class="links">
+    <h2 class="h1"><Fragment set:html={w('links.title')} /><br /><br /><em set:html={w('links.subtitle')} /></h2>
+    <ul>{useful.map(({ label: name, href }) => <li><a href={href} target="_blank" rel="noopener">{name}</a></li>)}</ul>
+  </section>
+</Base>
+<style>
+  ul { list-style: none; padding: 0; }
+  .hello { width: 1120px; max-width: 100%; margin: 40px auto; padding: 80px 20px 66px; min-height: 325px; background: var(--blue); color: #fff; text-align: center; }
+  .hello h1 { color: var(--yellow); margin-bottom: 41px; } .hello p { max-width: 580px; margin: 0 auto; }
+  .part > div { width: 1120px; max-width: 100%; margin: 0 auto; background: #fff; padding: 80px 80px 38px; text-align: center; }
+  .part h2 { font-size: 38px; line-height: 56px; color: var(--coral); margin-bottom: 50px; }
+  .part ul { display: grid; grid-template-columns: repeat(3, 220px); gap: 116px; justify-content: center; padding-bottom: 127px; border-bottom: 1px solid var(--gold); }
+  .part li { display: flex; flex-direction: column; align-items: center; }
+  .part h3 { font-size: 20px; font-style: italic; font-weight: 600; line-height: 27px; color: var(--navy); margin-bottom: 21px; white-space: nowrap; }
+  .part p { font-size: 16px; line-height: 28.8px; color: var(--teal); margin-bottom: 28px; }
+  .part .btn { width: 142px; margin-top: 20px; padding-inline: 4px; }
+  .part:nth-of-type(3) .btn { margin-top: auto; }
+  .half { display: grid; grid-template-columns: 1fr 1fr; }
+  .left { background: var(--coral); color: #fff; padding: 90px 98px; }
+  .left h2 { max-width: 300px; } .left h2::after { content: ''; display: block; width: 28px; border-top: 1px solid currentColor; margin: 32px 0 50px; }
+  .left .btn { min-width: 144px; }
+  .all { background: var(--teal); }
+  .right { padding: 76px 20px 40px 58px; } .right > * { max-width: 407px; }
+  .right h3 { font-size: 20px; font-style: italic; color: var(--grey); margin-bottom: 46px; }
+  .pics { padding: 84px 10px 200px max(20px, calc(50% - 266px)); }
+  .pics h2 { font-size: 50px; line-height: 67px; margin-bottom: 18px; color: var(--heading); }
+  .pics ul { display: grid; grid-template-columns: repeat(3, 183px); gap: 10px; margin-bottom: 14px; }
+  .pics img { display: block; width: 183px; height: 183px; object-fit: cover; }
+  .links { background: var(--navy); color: var(--gold); display: grid; grid-template-columns: 250px 440px; gap: 256px; min-height: 530px; padding: 75px 20px 75px 72px; }
+  .links h2 { line-height: 67px; }
+  .links li { font-size: 20px; line-height: 27.6px; color: var(--grey); font-style: italic; margin: 4px 0 38px; }
+  @media (max-width: 1100px) { .part ul { gap: 48px; } .links { gap: 48px; } .pics ul { grid-template-columns: repeat(auto-fill, 150px); } .pics img { width: 150px; height: 150px; } }
+  @media (max-width: 800px) {
+    .hello { margin: 0; padding: 40px 20px; } .part > div { padding: 40px 20px; } .part ul { grid-template-columns: minmax(0, 300px); padding-bottom: 48px; }
+    .half, .links { grid-template-columns: 1fr; } .left, .right, .pics, .links { padding: 40px 24px; } .pics { padding-bottom: 40px; } .pics h2 { font-size: 32px; line-height: 1.3; } .links h2 { line-height: 1.2; }
+  }
+</style>

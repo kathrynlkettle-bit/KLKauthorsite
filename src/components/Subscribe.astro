@@ -1,0 +1,42 @@
+---
+// The mailing list box. Sign-ups go to the "Subscription" form in the Wix dashboard.
+import { FORMS } from '../lib/wix';
+import { words } from '../lib/content';
+interface Props { full?: boolean }
+const { full } = Astro.props;
+const problem = Astro.url.searchParams.get('problem') === FORMS.subscribe;
+const w = await words('subscribe');
+---
+<form class:list={['subscribe', { full }]} id={`form-${FORMS.subscribe}`} method="post" action="/api/form">
+  <h2 set:html={w('title')} />
+  <input type="hidden" name="_form" value={FORMS.subscribe} />
+  <input type="hidden" name="_back" value={Astro.url.pathname} />
+  <input type="hidden" name="_next" value="/copy-of-thank-you" />
+  <p class="trap" aria-hidden="true"><label>Leave this empty <input name="_website" tabindex="-1" autocomplete="off" /></label></p>
+  <label class="line email"><Fragment set:html={w('email')} /><input type="email" name="email_8802" required autocomplete="email" /></label>
+  {full ? (
+    <label class="agree"><input type="checkbox" name="form_field_59ca" value="true" /> <Fragment set:html={w('agree')} /></label>
+    <label class="line name">First name<input name="first_name_5a85" autocomplete="given-name" /></label>
+  ) : <input type="hidden" name="form_field_59ca" value="true" />}
+  <button class="btn navy" type="submit" set:html={w('button')} />
+  <p class="status" role="status">{problem && 'Sorry, that didn’t send. Please try again in a minute.'}</p>
+</form>
+<style>
+  .subscribe { display: grid; gap: 15px 40px; font: 14px/1.4 var(--small-font); }
+  h2 { font: 600 32px/1.4 var(--small-font); text-align: center; margin-bottom: 8px; }
+  .line input { display: block; width: 100%; height: 40px; border: 0; border-bottom: 1px solid var(--ink); background: none; font-size: 16px; }
+  .btn { min-height: 50px; }
+  .trap { position: absolute; left: -9999px; }
+  .status { color: var(--dark-red); } .status:empty { display: none; }
+  .full { grid-template-columns: 420px 1fr; }
+  .full :is(h2, .btn, .status) { grid-column: 1 / -1; }
+  .full .email { grid-column: 1; }
+  .agree { align-self: center; display: flex; gap: 12px; align-items: center; }
+  .agree input { width: 18px; height: 18px; }
+  .full .name { grid-column: 1; margin: 8px 0 12px; }
+  @media (max-width: 750px) { .full { grid-template-columns: 1fr; } h2 { font-size: 24px; } }
+</style>
+<script>
+  import { sendForms } from '../lib/send-form';
+  sendForms();
+</script>

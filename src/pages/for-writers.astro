@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import TalkCards from '../components/TalkCards.astro';
+import WixForm from '../components/WixForm.astro';
+import { FORMS } from '../lib/wix';
+import { words } from '../lib/content';
+const w = await words('writers');
+---
+<Base title="Editorial services" description="Get expert editorial feedback on your YA or speculative fiction with K.L. Kettle’s professional editing services. From query critiques to partial manuscript reviews and mentoring, receive industry-aware insights to refine your writing and submission materials. Book your session today!">
+  <section class="top">
+    <h1 class="display" set:html={w('title')} />
+    {w.paras('intro').map((p) => <p set:html={p} />)}
+  </section>
+  <TalkCards group="Writers" />
+  <section class="feedback">
+    <div class="inner"><h2 class="h1" set:html={w('form.title').replace('/', '/<wbr />')} /><div class="box"><WixForm id={FORMS.writerFeedback} next="/talks" /></div></div>
+  </section>
+</Base>
+<style>
+  .top { width: 1120px; max-width: 100%; margin: 40px auto; background: var(--pink); color: #fff; padding: 80px 78px 66px 90px; line-height: 1.33; }
+  .top h1 { color: var(--yellow); text-align: center; line-height: 82px; margin-bottom: 23px; }
+  .top p + p { margin-top: 24px; }
+  .feedback { background: var(--ink); color: #fff; padding: 68px 0 56px; }
+  .inner { width: 910px; max-width: calc(100% - 40px); margin: 0 auto; display: flex; justify-content: space-between; }
+  .inner h2 { width: 300px; margin-top: 13px; }
+  .inner::before { content: ''; position: absolute; }
+  .box { width: 500px; max-width: 100%; padding: 24px; background: #fff; color: var(--ink); }
+  @media (max-width: 960px) { .top { margin: 0; padding: 32px 24px; font-size: 20px; } .inner { display: block; } .inner h2 { margin-bottom: 24px; } }
+</style>

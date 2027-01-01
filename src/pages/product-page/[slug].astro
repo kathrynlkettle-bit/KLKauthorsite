@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { img, listProducts, type Raw } from '../../lib/wix';
+import { richText } from '../../lib/richtext';
+const p = (await listProducts()).find((x) => x.slug === Astro.params.slug);
+if (!p) return Astro.rewrite('/404');
+const stock = p.inventory?.availabilityStatus !== 'OUT_OF_STOCK';
+const texts = ((p.modifiers ?? []) as Raw[]).filter((m) => m.modifierRenderType === 'FREE_TEXT');
+// Products with sizes, colours or other choices need a picker that isn't built yet.
+const simple = !(p.options ?? []).length && texts.length === (p.modifiers ?? []).length;
+const plain = String(p.plainDescription ?? '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+---
+<Base title={p.name} description={plain.slice(0, 155) || undefined} image={img(p.media?.main?.image?.url, 1200, 630)}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/category/all-products">All Products</a> › <span>{p.name}</span></nav>
+  <div class="product">
+    <img src={img(p.media?.main?.image?.url, 1000)} alt={p.name} width="500" height="767" />
+    <div class="buy">
+      <h1>{p.name}</h1>
+      <p class="price">{p.actualPriceRange?.minValue?.formattedAmount}</p>
+      {!stock ? <p>Out of stock</p> : !simple ? <p><a class="btn navy" href="/contact-8">Get in touch to order</a></p> : (
+        <form method="post" action="/api/basket">
+          <input type="hidden" name="action" value="add" /><input type="hidden" name="product" value={p.id} />
+          {texts.map((m) => <label>{m.freeTextSettings.title ?? m.name}{m.mandatory && ' *'}<input name={`text:${m.freeTextSettings.key}`} required={m.mandatory} minlength={m.freeTextSettings.minCharCount || undefined} maxlength={m.freeTextSettings.maxCharCount || undefined} /></label>)}
+          <label>Quantity *<input class="qty" type="number" name="quantity" value="1" min="1" max="99" required /></label>
+          <button class="btn navy">Add to Cart</button>
+        </form>
+      )}
+      {((p.infoSections ?? []) as Raw[]).map((s) => { const body = richText(s.description); return body ? <details><summary>{s.title}</summary><div class="rich" set:html={body} /></details> : <p class="info">{s.title}</p>; })}
+    </div>
+    <div class="about rich" set:html={p.plainDescription} />
+  </div>
+</Base>
+<style>
+  .crumbs { width: 890px; max-width: calc(100% - 40px); margin: 0 auto; padding: 62px 0 64px; font-size: 16px; line-height: 24px; } .crumbs a { text-decoration: none; }
+  .product { display: grid; grid-template-columns: 500px 355px; gap: 23px 35px; width: 890px; max-width: calc(100% - 40px); margin: 0 auto; padding-bottom: 47px; align-items: start; }
+  .product > img { display: block; border: 1px solid var(--grey); } .about { grid-column: 1; }
+  h1 { font-size: 28px; line-height: 34px; } .price { font-size: 16px; margin: 24px 0 14px; }
+  form { display: grid; gap: 32px; font-size: 14px; line-height: 20px; }
+  input:not([type=hidden]) { display: block; width: 100%; height: 47px; margin-top: 8px; padding: 0 12px; border: 1px solid rgb(13 1 3 / .6); border-radius: 0; font-size: 16px; } input.qty { width: 92px !important; height: 37px !important; }
+  .btn { font: 16px var(--body-font); } .info, summary { margin-top: 36px; }
+  @media (max-width: 950px) { .crumbs { padding: 24px 0; } .product { grid-template-columns: minmax(0, 1fr); } .product > img { width: 100%; height: auto; } }
+</style>

@@ -1,0 +1,49 @@
+---
+// Plans come from the Wix dashboard (Pricing Plans). Buying opens the Wix sign-in and checkout.
+import Base from '../../layouts/Base.astro';
+import { listPlans, type Raw } from '../../lib/wix';
+import { words } from '../../lib/content';
+const plans = await listPlans();
+const price = (p: Raw) => Number(p.pricingVariants?.[0]?.pricingStrategies?.[0]?.flatRate?.amount ?? 0);
+const symbol = (p: Raw) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: p.currency ?? 'GBP' }).formatToParts(0).find((x) => x.type === 'currency')?.value;
+const terms = (p: Raw) => {
+  const b = p.pricingVariants?.[0]?.billingTerms;
+  const n = Number(b?.billingCycle?.count ?? 0), unit = String(b?.billingCycle?.period ?? '').toLowerCase();
+  if (!n || !unit) return '';
+  const length = `${n} ${unit}${n === 1 ? '' : 's'}`;
+  return b.endType === 'CYCLES_COMPLETED' && Number(b.cyclesCompletedDetails?.billingCycleCount) === 1 ? `Valid for ${length}` : `Every ${length}`;
+};
+const w = await words('pricing');
+---
+<Base title="Plans & Pricing">
+  <section class="wrap">
+    <h1 set:html={w('title')} />
+    <ul>
+      {plans.map((p) => (
+        <li>
+          <div>
+            <h2>{p.name}</h2>
+            <p class="price"><sup>{symbol(p)}</sup>{price(p).toLocaleString('en-GB', { minimumFractionDigits: price(p) % 1 ? 2 : 0 })}</p>
+            <p class="about">{p.description}</p>
+            <p class="terms">{terms(p)}</p>
+            {p.buyable !== false && <form method="post" action="/api/basket"><input type="hidden" name="action" value="plan" /><input type="hidden" name="plan" value={p.id} /><button class="btn navy">Buy Now<span class="sr">: {p.name}</span></button></form>}
+          </div>
+          <ul>{((p.perks ?? []) as Raw[]).map((k) => <li>{k.description ?? k.name ?? k.title}</li>)}</ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+<style>
+  ul { list-style: none; padding: 0; }
+  section { padding: 60px 16px 20px; text-align: center; }
+  h1 { font-size: 72px; line-height: 1; margin-bottom: 60px; }
+  section > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 454px)); gap: 36px; justify-content: center; }
+  section > ul > li { border: 1px solid rgb(13 1 3 / .2); font-size: 14px; line-height: 20px; }
+  section > ul > li > div { height: 316px; padding: 30px; border-bottom: 1px solid rgb(13 1 3 / .2); }
+  li ul { min-height: 80px; display: grid; place-content: center; }
+  h2 { font-size: 20px; line-height: 30px; }
+  .price { font-size: 70px; line-height: 84px; margin: 12px 0; } sup { font-size: 18px; vertical-align: 32px; }
+  .about { min-height: 20px; } .terms { font-size: 12px; margin: 8px 0 20px; } .btn { width: 294px; max-width: 100%; height: 48px; font: 14px var(--body-font); }
+  @media (max-width: 750px) { h1 { font-size: 40px; } }
+</style>

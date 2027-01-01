@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro';
+import DownloadCards from '../../components/DownloadCards.astro';
+import { fileHref, img, listResources } from '../../lib/wix';
+import { words, links } from '../../lib/content';
+const resources = await listResources();
+const unique = (key: string) => [...new Set(resources.map((r) => r[key]).filter(Boolean))].sort() as string[];
+const top = await links('For Schools top buttons');
+const filters = [
+  { key: 'book', label: 'Filter by Linked book', all: 'Select Linked book' },
+  { key: 'resourceType', label: 'Filter by Type (Teaching pack / Discussion guide / Activity)', all: 'Select Type (Teaching pack…)' },
+  { key: 'title', label: 'Filter by Resource', all: 'Select Title' },
+  { key: 'keyStage', label: 'Filter by Key stage / Age', all: 'Select Key stage / Age' },
+];
+const w = await words('schools');
+---
+<Base title="For Schools">
+  <p class="jump">
+    {top.map((t) => <a href={t.href}>{t.label}</a>)}
+  </p>
+
+  <section class="dark">
+    <div class="wrap why">
+      <div>
+        <h1 class="display" set:html={w('why.title')} />
+        <p set:html={w('why.text')} />
+      </div>
+      <div>
+        <ul>
+          {w.paras('why.list').map((p) => <li set:html={p} />)}
+        </ul>
+        <a class="btn red" href={w.link('why.button')} set:html={w('why.button')} />
+      </div>
+    </div>
+  </section>
+
+  <section class="room">
+    <div class="wrap">
+      <div class="top">
+        <div><h2 class="display" set:html={w('room.title')} /><p set:html={w('room.text')} /></div>
+        <a class="btn red" href={w.link('room.button')} set:html={w('room.button')} />
+      </div>
+      <ul class="ways">
+        <li><p set:html={w('way.1.tag')} /><h3 set:html={w('way.1.title')} /><p set:html={w('way.1.text')} /></li>
+        <li><p set:html={w('way.2.tag')} /><h3 set:html={w('way.2.title')} /><p set:html={w('way.2.text')} /></li>
+        <li><p set:html={w('way.3.tag')} /><h3 set:html={w('way.3.title')} /><p set:html={w('way.3.text')} /></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dark downloads" id="resources">
+    <div class="wrap intro"><h2 class="display" set:html={w('downloads.title')} /><p set:html={w('downloads.text')} /></div>
+    <p class="strip"><em set:html={w('downloads.strip')} /></p>
+    <div class="wrap"><DownloadCards boySummary="/_files/ugd/e9101d_9501a164cf0846dab5cc491ca69e7f61.pdf" cadSummary="/_files/ugd/e9101d_34a6f00eb6ed4cc1b373dc91ea42f132.pdf?index=true" /></div>
+  </section>
+
+  <section class="note">
+    <div class="wrap">
+      <div>{w.paras('note.left').map((p) => <p set:html={p} />)}</div>
+      <div>{w.paras('note.right').map((p) => <p set:html={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="wrap library" aria-label="Resources">
+    <div class="filters">
+      {filters.map((f) => <label><span>{f.label}</span><select data-filter={f.key}><option value="">{f.all}</option>{unique(f.key).map((v) => <option>{v}</option>)}</select></label>)}
+    </div>
+    <p class="none" hidden>No resources match those filters.</p>
+    <ul>
+      {resources.map((r) => (
+        <li data-book={r.book} data-resource-type={r.resourceType} data-title={r.title} data-key-stage={r.keyStage}>
+          <div class="head"><h3><a href={fileHref(r.file)} target="_blank">{r.title}</a></h3><em>{r.keyStage}</em></div>
+          <div class="body"><a href={fileHref(r.file)} target="_blank" tabindex="-1" aria-hidden="true"><img src={img(r.thumbnail, 212, 282)} alt="" width="106" height="141" loading="lazy" /></a><p>{r.description}</p></div>
+          <a class="btn caps" href={r.externalLink ?? fileHref(r.file)} target="_blank" rel="noopener">Download<span class="sr"> {r.title}, {r.book}</span></a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+<script>
+  const selects = [...document.querySelectorAll<HTMLSelectElement>('[data-filter]')];
+  const items = [...document.querySelectorAll<HTMLElement>('.library li')];
+  const none = document.querySelector<HTMLElement>('.none')!;
+  for (const select of selects) select.addEventListener('change', () => {
+    for (const item of items) item.hidden = selects.some((s) => s.value && item.dataset[s.dataset.filter!] !== s.value);
+    none.hidden = items.some((i) => !i.hidden);
+  });
+</script>
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 14px 46px; justify-content: center; padding: 35px 20px 52px; margin-right: 0; }
+  .jump a { display: grid; place-content: center; width: 194px; height: 55px; background: var(--charcoal); color: #fff; font-size: 15px; text-decoration: none; }
+  .dark { background: var(--ink); color: #fff; }
+  .why { display: grid; grid-template-columns: 500px 354px; gap: 92px; padding: 48px 0 61px 35px; min-height: 571px; }
+  .why h1 { font-size: 43px; font-weight: 700; line-height: 63px; margin-bottom: 42px; }
+  .why ul { padding-left: 1px; margin: 46px 0 46px; }
+  .why .btn { width: 354px; height: 55px; }
+  .room { background: var(--grey); padding: 26px 0 45px; }
+  .room h2, .downloads h2 { font-size: 40px; line-height: 59px; letter-spacing: .4px; }
+  .room p { font-size: 20px; line-height: 33.4px; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 7px 41px 18px 26px; }
+  .top > div { width: 470px; }
+  .top .btn { width: 347px; height: 64px; font-weight: 600; translate: 0 -12px; }
+  .ways { display: grid; grid-template-columns: repeat(3, 296px); justify-content: space-between; list-style: none; padding: 0; }
+  .ways li { background: #fff; height: 260px; padding: 22px 16px 22px 31px; }
+  .ways p { font: 16px/1.3 var(--small-font); }
+  .ways p:first-child { font-size: 12px; line-height: 14px; letter-spacing: 2.4px; text-transform: uppercase; }
+  .ways h3 { font-size: 22px; font-weight: 600; line-height: 29px; margin: 33px 0 25px; }
+  .downloads { padding: 25px 0 38px; }
+  .intro { padding-left: 26px; } .intro p { font-size: 20px; line-height: 33.4px; }
+  .strip { background: #fff; color: var(--pink); padding: 15px 20px 18px max(20px, calc(50% - 473px)); margin: 9px 0 23px; font-size: 20px; line-height: 27px; letter-spacing: 4px; font-weight: 600; }
+  .note { background: linear-gradient(90deg, var(--grey) 0 100%); font-size: 14px; line-height: 24.5px; font-style: italic; }
+  .note .wrap { display: grid; grid-template-columns: 320px 430px; gap: 146px; padding: 30px 0 40px 20px; min-height: 335px; }
+  .note p + p { margin-top: 24px; }
+  .library { padding: 21px 0 84px; }
+  .filters { display: grid; grid-template-columns: 222px 229px 250px 229px; gap: 15px; align-items: end; margin-bottom: 40px; font: 14px/1 var(--small-font); }
+  .filters span { display: block; margin-bottom: 14px; }
+  .filters select { width: 100%; height: 53px; border: 1px solid #000; border-radius: 0; background: #fff; padding: 0 12px; font-size: 16px; text-overflow: ellipsis; }
+  .library ul { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; }
+  .library li { background: rgb(219 219 219); min-height: 307px; padding: 14px 25px 27px 18px; display: flex; flex-direction: column; }
+  .library li[hidden] { display: none; }
+  .head { display: flex; justify-content: space-between; font-size: 20px; line-height: 27px; }
+  .head h3 { font-size: 20px; font-weight: 600; } .head em { color: var(--pink); }
+  .body { display: flex; gap: 20px; margin-top: 11px; }
+  .body img { display: block; width: 106px; height: 141px; max-width: none; object-fit: cover; }
+  .body p { font-size: 14px; line-height: 23.4px; width: 304px; }
+  .library .btn { margin: auto 0 0 auto; }
+  @media (max-width: 960px) {
+    .why, .note .wrap { grid-template-columns: 1fr; gap: 24px; padding: 30px 0; } .why ul { padding-left: 24px; margin: 0 0 32px; } .why h1 { margin-bottom: 20px; line-height: 1.3; }
+    .why .btn, .top .btn { width: 100%; max-width: 354px; } .top { display: block; padding: 0 0 24px; } .top > div { width: auto; margin-bottom: 24px; } .top .btn { translate: none; }
+    .ways { grid-template-columns: 1fr; gap: 8px; } .ways li { height: auto; }
+    .room h2, .downloads h2 { line-height: 1.3; }
+    .filters { grid-template-columns: 1fr 1fr; } .filters span { line-height: 1.2; }
+    .library ul { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) { .jump a { width: 244px; height: 51px; font-size: 18px; } .head { gap: 12px; } .filters { grid-template-columns: 1fr; } .library li { padding-right: 18px; } .library .btn { margin-top: 20px; } .strip { letter-spacing: 2px; } }
+</style>

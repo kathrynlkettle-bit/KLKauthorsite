@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { links, quotes } from '../lib/content';
+// Shops and praise come from Site links and Site quotes in the Wix CMS.
+const colours = ['linear-gradient(rgb(255 58 83), rgb(255 106 125))', 'var(--gold)'];
+const books = await Promise.all([
+  { title: 'Control Alter Delete', cover: '/images/control-alter-delete-cover.jpg', height: 1187 },
+  { title: 'The Boy I Am', cover: '/images/the-boy-i-am-cover.jpg', height: 1124 },
+].map(async (b) => ({ ...b, shops: await links(`Buy ${b.title}`), own: await links(`Buy from me: ${b.title}`), quotes: await quotes(b.title) })));
+---
+<Base title="Shop" image="/images/the-boy-i-am-cover.jpg">
+  <h1 class="sr">Shop</h1>
+  {books.map((b) => (
+    <section style={`background-image:url(${b.cover});min-height:${b.height}px`}>
+      <div class="card">
+        <h2 class="h1">{b.title}</h2>
+        <p class="shops">{b.shops.map(({ label: name, href }) => <a class="btn navy" href={href} target="_blank" rel="noopener">{name}</a>)}</p>
+        {b.own.length > 0 && <p class="shops own">{b.own.map(({ label: name, href }, i) => <a class="btn" href={href} style={`background:${colours[i % 2]}`}>{name}</a>)}</p>}
+        <div class="quotes">{b.quotes.map(({ quote, who }) => <p><strong>{quote}</strong> {who}</p>)}</div>
+      </div>
+    </section>
+  ))}
+</Base>
+<style>
+  section { background: var(--grey) center/cover no-repeat; padding: 144px 10px 59px; }
+  .card { width: 656px; max-width: 100%; margin: 0 auto; translate: -1px 0; background: #fff; text-align: center; padding: 41px 60px 50px 69px; min-height: 921px; }
+  .card h2 { color: var(--heading); }
+  .shops { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 20px; }
+  .shops .btn { width: 142px; }
+  .own { gap: 18px 29px; } .own .btn { color: var(--navy); font-weight: 700; }
+  .quotes { margin-top: 26px; } .quotes p + p { margin-top: 31px; }
+  section:first-of-type .quotes { margin-top: 75px; }
+  @media (max-width: 750px) { section { padding: 20px 20px 40px; } .card { padding: 24px 20px; min-height: 0; translate: none; } .shops .btn { width: 210px; } section:first-of-type .quotes { margin-top: 26px; } }
+</style>

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Subscribe from '../components/Subscribe.astro';
+import WixForm from '../components/WixForm.astro';
+import { FORMS } from '../lib/wix';
+import { words, links } from '../lib/content';
+const icons: Record<string, string> = { Facebook: 'facebook', Twitter: 'twitter', LinkedIn: 'linkedin', Instagram: 'instagram-plain', TikTok: 'tiktok' };
+const social = (await links('Contact page icons')).map((s) => ({ name: s.label, href: s.href, icon: `/images/icon-${icons[s.label] ?? 'link'}.png` }));
+const w = await words('contact');
+---
+<Base title="Contact">
+  <section class="join"><div><Subscribe full /></div></section>
+  <section class="words stack">
+    <h1 set:html={w('title')} />
+    {w.paras('intro').map((p) => <p set:html={p} />)}
+  </section>
+  <section class="form">
+    <h2 set:html={w('social')} />
+    <ul>{social.map((s) => <li><a href={s.href} target="_blank" rel="noopener"><img src={s.icon} alt={s.name} width="23" height="23" /></a></li>)}</ul>
+    <div><WixForm id={FORMS.contact} /></div>
+  </section>
+</Base>
+<style>
+  .join { background: var(--pink); padding: 45px 20px 43px; }
+  .join > div { width: 960px; max-width: 100%; margin: 0 auto; background: #fff; padding: 52px 20px 45px; }
+  .words { width: 940px; max-width: calc(100% - 40px); margin: 0 auto; padding: 88px 0 51px; }
+  .words p { max-width: 669px; }
+  .form { width: 1200px; max-width: 100%; min-height: 610px; margin: 0 auto 40px; background: rgb(195 192 192 / .8); padding: 21px 20px; text-align: center; }
+  .form h2 { font-size: 16px; color: var(--grey); }
+  .form ul { display: flex; justify-content: center; gap: 5px; list-style: none; padding: 0; margin: 10px 0 48px; line-height: 0; }
+  .form div { width: 790px; max-width: 100%; margin: 0 auto; text-align: left; }
+  .form div :global(.wix-form) { gap: 10px 20px; }
+  .form div :global(textarea) { min-height: 124px; }
+  @media (max-width: 750px) { .join { padding: 24px 20px; } .words { padding: 48px 0; } .form { margin: 0; } }
+</style>

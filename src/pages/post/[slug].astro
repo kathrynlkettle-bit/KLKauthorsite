@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import BlogBar from '../../components/BlogBar.astro';
+import { blogDate, getPost, img, listPosts, postImage } from '../../lib/wix';
+import { richText } from '../../lib/richtext';
+const post = await getPost(Astro.params.slug!);
+if (!post) return Astro.rewrite('/404');
+const recent = (await listPosts()).filter((p) => p.id !== post.id).slice(0, 3);
+const tags = post.seoData?.tags ?? [];
+const seoTitle = tags.find((t) => t.type === 'title')?.children;
+const seoText = tags.find((t) => t.type === 'meta' && t.props?.name === 'description')?.props?.content;
+const published = blogDate(post.firstPublishedDate), updated = post.lastPublishedDate && blogDate(post.lastPublishedDate);
+const link = encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href);
+const share = [['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${link}`], ['X', `https://x.com/intent/post?url=${link}&text=${encodeURIComponent(post.title)}`], ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${link}`]];
+const plural = (n: number | undefined, word: string) => `${n ?? 0} ${word}${n === 1 ? '' : 's'}`;
+const cover = postImage(post);
+---
+<Base title={post.title} fullTitle={seoTitle} description={seoText ?? post.excerpt} image={cover && img(cover, 1200, 630)}>
+  <BlogBar />
+  <article>
+    <p class="meta">Kathryn Kettle · {published} · {post.minutesToRead ?? 1} min read</p>
+    <h1>{post.title}</h1>
+    {updated && updated !== published && <p class="meta">Updated: {updated}</p>}
+    <div class="rich" set:html={richText(post.richContent)} />
+    <p class="share">{share.map(([name, href]) => <a href={href} target="_blank" rel="noopener">{name}</a>)}</p>
+    <p class="meta counts"><span>{plural(post.metrics?.views, 'view')}</span><span>{plural(post.metrics?.comments, 'comment')}</span></p>
+  </article>
+  <section class="recent">
+    <div><h2>Recent Posts</h2><a href="/blog">See All</a></div>
+    <ul>{recent.map((p) => <li><a href={`/post/${p.slug}`}>{postImage(p) && <img src={img(postImage(p), 578, 324)} alt="" width="289" height="162" loading="lazy" />}<h3>{p.title}</h3></a><p>{plural(p.metrics?.views, 'view')} · {plural(p.metrics?.comments, 'comment')}</p></li>)}</ul>
+  </section>
+</Base>
+<style>
+  article { width: 940px; max-width: calc(100% - 40px); margin: 0 auto; padding: 66px 99px 60px; border: 1px solid rgb(195 192 192 / .75); }
+  h1 { font-size: 40px; line-height: 56px; margin: 22px 0 18px; } .meta { font-size: 14px; line-height: 21px; } .rich { margin-top: 20px; }
+  .share { display: flex; gap: 24px; margin-top: 20px; padding: 20px 0; border-block: 1px solid rgb(13 1 3 / .2); font-size: 14px; } .counts { display: flex; gap: 22px; padding-top: 20px; }
+  .recent { width: 940px; max-width: calc(100% - 40px); margin: 30px auto 20px; } .recent div { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; margin-bottom: 20px; } .recent div a { text-decoration: none; } h2 { font-size: 18px; }
+  ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+  li { border: 1px solid rgb(195 192 192 / .75); min-height: 314px; display: flex; flex-direction: column; } li a { text-decoration: none; } li img { display: block; width: 100%; height: 162px; object-fit: cover; }
+  h3 { font-size: 18px; line-height: 24px; margin: 24px; } li p { margin: auto 24px 0; padding: 10px 0 14px; border-top: 1px solid rgb(13 1 3 / .2); font-size: 12px; }
+  @media (max-width: 800px) { article { border: 0; padding: 20px 0 40px; } h1 { font-size: 30px; line-height: 1.3; } ul { grid-template-columns: 1fr; } }
+</style>

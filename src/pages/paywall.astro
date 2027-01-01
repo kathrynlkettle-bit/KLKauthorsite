@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { words } from '../lib/content';
+const w = await words('paywall');
+---
+<Base title="Paywall" noindex>
+  <section><h1 set:html={w('title')} /><a class="btn navy" href={w.link('button')} set:html={w('button')} /></section>
+</Base>
+<style>
+  section { min-height: 500px; padding: 80px 20px; text-align: center; }
+  h1 { font-size: 50px; line-height: 75px; width: 700px; max-width: 100%; margin: 0 auto 40px; }
+  @media (max-width: 750px) { h1 { font-size: 32px; line-height: 1.4; } }
+</style>

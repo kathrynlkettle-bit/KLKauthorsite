@@ -6,4 +6,8 @@ export default defineConfig({
   output: 'server',
   adapter: cloudflare(),
   trailingSlash: 'never',
+  redirects: {
+    // The feedback forms used to send people here, but the page no longer existed.
+    '/talks-1': '/talks',
+  },
 });

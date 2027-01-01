@@ -1,0 +1,15 @@
+---
+import { listCategories } from '../lib/wix';
+const path = Astro.url.pathname;
+const categories = await listCategories();
+---
+<div class="bar">
+  <nav aria-label="Blog categories"><a href="/blog" aria-current={path === '/blog' ? 'page' : undefined}>All Posts</a>{categories.map((c) => <a href={`/blog/categories/${c.slug}`} aria-current={path.endsWith(`/${c.slug}`) ? 'page' : undefined}>{c.label}</a>)}</nav>
+  <form action="/blog" role="search"><input type="search" name="q" aria-label="Search the blog" placeholder="Search" value={Astro.url.searchParams.get('q') ?? ''} /><button aria-label="Search"><svg viewBox="0 0 24 24" width="18" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21" fill="none" stroke="currentColor" stroke-width="1.500" /></svg></button></form>
+</div>
+<style>
+  .bar { width: 940px; max-width: calc(100% - 40px); height: 100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+  nav { display: flex; gap: 40px; } a { text-decoration: none; } a[aria-current], a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  form { display: flex; border-bottom: 1px solid transparent; } form:focus-within { border-color: currentColor; }
+  input { width: 110px; border: 0; background: none; outline: 0; text-align: right; } button { border: 0; background: none; padding: 8px; cursor: pointer; line-height: 0; }
+</style>

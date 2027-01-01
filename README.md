@@ -1,14 +1,60 @@
 # K.L. Kettle author site
 
 The front end of klkettle.com. Design, layout and page copy live here. Anything managed in the
-Wix dashboard stays in Wix and is read live: blog posts, shop, events, forms, pricing plans,
-members, contacts, and the Talks, SchoolResources and Interviews collections.
+Wix dashboard stays in Wix and is read live, so changes there show here within about a minute.
 
-Status: early build. The live site is still the Wix one.
+Status: built, not live. klkettle.com is still the Wix editor site.
 
-- `src/content/` site-wide words and menus
-- `src/lib/wix.ts` every read from Wix
-- `src/styles/theme.css` colours and fonts
-- `docs/live-urls.txt` every address in the live site's sitemap; each must work here before the switch
+## Changing things
 
-`npm install`, copy `.env.example` to `.env`, then `npm run dev`.
+| To change | Go to |
+| --- | --- |
+| Words and buttons on a page | Wix dashboard, CMS, **Site text** |
+| Search titles, descriptions, hidden AI notes | Wix dashboard, CMS, **Site pages** |
+| Menus, social icons, shop links | Wix dashboard, CMS, **Site links** |
+| Praise for books and events | Wix dashboard, CMS, **Site quotes** |
+| Colours, fonts, buttons, header | `src/styles/theme.css` |
+| Header and footer structure | `src/layouts/Base.astro` |
+| Images and downloads | `public/images/`, `public/_files/` |
+| Blog posts, products, events, plans, form questions | Wix dashboard |
+| Talks and school resources | Wix dashboard, CMS, the Talks and SchoolResources collections |
+
+### Writing in the CMS
+
+- `**bold**`, `__underline__`, `[words](link)`. A blank line starts a new paragraph.
+- To remove something, empty its Text. Deleting the row brings back the original words from
+  `src/content/words.json`, which is also what shows if Wix can't be reached.
+- Don't change the Key column: it is how a page finds its words.
+- Links must start with `https://`, `/`, `#`, `mailto:` or `tel:`.
+
+### Hidden AI notes
+
+A Site pages row can hold a note that people and screen readers never meet, but AI agents reading
+the page do. `{word}` in the note becomes that row's code word. Mail that quotes a code word was
+written by an AI agent, and the word says which page it read. Keep the words out of this repo.
+
+## How it talks to Wix
+
+- `src/lib/content.ts` turns the CMS tables into the words on each page.
+- `src/lib/wix.ts` holds every read. The client id in it is public, not a secret.
+- `src/lib/cart.ts` holds the basket. Paying happens on a Wix page, so the Wix site must stay published.
+- `src/lib/forms.ts` sends forms to Wix Forms, where submissions and email alerts are managed.
+
+## Running it
+
+`npm install`, then `npm run dev`. `npm run check` and `npm run build` must both pass.
+
+It runs on Cloudflare Workers. In Cloudflare's Workers Builds, use `npm run build` as the build
+command and `npm run deploy` as the deploy command. Any address other than www.klkettle.com asks
+search engines not to list it.
+
+## Before the domain moves
+
+- Wix's checkout currently opens on www.klkettle.com. Give the Wix site another address first
+  (a subdomain, say), or checkout and plan purchases will break when the domain points here.
+- Add the new site's address to the allowed redirect domains of the "KLK author site (git)"
+  headless client in Wix.
+- Every address in `docs/live-urls.txt` must work here.
+- `/dev` (menu: For Writers, Dev) was password-protected in Wix and its content isn't here. Once the
+  Wix site has its other address, redirect `/dev` to the same page there, which keeps the original
+  page and its password. Until then it shows the Guest Area page.

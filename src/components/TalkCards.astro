@@ -1,0 +1,27 @@
+---
+// Cards for the "Talks" list in the Wix dashboard (CMS).
+import { img, listTalks } from '../lib/wix';
+interface Props { group: 'Schools & Festivals' | 'Writers' }
+const talks = await listTalks(Astro.props.group);
+---
+<section class="panel" aria-label="What I offer">
+  <ul>
+    {talks.map((t) => (
+      <li>
+        <img src={img(t.image, 590, 646)} alt="" width="295" height="323" loading="lazy" />
+        <div><h2>{t.title}</h2><p>{t.description}</p></div>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .panel { width: min(1200px, 100%); margin: 40px auto; background: var(--heading); padding-bottom: 57px; }
+  ul { list-style: none; padding: 0; margin: 0 auto; width: 1030px; max-width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 42px; translate: 0 -24px; }
+  li { padding: 0 20px 42px 0; }
+  img { display: block; width: 295px; height: 323px; object-fit: cover; }
+  div { position: relative; width: 295px; margin: -75px 0 0 20px; padding: 36px 24px 40px 14px; background: #fff; }
+  h2 { font-size: 20px; font-style: italic; line-height: 1.38; color: var(--grey); margin-bottom: 12px; }
+  p { font-size: 16px; line-height: 1.8; }
+  @media (max-width: 1060px) { ul { grid-template-columns: repeat(auto-fit, 315px); justify-content: center; } }
+  @media (max-width: 750px) { .panel { margin: 0; } ul { translate: none; padding-top: 24px; } h2 { font-size: 24px; } p { font-size: 18px; line-height: 1.75; } }
+</style>

@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BlogBar from '../../../components/BlogBar.astro';
+import PostList from '../../../components/PostList.astro';
+import { listCategories, listPosts } from '../../../lib/wix';
+const category = (await listCategories()).find((c) => c.slug === Astro.params.slug);
+if (!category) return Astro.rewrite('/404');
+const posts = (await listPosts()).filter((p) => p.categoryIds?.includes(category.id));
+---
+<Base title={category.label}>
+  <h1 class="sr">{category.label}</h1>
+  <BlogBar />
+  {posts.length ? <PostList posts={posts} /> : <div class="none"><h2>Posts Coming Soon</h2><p>Explore other categories in this blog or check back later.</p></div>}
+</Base>
+<style>.none { text-align: center; padding: 164px 20px 180px; font-size: 16px; } h2 { font-size: 32px; line-height: 48px; }</style>
