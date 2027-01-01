@@ -1,27 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
+import ChoiceBar from '../components/ChoiceBar.astro';
 import Subscribe from '../components/Subscribe.astro';
 import { img, listPosts, postImage } from '../lib/wix';
-import { links, quotes, words } from '../lib/content';
+import { away, books as allBooks } from '../lib/books';
+import { quotes, words } from '../lib/content';
 // If Wix is down, the home page still loads, just without the news.
 const news = (await listPosts().catch(() => [])).slice(0, 3);
 const w = await words('home');
 const [visit] = await quotes('Home page, top');
 const [praise] = await quotes('Home page, bottom');
 // Each book sits beside both ways in: shops from Site links, school links from Site text.
-const books = await Promise.all([
-  { id: 'cad', title: 'Control Alter Delete', cover: '/images/control-alter-delete-cover.jpg', width: 416, height: 638, alt: 'Cover of Control Alter Delete: a kingfisher bursting out of splashes of colour' },
-  { id: 'boy', title: 'The Boy I Am', cover: '/images/the-boy-i-am-cover.jpg', width: 1042, height: 1600, alt: 'Cover of The Boy I Am: a figure in pink seen from behind, under red and gold rays' },
-].map(async (b) => ({
-  ...b,
-  read: [...await links(`Buy ${b.title}`), ...await links(`Buy from me: ${b.title}`)],
-  teach: [1, 2].map((n) => `${b.id}.teach.${n}`).filter((key) => w.plain(key)),
-})));
+const books = (await allBooks()).map((b) => ({ ...b, teach: [1, 2].map((n) => `${b.id}.teach.${n}`).filter((key) => w.plain(key)) }));
 const prices = [1, 2, 3].filter((n) => w.plain(`price.${n}.title`));
 const quoted = (s: string) => (/^["“]/.test(s) ? s : `“${s}”`);
-const away = (href?: string) => (href?.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 ---
-<Base title="Home" compact>
+<Base title="Home" compact bar>
   <section class="top">
     <div class="wide">
       <h1 class="display" set:html={w('top.title')} />
@@ -43,7 +37,7 @@ const away = (href?: string) => (href?.startsWith('http') ? { target: '_blank', 
           <div class="ways">
             <div>
               <h3 class="display" set:html={w('read.title')} />
-              <ul>{b.read.map((s) => <li><a href={s.href} {...away(s.href)}>{s.label}</a></li>)}</ul>
+              <ul>{b.ready && <li><a href={`/books/${b.slug}`} set:html={w('bar.look')} /></li>}{b.shops.map((s) => <li><a href={s.href} {...away(s.href)}>{s.label}</a></li>)}</ul>
             </div>
             <div>
               <h3 class="display" set:html={w('teach.title')} />
@@ -97,6 +91,7 @@ const away = (href?: string) => (href?.startsWith('http') ? { target: '_blank', 
   )}
 
   <section class="join"><Subscribe /></section>
+  <ChoiceBar />
 </Base>
 <style>
   .wide { max-width: 1160px; margin-inline: auto; padding-inline: 40px; }

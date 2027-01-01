@@ -1,0 +1,90 @@
+---
+// "I teach / I read": a bar fixed to the bottom of the screen. Each choice opens its own links above it.
+import { away, books } from '../lib/books';
+import { words } from '../lib/content';
+const w = await words('home');
+const all = await books();
+const prices = [1, 2, 3].filter((n) => w.plain(`price.${n}.title`));
+---
+<aside class="bar" aria-label="Quick links">
+  <div class="panel teach" id="bar-teach" hidden>
+    <ul class="costs">{prices.map((n) => <li><span set:html={w(`price.${n}.title`)} /> <strong set:html={w(`price.${n}.cost`)} /></li>)}</ul>
+    <p class="acts">
+      <a class="solid" href={w.link('visits.button')} set:html={w('visits.button')} />
+      <a href={w.link('bar.lessons')} set:html={w('bar.lessons')} />
+    </p>
+  </div>
+  <div class="panel read" id="bar-read" hidden>
+    {all.map((b) => (
+      <div class="book">
+        <img src={b.cover} alt="" width={b.width} height={b.height} loading="lazy" />
+        <div>
+          <h2 class="display">{b.title}</h2>
+          <ul>
+            {b.ready && <li><a href={`/books/${b.slug}`} set:html={w('bar.look')} /></li>}
+            {b.shops.map((s) => <li><a href={s.href} {...away(s.href)}>{s.label}</a></li>)}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="choices">
+    {['teach', 'read'].map((id) => (
+      <button class={id} type="button" aria-expanded="false" aria-controls={`bar-${id}`}>
+        <span class="display" set:html={w(`bar.${id}`)} /><small set:html={w(`bar.${id}.hint`)} />
+      </button>
+    ))}
+  </div>
+</aside>
+<style>
+  .bar { position: fixed; z-index: 5; inset: auto 0 0; color: #000; line-height: 1.4; box-shadow: 0 -2px 0 #000; }
+  .teach { background: var(--yellow); } .read { background: rgb(0 167 193); }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; }
+  button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; min-height: 60px; padding: 12px 40px; border: 0; cursor: pointer; text-align: left; }
+  button.teach, .panel { padding-left: max(40px, calc(50vw - 540px)); }
+  button .display { font-size: 28px; line-height: 1.2; }
+  button small { font-size: 16px; }
+  button::after { content: ''; margin: auto 0 auto auto; width: 11px; height: 11px; border: solid; border-width: 3px 0 0 3px; rotate: 45deg; }
+  button[aria-expanded='true']::after { rotate: 225deg; }
+  :focus-visible { outline-color: #000; outline-offset: -5px; }
+  .panel { max-height: calc(100dvh - 120px); overflow-y: auto; padding-block: 28px 20px; padding-right: 40px; }
+  .panel:not([hidden]) { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: center; }
+  ul, p { list-style: none; padding: 0; }
+  .costs { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+  strong { font-weight: 600; }
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; }
+  .acts a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 20px; border: 2px solid #000; font-weight: 600; text-decoration: none; }
+  .acts .solid { background: #000; color: #fff; }
+  .acts a:hover { text-decoration: underline; }
+  .book { flex: 1 1 380px; max-width: 520px; display: grid; grid-template-columns: 84px 1fr; gap: 20px; }
+  .book img { width: 100%; }
+  .book h2 { font-size: 24px; line-height: 1.2; }
+  .book ul { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .book a { display: inline-block; padding: 9px 0; }
+  @media (max-width: 750px) {
+    button, button.teach, .panel { padding-inline: 22px; }
+    button { min-height: 56px; padding-block: 10px; }
+    button small { display: none; }
+    button .display { font-size: 24px; }
+    .panel { padding-block: 20px 14px; }
+    .panel:not([hidden]) { gap: 18px; }
+    .costs { display: grid; gap: 4px; width: 100%; } .costs li { display: flex; justify-content: space-between; }
+    .acts, .acts a { width: 100%; } .acts a { justify-content: center; }
+    .book { flex-basis: 100%; grid-template-columns: 64px 1fr; gap: 16px; }
+  }
+</style>
+<script>
+  const bar = document.querySelector<HTMLElement>('.bar');
+  const buttons = [...(bar?.querySelectorAll<HTMLButtonElement>('button[aria-controls]') ?? [])];
+  const open = (chosen?: HTMLButtonElement) => buttons.forEach((b) => {
+    const on = b === chosen;
+    b.setAttribute('aria-expanded', String(on));
+    document.getElementById(b.getAttribute('aria-controls')!)!.hidden = !on;
+  });
+  buttons.forEach((b) => b.addEventListener('click', () => open(b.getAttribute('aria-expanded') === 'true' ? undefined : b)));
+  addEventListener('keydown', (e) => {
+    const on = buttons.find((b) => b.getAttribute('aria-expanded') === 'true');
+    if (e.key === 'Escape' && on) { open(); on.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (bar && !bar.contains(e.target as Node)) open(); });
+</script>

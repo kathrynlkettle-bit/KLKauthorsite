@@ -260,6 +260,301 @@
       "order": 100
     },
     {
+      "key": "home.bar.teach",
+      "page": "Home",
+      "what": "Bottom bar: first choice",
+      "text": "I teach",
+      "order": 500
+    },
+    {
+      "key": "home.bar.teach.hint",
+      "page": "Home",
+      "what": "Bottom bar: under the first choice",
+      "text": "Visits, prices, free lessons",
+      "order": 510
+    },
+    {
+      "key": "home.bar.lessons",
+      "page": "Home",
+      "what": "Bottom bar: free lessons link",
+      "text": "Free lessons and guides",
+      "order": 520,
+      "link": "/for-schools#resources"
+    },
+    {
+      "key": "home.bar.read",
+      "page": "Home",
+      "what": "Bottom bar: second choice",
+      "text": "I read",
+      "order": 530
+    },
+    {
+      "key": "home.bar.read.hint",
+      "page": "Home",
+      "what": "Bottom bar: under the second choice",
+      "text": "Two books, where to buy them",
+      "order": 540
+    },
+    {
+      "key": "home.bar.look",
+      "page": "Home",
+      "what": "Bottom bar: link to a book’s page",
+      "text": "Look inside",
+      "order": 550
+    },
+    {
+      "key": "book-control-alter-delete.intro",
+      "page": "Book page: Control Alter Delete",
+      "what": "Line above page 1",
+      "text": "",
+      "order": 10
+    },
+    {
+      "key": "book-control-alter-delete.notes.title",
+      "page": "Book page: Control Alter Delete",
+      "what": "Heading over the margin notes",
+      "text": "In the margin",
+      "order": 20
+    },
+    {
+      "key": "book-control-alter-delete.page.1",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 1. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 30
+    },
+    {
+      "key": "book-control-alter-delete.note.1",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 1. Leave empty for none",
+      "text": "",
+      "order": 35
+    },
+    {
+      "key": "book-control-alter-delete.page.2",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 2. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 40
+    },
+    {
+      "key": "book-control-alter-delete.note.2",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 2. Leave empty for none",
+      "text": "",
+      "order": 45
+    },
+    {
+      "key": "book-control-alter-delete.page.3",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 3. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 50
+    },
+    {
+      "key": "book-control-alter-delete.note.3",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 3. Leave empty for none",
+      "text": "",
+      "order": 55
+    },
+    {
+      "key": "book-control-alter-delete.page.4",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 4. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 60
+    },
+    {
+      "key": "book-control-alter-delete.note.4",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 4. Leave empty for none",
+      "text": "",
+      "order": 65
+    },
+    {
+      "key": "book-control-alter-delete.page.5",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 5. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 70
+    },
+    {
+      "key": "book-control-alter-delete.note.5",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 5. Leave empty for none",
+      "text": "",
+      "order": 75
+    },
+    {
+      "key": "book-control-alter-delete.page.6",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 6. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 80
+    },
+    {
+      "key": "book-control-alter-delete.note.6",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 6. Leave empty for none",
+      "text": "",
+      "order": 85
+    },
+    {
+      "key": "book-control-alter-delete.page.7",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 7. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 90
+    },
+    {
+      "key": "book-control-alter-delete.note.7",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 7. Leave empty for none",
+      "text": "",
+      "order": 95
+    },
+    {
+      "key": "book-control-alter-delete.page.8",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 8. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 100
+    },
+    {
+      "key": "book-control-alter-delete.note.8",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 8. Leave empty for none",
+      "text": "",
+      "order": 105
+    },
+    {
+      "key": "book-the-boy-i-am.intro",
+      "page": "Book page: The Boy I Am",
+      "what": "Line above page 1",
+      "text": "",
+      "order": 10
+    },
+    {
+      "key": "book-the-boy-i-am.notes.title",
+      "page": "Book page: The Boy I Am",
+      "what": "Heading over the margin notes",
+      "text": "In the margin",
+      "order": 20
+    },
+    {
+      "key": "book-the-boy-i-am.page.1",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 1. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 30
+    },
+    {
+      "key": "book-the-boy-i-am.note.1",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 1. Leave empty for none",
+      "text": "",
+      "order": 35
+    },
+    {
+      "key": "book-the-boy-i-am.page.2",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 2. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 40
+    },
+    {
+      "key": "book-the-boy-i-am.note.2",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 2. Leave empty for none",
+      "text": "",
+      "order": 45
+    },
+    {
+      "key": "book-the-boy-i-am.page.3",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 3. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 50
+    },
+    {
+      "key": "book-the-boy-i-am.note.3",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 3. Leave empty for none",
+      "text": "",
+      "order": 55
+    },
+    {
+      "key": "book-the-boy-i-am.page.4",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 4. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 60
+    },
+    {
+      "key": "book-the-boy-i-am.note.4",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 4. Leave empty for none",
+      "text": "",
+      "order": 65
+    },
+    {
+      "key": "book-the-boy-i-am.page.5",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 5. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 70
+    },
+    {
+      "key": "book-the-boy-i-am.note.5",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 5. Leave empty for none",
+      "text": "",
+      "order": 75
+    },
+    {
+      "key": "book-the-boy-i-am.page.6",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 6. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 80
+    },
+    {
+      "key": "book-the-boy-i-am.note.6",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 6. Leave empty for none",
+      "text": "",
+      "order": 85
+    },
+    {
+      "key": "book-the-boy-i-am.page.7",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 7. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 90
+    },
+    {
+      "key": "book-the-boy-i-am.note.7",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 7. Leave empty for none",
+      "text": "",
+      "order": 95
+    },
+    {
+      "key": "book-the-boy-i-am.page.8",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 8. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 100
+    },
+    {
+      "key": "book-the-boy-i-am.note.8",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 8. Leave empty for none",
+      "text": "",
+      "order": 105
+    },
+    {
       "key": "services.title",
       "page": "Talks, Workshops, More",
       "what": "Heading",
