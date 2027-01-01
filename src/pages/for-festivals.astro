@@ -1,0 +1,136 @@
+---
+// For festival programmers. Past appearances are the past events in the Wix dashboard (Events).
+import Base from '../layouts/Base.astro';
+import WixForm from '../components/WixForm.astro';
+import { eventDates, eventOver, FORMS, listEvents } from '../lib/wix';
+import { quotes, words } from '../lib/content';
+const w = await words('festivals');
+const topics = [1, 2, 3, 4].filter((n) => w.plain(`topic.${n}.title`)).map((n) => ({ title: w(`topic.${n}.title`), text: w(`topic.${n}.text`) }));
+const past = (await listEvents()).filter(eventOver);
+const praise = (await quotes('Control Alter Delete')).find((q) => q.who.includes("Children's Books Ireland"));
+---
+<Base title="For Festivals">
+  <section class="top">
+    <div class="wide">
+      <div>
+        <h1 class="display" set:html={w('title')} />
+        <p set:html={w('intro')} />
+        <a class="go" href={w.link('invite')} set:html={w('invite')} />
+      </div>
+      <img src="/images/headshot-1.jpg" alt="K.L. Kettle" width="1492" height="1600" />
+    </div>
+  </section>
+
+  <section class="topics">
+    <div class="wide">
+      <h2 class="display" set:html={w('topics.title')} />
+      <ul>{topics.map((t) => <li><h3 class="display" set:html={t.title} /><p set:html={t.text} /></li>)}</ul>
+      <p class="formats" set:html={w('formats')} />
+    </div>
+  </section>
+
+  <section class="game">
+    <div class="wide">
+      <h2 class="display" set:html={w('game.title')} />
+      <div>
+        <p set:html={w('game.text')} />
+        <a class="go" href={w.link('game.button')} target="_blank" rel="noopener" set:html={w('game.button')} />
+      </div>
+    </div>
+  </section>
+
+  {past.length > 0 && (
+    <section class="been">
+      <div class="wide">
+        <h2 class="display" set:html={w('been.title')} />
+        <ul>
+          {past.map((e) => (
+            <li>
+              <p>{eventDates(e).short}</p>
+              <div><h3 class="display"><a href={`/event-details-registration/${e.slug}`}>{e.title}</a></h3><p>{e.location?.name}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="about">
+    <div class="wide">
+      <div>
+        <h2 class="display" set:html={w('about.title')} />
+        {w.paras('about.text').map((p) => <p set:html={p} />)}
+        <a class="go" href={w.link('press')} set:html={w('press')} />
+      </div>
+      <figure>
+        <img src="/images/control-alter-delete-cover.jpg" alt="Control Alter Delete cover" width="416" height="638" loading="lazy" />
+        {praise && <figcaption><blockquote>{praise.quote}</blockquote>{praise.who.replace(/^[—-]\s*/, '')}</figcaption>}
+      </figure>
+    </div>
+  </section>
+
+  <section class="invite" id="invite">
+    <div class="wide">
+      <div><h2 class="display" set:html={w('form.title')} /><p set:html={w('form.text')} /></div>
+      <div><WixForm id={FORMS.enquiry} /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .wide { max-width: 1160px; margin-inline: auto; padding-inline: 40px; }
+  section { padding: 76px 0; line-height: 1.55; }
+  h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+  h2 { font-size: 48px; }
+  h3 { font-size: 30px; }
+  ul { list-style: none; padding: 0; }
+  .go { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 140px; margin-top: 32px; padding: 8px 22px; background: #000; color: #fff; font-weight: 600; text-decoration: none; }
+  .go:hover { background: var(--deep-teal); }
+
+  .top { background: #000; color: #fff; padding: 64px 0 80px; }
+  .top .wide { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px 80px; align-items: center; }
+  .top h1 { font-size: 60px; }
+  .top p { margin-top: 24px; font-size: 21px; }
+  .top img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .top .go { background: #fff; color: #000; }
+  .top .go:hover { background: var(--yellow); }
+  .top :focus-visible { outline-color: #fff; }
+
+  .topics ul { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 64px; margin-top: 44px; }
+  .topics li { padding-top: 20px; border-top: 2px solid #000; }
+  .topics h3 { margin-bottom: 12px; }
+  .formats { margin-top: 52px; max-width: 62ch; font-size: 21px; }
+
+  .game { background: var(--yellow); color: #000; }
+  .game .wide { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: center; }
+  .game h2 { font-size: 72px; }
+  .game p { font-size: 21px; }
+  .game :focus-visible { outline-color: #000; }
+
+  .been ul { margin-top: 32px; }
+  .been li { position: relative; display: grid; grid-template-columns: 170px 1fr; gap: 40px; align-items: baseline; padding: 24px 0; border-top: 2px solid #000; }
+  .been h3 { font-size: 27px; margin-bottom: 6px; }
+  .been a { text-decoration: none; }
+  .been a::after { content: ''; position: absolute; inset: 0; }
+  .been li:hover a { text-decoration: underline; text-decoration-thickness: 2px; }
+
+  .about { border-top: 2px solid #000; }
+  .about .wide { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px 80px; align-items: start; }
+  .about p { margin-top: 22px; }
+  figure { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: start; }
+  figure img { display: block; width: 100%; }
+  blockquote { margin-bottom: 10px; font-size: 21px; line-height: 1.4; }
+
+  .invite { border-top: 2px solid #000; }
+  .invite .wide { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px 80px; align-items: start; }
+  .invite p { margin-top: 20px; }
+
+  @media (max-width: 1000px) { .about .wide, .invite .wide { grid-template-columns: 1fr; } }
+  @media (max-width: 750px) {
+    section { padding: 52px 0; } .wide { padding-inline: 22px; } h2 { font-size: 34px; } h3 { font-size: 25px; }
+    .top { padding: 32px 0 52px; } .top h1 { font-size: 42px; } .top p, .game p, .formats { font-size: 19px; }
+    .top .wide, .game .wide, .topics ul { grid-template-columns: 1fr; } .topics ul { gap: 36px; margin-top: 32px; }
+    .game h2 { font-size: 52px; }
+    .been li { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; } .been h3 { font-size: 24px; }
+    figure { grid-template-columns: 110px 1fr; gap: 18px; } blockquote { font-size: 19px; }
+  }
+</style>

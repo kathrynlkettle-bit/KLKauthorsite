@@ -1543,6 +1543,163 @@
       "what": "Line before the copies that need an event code",
       "text": "Came to an event and missed out? You can order with your event code.",
       "order": 20
+    },
+    {
+      "key": "festivals.title",
+      "page": "For Festivals",
+      "what": "Heading",
+      "text": "Planning your 2027 line-up?",
+      "order": 10
+    },
+    {
+      "key": "festivals.intro",
+      "page": "For Festivals",
+      "what": "Introduction",
+      "text": "I’m K.L. Kettle: YA novelist, tech leader and futurist who works where truth, power and control collide. I’d love to talk about it at your festival.",
+      "order": 20
+    },
+    {
+      "key": "festivals.invite",
+      "page": "For Festivals",
+      "what": "Button",
+      "text": "Invite me",
+      "order": 30,
+      "link": "#invite"
+    },
+    {
+      "key": "festivals.topics.title",
+      "page": "For Festivals",
+      "what": "Topics: heading",
+      "text": "What we could talk about",
+      "order": 40
+    },
+    {
+      "key": "festivals.topic.1.title",
+      "page": "For Festivals",
+      "what": "Topic 1: heading",
+      "text": "The truth about tech",
+      "order": 50
+    },
+    {
+      "key": "festivals.topic.1.text",
+      "page": "For Festivals",
+      "what": "Topic 1: text",
+      "text": "What AI can do, what it can’t, and what it should be allowed to do. Your audience helps separate truth from fiction.",
+      "order": 60
+    },
+    {
+      "key": "festivals.topic.2.title",
+      "page": "For Festivals",
+      "what": "Topic 2: heading",
+      "text": "Perfectly dystopian",
+      "order": 70
+    },
+    {
+      "key": "festivals.topic.2.text",
+      "page": "For Festivals",
+      "what": "Topic 2: text",
+      "text": "How to build a world that looks perfect until you look closely, and why dystopias are really about hope.",
+      "order": 80
+    },
+    {
+      "key": "festivals.topic.3.title",
+      "page": "For Festivals",
+      "what": "Topic 3: heading",
+      "text": "In praise of boredom",
+      "order": 90
+    },
+    {
+      "key": "festivals.topic.3.text",
+      "page": "For Festivals",
+      "what": "Topic 3: text",
+      "text": "Stories start when your mind wanders. What happens when someone works out how to capture that space and sell it back to us?",
+      "order": 100
+    },
+    {
+      "key": "festivals.topic.4.title",
+      "page": "For Festivals",
+      "what": "Topic 4: heading",
+      "text": "The social media ban: it’s complicated",
+      "order": 110
+    },
+    {
+      "key": "festivals.topic.4.text",
+      "page": "For Festivals",
+      "what": "Topic 4: text",
+      "text": "Should we keep young people off the platforms, or make the platforms safe? I’m a novelist and a technologist, and I can argue with myself.",
+      "order": 120
+    },
+    {
+      "key": "festivals.formats",
+      "page": "For Festivals",
+      "what": "Topics: closing line",
+      "text": "Put me on a panel, in conversation, on stage on my own or in a workshop. I also do sessions for schools programmes.",
+      "order": 130
+    },
+    {
+      "key": "festivals.game.title",
+      "page": "For Festivals",
+      "what": "Game: heading",
+      "text": "Bored Yet?",
+      "order": 140
+    },
+    {
+      "key": "festivals.game.text",
+      "page": "For Festivals",
+      "what": "Game: text",
+      "text": "A free browser game set in the world of Control Alter Delete. It’s a very dull screen with a hidden door, and the less you do, the closer you get. It works on a big screen, so a whole room can try it together.",
+      "order": 150
+    },
+    {
+      "key": "festivals.game.button",
+      "page": "For Festivals",
+      "what": "Game: button",
+      "text": "Can you find the door?",
+      "order": 160,
+      "link": "https://bored-yet.pages.dev/"
+    },
+    {
+      "key": "festivals.been.title",
+      "page": "For Festivals",
+      "what": "Past events: heading",
+      "text": "Where I’ve been",
+      "order": 170
+    },
+    {
+      "key": "festivals.about.title",
+      "page": "For Festivals",
+      "what": "About: heading",
+      "text": "About me",
+      "order": 180
+    },
+    {
+      "key": "festivals.about.text",
+      "page": "For Festivals",
+      "what": "About: text",
+      "text": "My debut, The Boy I Am (Little Tiger, 2021), was nominated for the 2022 Carnegie and came second in both the Sheffield Children’s Book Award and the SCBWI British Isles Crystal Kite. Control Alter Delete followed in 2026.\n\nI was made in Birmingham, and I live and write in London. When I’m not writing, I work around the world as a senior technologist, transforming business with technology. I care about women leading in tech, and about creativity having a place there.",
+      "order": 190
+    },
+    {
+      "key": "festivals.press",
+      "page": "For Festivals",
+      "what": "About: button",
+      "text": "Bio, photos and covers",
+      "order": 200,
+      "link": "/event-support"
+    },
+    {
+      "key": "festivals.form.title",
+      "page": "For Festivals",
+      "what": "Form: heading",
+      "text": "Invite me",
+      "order": 210
+    },
+    {
+      "key": "festivals.form.text",
+      "page": "For Festivals",
+      "what": "Form: text",
+      "text": "Tell me your dates, your audience and what you have in mind.",
+      "order": 220
     }
   ],
   "links": [
@@ -1755,6 +1912,12 @@
       "label": "What you need",
       "link": "/for-schools/learning-from-you",
       "order": 30
+    },
+    {
+      "list": "Main menu",
+      "label": "For Festivals",
+      "link": "/for-festivals",
+      "order": 45
     }
   ],
   "quotes": [
@@ -1936,6 +2099,13 @@
       "path": "/tiny-stories-big-ideas",
       "title": "Tiny Stories, Big Ideas",
       "order": 170
+    },
+    {
+      "page": "For Festivals",
+      "path": "/for-festivals",
+      "title": "For Festivals",
+      "description": "Book K.L. Kettle, YA novelist and technologist, for your 2027 festival: talks and panels on AI, dystopia, boredom and social media.",
+      "order": 45
     }
   ]
 }
