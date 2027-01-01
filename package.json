@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/wrangler-config.mjs",
     "check": "astro check",
     "deploy": "cf deploy --prebuilt"
   },
