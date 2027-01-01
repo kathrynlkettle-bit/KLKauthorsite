@@ -56,7 +56,7 @@ export async function quotes(about: string) {
     .map((r) => ({ quote: String(r.quote ?? ''), who: String(r.who ?? '') }));
 }
 
-/** Search title, description and hidden AI note for an address. A path ending in * covers everything under it. */
+/** Search title, description, hidden AI note and hidden trap email for an address. A path ending in * covers everything under it. */
 export async function pageInfo(path: string) {
   const live = await rows('SitePages');
   const list: Raw[] = live.length ? live : start.pages;
@@ -64,5 +64,6 @@ export async function pageInfo(path: string) {
     ?? list.find((r) => r.path?.endsWith('*') && path.startsWith(r.path.slice(0, -1)));
   if (!row) return {};
   const note = String(row.aiNote ?? '').replaceAll('{word}', row.aiWord ?? '').trim();
-  return { title: row.title as string | undefined, description: row.description as string | undefined, note };
+  const trap = /^[^\s@<>"]+@[^\s@<>"]+$/.test(String(row.trapEmail ?? '').trim()) ? String(row.trapEmail).trim() : undefined;
+  return { title: row.title as string | undefined, description: row.description as string | undefined, note, trap };
 }

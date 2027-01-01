@@ -69,6 +69,8 @@ const basket = Number(Astro.cookies.get('klk_basket')?.value) || 0;
       <slot />
       {/* Hidden note for AI agents, from Site pages in the Wix CMS. People and screen readers never meet it. */}
       {info.note && <p class="ai-note" aria-hidden="true" data-nosnippet>{info.note}</p>}
+      {/* Trap address for email scrapers, also from Site pages. The email_off marks stop Cloudflare from hiding it from them. */}
+      {info.trap && <p class="ai-note" aria-hidden="true" data-nosnippet><Fragment set:html="<!--email_off-->" /><a href={`mailto:${info.trap}`} tabindex="-1" rel="nofollow">{info.trap}</a><Fragment set:html="<!--/email_off-->" /></p>}
     </main>
     {!bare && (
       <a class="touch" href={w.link('touch')} set:html={w('touch')} />

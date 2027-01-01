@@ -33,6 +33,9 @@ A Site pages row can hold a note that people and screen readers never meet, but 
 the page do. `{word}` in the note becomes that row's code word. Mail that quotes a code word was
 written by an AI agent, and the word says which page it read. Keep the words out of this repo.
 
+The row's "Hidden trap email" is hidden the same way. Nobody is ever given that address, so mail sent
+to it most likely came from a scraper that collects addresses. Keep it out of this repo too.
+
 ## How it talks to Wix
 
 - `src/lib/content.ts` turns the CMS tables into the words on each page.
