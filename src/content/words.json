@@ -696,7 +696,7 @@
       "key": "writers.web.text",
       "page": "For Writers",
       "what": "Websites: line under the heading",
-      "text": "By an author and industry leading marketing technologist.",
+      "text": "By an author and industry leading marketing technologist.\nQuotes on request, based on what you need.",
       "order": 50
     },
     {
@@ -717,7 +717,7 @@
       "key": "writers.web.1.cost",
       "page": "For Writers",
       "what": "Websites: package 1, price",
-      "text": "£195",
+      "text": "",
       "order": 64
     },
     {
@@ -738,7 +738,7 @@
       "key": "writers.web.2.cost",
       "page": "For Writers",
       "what": "Websites: package 2, price",
-      "text": "£950",
+      "text": "",
       "order": 74
     },
     {
@@ -752,22 +752,22 @@
       "key": "writers.web.3.text",
       "page": "For Writers",
       "what": "Websites: package 3, what you get",
-      "text": "The whole site, a page per book, marketing set-up and a training session.",
+      "text": "The whole site, a page per book and marketing set-up.",
       "order": 82
     },
     {
       "key": "writers.web.3.cost",
       "page": "For Writers",
       "what": "Websites: package 3, price",
-      "text": "from £1,950",
+      "text": "",
       "order": 84
     },
     {
       "key": "writers.web.button",
       "page": "For Writers",
       "what": "Websites: button",
-      "text": "Ask about your website",
-      "link": "#enquire",
+      "text": "Set up a call",
+      "link": "/for-writers?call#enquire",
       "order": 95
     },
     {
@@ -776,6 +776,20 @@
       "what": "Heading beside the enquiry form",
       "text": "Tell me what you’re working on",
       "order": 100
+    },
+    {
+      "key": "writers.call.title",
+      "page": "For Writers",
+      "what": "Heading beside the form, after Set up a call is pressed",
+      "text": "Set up a call",
+      "order": 102
+    },
+    {
+      "key": "writers.call.message",
+      "page": "For Writers",
+      "what": "Question over the message box, after Set up a call is pressed",
+      "text": "What do you need help with, and when suits you for a call?",
+      "order": 104
     },
     {
       "key": "feedback.title",

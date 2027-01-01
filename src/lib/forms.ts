@@ -21,6 +21,9 @@ async function upload(formId: string, file: File) {
   return { fileId: String(done.id ?? 'uploaded'), displayName: String(done.displayName ?? file.name), fileType, ...(done.url ? { url: done.url } : {}) };
 }
 
+/** What a button on the site was for. Put at the top of the message, so it shows in the Wix dashboard. */
+const TOPICS: Record<string, string> = { 'website-call': 'WEBSITE CALL REQUEST' };
+
 export async function submitForm(formId: string, data: FormData): Promise<Raw> {
   const form = await getForm(formId);
   if (form.enabled === false) throw new Error('This form is closed');
@@ -40,6 +43,9 @@ export async function submitForm(formId: string, data: FormData): Promise<Raw> {
       : input.inputType === 'BOOLEAN' ? true
       : input.inputType === 'NUMBER' ? Number(words[0]) : words[0];
   }
-  await wixFetch('POST', SUBMISSIONS, { submission: { formId, submissions } });
+  const topic = TOPICS[String(data.get('_topic'))];
+  if (topic && (form.formFields as Raw[]).some((f) => inputOf(f)?.target === 'message')) submissions.message = [topic, submissions.message].filter(Boolean).join('\n\n');
+  // Without a status Wix leaves it PENDING: it answers "fine", never shows it in the dashboard, and later deletes it.
+  await wixFetch('POST', SUBMISSIONS, { submission: { formId, status: 'CONFIRMED', submissions } });
   return form;
 }

@@ -7,6 +7,8 @@ const w = await words('writers');
 // The "Talks" list in the Wix dashboard, where the audience group is "Writers". Priced services lead.
 const services = (await listTalks('Writers')).sort((a, b) => Number(!a.price) - Number(!b.price));
 const [lead, ...more] = w.paras('intro');
+// "Set up a call" opens this page with ?call, which marks the contact form as a call request.
+const call = Astro.url.searchParams.has('call');
 const packages = [1, 2, 3].filter((n) => w.plain(`web.${n}.title`));
 ---
 <Base title="Editorial services" description="Get expert editorial feedback on your YA or speculative fiction with K.L. Kettle’s professional editing services. From query critiques to partial manuscript reviews and mentoring, receive industry-aware insights to refine your writing and submission materials. Book your session today!" bar>
@@ -56,9 +58,9 @@ const packages = [1, 2, 3].filter((n) => w.plain(`web.${n}.title`));
 
   <section class="enquire" id="enquire">
     <div class="wide">
-      <h2 class="display" set:html={w('enquire.title')} />
+      <h2 class="display" set:html={w(call ? 'call.title' : 'enquire.title')} />
       <div>
-        <WixForm id={FORMS.contact} />
+        <WixForm id={FORMS.contact} topic={call ? 'website-call' : undefined} messageLabel={call ? w.plain('call.message') : undefined} />
         <details>
           <summary set:html={w('form.title')} />
           <WixForm id={FORMS.writerFeedback} next="/talks" />
