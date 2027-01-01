@@ -55,7 +55,6 @@ search engines not to list it.
 - Add the new site's address to the allowed redirect domains of the "KLK author site (git)"
   headless client in Wix.
 - Every address in `docs/live-urls.txt` must work here.
-- `/dev` needs its contents; the old page was behind a password.
 - `/dev` (menu: For Writers, Dev) was password-protected in Wix and its content isn't here. Once the
   Wix site has its other address, redirect `/dev` to the same page there, which keeps the original
   page and its password. Until then it shows the Guest Area page.
