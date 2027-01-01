@@ -2,7 +2,7 @@
 // For festival programmers. Past appearances are the past events in the Wix dashboard (Events).
 import Base from '../layouts/Base.astro';
 import WixForm from '../components/WixForm.astro';
-import { eventDates, eventOver, FORMS, listEvents } from '../lib/wix';
+import { eventDates, eventOver, FORMS, img, listEvents } from '../lib/wix';
 import { quotes, words } from '../lib/content';
 const w = await words('festivals');
 const topics = [1, 2, 3, 4].filter((n) => w.plain(`topic.${n}.title`)).map((n) => ({ title: w(`topic.${n}.title`), text: w(`topic.${n}.text`) }));
@@ -48,6 +48,7 @@ const praise = (await quotes('Control Alter Delete')).find((q) => q.who.includes
             <li>
               <p>{eventDates(e).short}</p>
               <div><h3 class="display"><a href={`/event-details-registration/${e.slug}`}>{e.title}</a></h3><p>{e.location?.name}</p></div>
+              {e.mainImage && <img src={img(e.mainImage.url, 440, 440)} alt="" width="220" height="220" loading="lazy" />}
             </li>
           ))}
         </ul>
@@ -106,14 +107,16 @@ const praise = (await quotes('Control Alter Delete')).find((q) => q.who.includes
   .game p { font-size: 21px; }
   .game :focus-visible { outline-color: #000; }
 
+  .been { background: rgb(10 68 90); color: #fff; }
+  .been :focus-visible { outline-color: #fff; }
   .been ul { margin-top: 32px; }
-  .been li { position: relative; display: grid; grid-template-columns: 170px 1fr; gap: 40px; align-items: baseline; padding: 24px 0; border-top: 2px solid #000; }
+  .been li { position: relative; display: grid; grid-template-columns: 170px 1fr 220px; gap: 40px; align-items: center; padding: 28px 0; border-top: 2px solid; }
+  .been img { display: block; width: 100%; }
   .been h3 { font-size: 27px; margin-bottom: 6px; }
   .been a { text-decoration: none; }
   .been a::after { content: ''; position: absolute; inset: 0; }
   .been li:hover a { text-decoration: underline; text-decoration-thickness: 2px; }
 
-  .about { border-top: 2px solid #000; }
   .about .wide { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px 80px; align-items: start; }
   .about p { margin-top: 22px; }
   figure { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: start; }
@@ -130,7 +133,7 @@ const praise = (await quotes('Control Alter Delete')).find((q) => q.who.includes
     .top { padding: 32px 0 52px; } .top h1 { font-size: 42px; } .top p, .game p, .formats { font-size: 19px; }
     .top .wide, .game .wide, .topics ul { grid-template-columns: 1fr; } .topics ul { gap: 36px; margin-top: 32px; }
     .game h2 { font-size: 52px; }
-    .been li { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; } .been h3 { font-size: 24px; }
+    .been li { grid-template-columns: 1fr 120px; gap: 6px 18px; align-items: start; padding: 22px 0; } .been li > p, .been li > div { grid-column: 1; } .been img { grid-column: 2; grid-row: 1 / span 2; } .been h3 { font-size: 24px; }
     figure { grid-template-columns: 110px 1fr; gap: 18px; } blockquote { font-size: 19px; }
   }
 </style>
