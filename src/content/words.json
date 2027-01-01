@@ -940,6 +940,107 @@
       "what": "Text",
       "text": "Try the [home page](/), or [get in touch](/contact-8).",
       "order": 20
+    },
+    {
+      "key": "tiny.title",
+      "page": "Tiny Stories, Big Ideas",
+      "what": "Heading",
+      "text": "Tiny Stories, Big Ideas",
+      "order": 10
+    },
+    {
+      "key": "tiny.ready",
+      "page": "Tiny Stories, Big Ideas",
+      "what": "Heading above the downloads",
+      "text": "Available to download",
+      "order": 20
+    },
+    {
+      "key": "tiny.soon",
+      "page": "Tiny Stories, Big Ideas",
+      "what": "Heading above things not ready yet",
+      "text": "Coming soon",
+      "order": 30
+    },
+    {
+      "key": "tiny.button",
+      "page": "Tiny Stories, Big Ideas",
+      "what": "Download button",
+      "text": "Download",
+      "order": 40
+    },
+    {
+      "key": "tiny.1.title",
+      "page": "Tiny Stories, Big Ideas",
+      "what": "Item 1: heading. Its Link is the file",
+      "text": "Worksheet(s)",
+      "order": 50,
+      "link": "/_files/ugd/e9101d_38ad8dcfbc55495191d8b58607b68f7c.pdf"
+    },
+    {
+      "key": "tiny.1.text",
+      "page": "Tiny Stories, Big Ideas",
+      "what": "Item 1: text",
+      "text": "Please print the following worksheets in advance of the Class (one set of 4 pages per student)",
+      "order": 60
+    },
+    {
+      "key": "tiny.2.title",
+      "page": "Tiny Stories, Big Ideas",
+      "what": "Item 2: heading. Its Link is the file",
+      "text": "Presentation",
+      "order": 70,
+      "link": "/_files/ugd/e9101d_35547cef32ec4be0b5af7328d650e596.pdf"
+    },
+    {
+      "key": "tiny.2.text",
+      "page": "Tiny Stories, Big Ideas",
+      "what": "Item 2: text",
+      "text": "Here is the presentation in PDF format - if a Powerpoint or Google Sheets format is preferred please let me know.",
+      "order": 80
+    },
+    {
+      "key": "tiny.3.title",
+      "page": "Tiny Stories, Big Ideas",
+      "what": "Item 3: heading. Its Link is the file",
+      "text": "Lesson Plan",
+      "order": 90,
+      "link": "/_files/ugd/e9101d_7bc492d68b3b486aae47f706456a9d5e.pdf"
+    },
+    {
+      "key": "tiny.3.text",
+      "page": "Tiny Stories, Big Ideas",
+      "what": "Item 3: text",
+      "text": "To help prepare for the day, consolidate learning and more, here is a lesson plan document.",
+      "order": 100
+    },
+    {
+      "key": "tiny.4.title",
+      "page": "Tiny Stories, Big Ideas",
+      "what": "Item 4: heading. Add a Link to move it out of Coming soon",
+      "text": "Examples",
+      "order": 110
+    },
+    {
+      "key": "tiny.4.text",
+      "page": "Tiny Stories, Big Ideas",
+      "what": "Item 4: text",
+      "text": "To help with learning displays or follow-up classes here are some publically available short fiction examples, and a list of books or sites where other examples can be found.",
+      "order": 120
+    },
+    {
+      "key": "tiny.5.title",
+      "page": "Tiny Stories, Big Ideas",
+      "what": "Item 5: heading. Add a Link to move it out of Coming soon",
+      "text": "Follow ups",
+      "order": 130
+    },
+    {
+      "key": "tiny.5.text",
+      "page": "Tiny Stories, Big Ideas",
+      "what": "Item 5: text",
+      "text": "A document including follow up links, info and worksheets for additional activies",
+      "order": 140
     }
   ],
   "links": [
@@ -1327,6 +1428,12 @@
       "page": "All blog posts",
       "path": "/post/*",
       "order": 160
+    },
+    {
+      "page": "Tiny Stories, Big Ideas",
+      "path": "/tiny-stories-big-ideas",
+      "title": "Tiny Stories, Big Ideas",
+      "order": 170
     }
   ]
 }

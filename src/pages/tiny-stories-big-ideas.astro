@@ -1,4 +1,42 @@
 ---
-import GuestArea from "../components/GuestArea.astro";
+// Workshop downloads for schools. Not in the menu or search engines; the After booking page links here.
+import Base from '../layouts/Base.astro';
+import { words } from '../lib/content';
+const w = await words('tiny');
+const items = [1, 2, 3, 4, 5]
+  .map((n) => ({ title: w(`${n}.title`), text: w(`${n}.text`), href: w.link(`${n}.title`) }))
+  .filter((i) => i.title);
+// An item moves from "Coming soon" to the downloads as soon as its row in the CMS has a link.
+const groups = [
+  { title: w('ready'), list: items.filter((i) => i.href) },
+  { title: w('soon'), list: items.filter((i) => !i.href) },
+].filter((g) => g.list.length);
 ---
-<GuestArea />
+<Base title="Tiny Stories, Big Ideas" noindex>
+  <section class="top"><h1 set:html={w('title')} /></section>
+  {groups.map((g) => (
+    <section class="group">
+      <h2 class="display" set:html={g.title} />
+      <ul>{g.list.map((i) => (
+        <li>
+          <h3 set:html={i.title} />
+          <p set:html={i.text} />
+          {i.href && <a class="btn teal" href={i.href} target="_blank" rel="noopener"><Fragment set:html={w('button')} /><span class="sr">: <Fragment set:html={i.title} /></span></a>}
+        </li>
+      ))}</ul>
+    </section>
+  ))}
+</Base>
+<style>
+  .top { width: 1120px; max-width: 100%; margin: 40px auto 0; padding: 72px 20px; background: var(--blue); text-align: center; }
+  h1 { color: var(--yellow); }
+  .group { width: 1120px; max-width: 100%; margin: 0 auto; padding: 64px 40px 0; text-align: center; }
+  .group:last-child { padding-bottom: 64px; }
+  h2 { font-size: 38px; line-height: 1.4; color: var(--coral); margin-bottom: 40px; }
+  ul { list-style: none; padding: 0 0 64px; display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 80px; border-bottom: 1px solid var(--gold); }
+  li { width: 270px; display: flex; flex-direction: column; align-items: center; }
+  h3 { font-size: 20px; font-style: italic; font-weight: 600; line-height: 27px; color: var(--navy); margin-bottom: 20px; }
+  p { font-size: 16px; line-height: 28.8px; color: var(--teal); margin-bottom: 28px; }
+  .btn { margin-top: auto; min-width: 142px; }
+  @media (max-width: 750px) { .top { margin: 0; padding: 40px 20px; } .group { padding: 40px 24px 0; } ul { padding-bottom: 40px; } li { width: 300px; max-width: 100%; } }
+</style>

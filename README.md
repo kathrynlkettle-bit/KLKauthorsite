@@ -52,4 +52,4 @@ It is built for Cloudflare Workers.
 - Add the new site's address to the allowed redirect domains of the "KLK author site (git)"
   headless client in Wix.
 - Every address in `docs/live-urls.txt` must work here.
-- `/dev` and `/tiny-stories-big-ideas` need their contents; the old ones were behind a password.
+- `/dev` needs its contents; the old page was behind a password.
