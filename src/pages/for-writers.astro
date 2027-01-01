@@ -4,8 +4,8 @@ import WixForm from '../components/WixForm.astro';
 import { FORMS, listTalks } from '../lib/wix';
 import { words } from '../lib/content';
 const w = await words('writers');
-// The "Talks" list in the Wix dashboard, where the audience group is "Writers". Priced services lead.
-const services = (await listTalks('Writers')).sort((a, b) => Number(!a.price) - Number(!b.price));
+// The "Talks" list in the Wix dashboard, where the audience group is "Writers". Cheapest first; anything without a price goes last.
+const services = (await listTalks('Writers')).sort((a, b) => (a.price || Infinity) - (b.price || Infinity) || 0);
 const [lead, ...more] = w.paras('intro');
 // "Set up a call" opens this page with ?call, which marks the contact form as a call request.
 const call = Astro.url.searchParams.has('call');
