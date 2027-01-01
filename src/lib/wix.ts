@@ -124,6 +124,12 @@ export async function listEvents(): Promise<Raw[]> {
   return ((res.events ?? []) as Raw[]).sort((a, b) => start(b).localeCompare(start(a)));
 }
 
+/** True once an event has finished. One with no date yet still counts as coming up. */
+export const eventOver = (event: Raw) => {
+  const s = event.dateAndTimeSettings ?? {}, end = s.endDate ?? s.startDate;
+  return !s.dateAndTimeTbd && Boolean(end) && new Date(end).getTime() < Date.now();
+};
+
 export function eventDates(event: Raw) {
   const s = event.dateAndTimeSettings ?? {};
   if (s.dateAndTimeTbd || !s.startDate) return { short: 'Date to be confirmed', long: s.dateAndTimeTbdMessage ?? 'Date to be confirmed' };

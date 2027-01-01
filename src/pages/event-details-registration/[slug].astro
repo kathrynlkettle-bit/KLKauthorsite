@@ -1,46 +1,66 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { eventDates, img, listEvents } from '../../lib/wix';
+import ChoiceBar from '../../components/ChoiceBar.astro';
+import VisitBand from '../../components/VisitBand.astro';
+import { eventDates, eventOver, img, listEvents } from '../../lib/wix';
+import { words } from '../../lib/content';
 import { richText } from '../../lib/richtext';
 const e = (await listEvents()).find((x) => x.slug === Astro.params.slug);
 if (!e) return Astro.rewrite('/404');
 const reg = e.registration ?? {}, place = e.location ?? {}, geo = place.address?.geocode;
-const open = String(reg.status ?? '').startsWith('OPEN');
-const closed = !open && reg.type !== 'NONE';
+const w = await words('calendar');
+const over = eventOver(e);
+const open = !over && String(reg.status ?? '').startsWith('OPEN');
+const closed = !over && !open && reg.type !== 'NONE';
 const where = [place.name, place.address?.formattedAddress].filter(Boolean).join(', ');
 const about = richText(e.description);
 const page = new URL(Astro.url.pathname, Astro.site).href, link = encodeURIComponent(page);
 const share = [['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${link}`], ['X', `https://x.com/intent/post?url=${link}&text=${encodeURIComponent(e.title)}`], ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${link}`]];
 ---
-<Base title={e.title} description={e.shortDescription} image={e.mainImage && img(e.mainImage.url, 1200, 630)}>
+<Base title={e.title} description={e.shortDescription} image={e.mainImage && img(e.mainImage.url, 1200, 630)} bar>
   <article>
     <header>
-      <h1>{e.title}</h1>
-      <p class="when">{eventDates(e).short}<i>|</i>{place.name}</p>
-      <p class="short">{e.shortDescription}</p>
-      {open && reg.external?.url && <a class="btn navy" href={reg.external.url} target="_blank" rel="noopener">Get tickets</a>}
-      {open && !reg.external?.url && reg.type !== 'NONE' && <a class="btn navy" href="/contact-8">Get in touch to book</a>}
-      {closed && <p class="closed">Registration is closed<br /><a href="/calendar">See other events</a></p>}
+      <p><a href="/calendar" set:html={w('back')} /></p>
+      <h1 class="display">{e.title}</h1>
+      <p class="when">{[eventDates(e).short, place.name].filter(Boolean).join(', ')}</p>
+      {over && <p class="over" set:html={w('over')} />}
+      {open && reg.external?.url && <a class="go" href={reg.external.url} target="_blank" rel="noopener">Get tickets</a>}
+      {open && !reg.external?.url && reg.type !== 'NONE' && <a class="go" href="/contact-8">Get in touch to book</a>}
+      {closed && <p class="over">Registration is closed</p>}
     </header>
-    {e.mainImage && <img src={img(e.mainImage.url, 1958, 1104)} alt={e.title} width="979" height="552" />}
-    <div class="text">
-      <h2>Time &amp; Location</h2><p>{eventDates(e).long}</p><p>{where}</p>
-      {about && <><h2>About the event</h2><div class="rich" set:html={about} /></>}
-      {geo && <p class="map"><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}`} target="_blank" rel="noopener">See it on a map</a></p>}
-      <h2>Share this event</h2><p class="share">{share.map(([name, href]) => <a href={href} target="_blank" rel="noopener">{name}</a>)}</p>
+    <div class="body">
+      <div class="text">
+        {e.shortDescription && <p class="short">{e.shortDescription}</p>}
+        {about && <div class="rich" set:html={about} />}
+      </div>
+      <div class="facts">
+        {e.mainImage && <img src={img(e.mainImage.url, 840)} alt="" width="420" />}
+        <h2 class="display">Time &amp; Location</h2>
+        <p>{eventDates(e).long}</p><p>{where}</p>
+        {geo && <p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}`} target="_blank" rel="noopener">See it on a map</a></p>}
+        {!over && <><h2 class="display">Share this event</h2><p class="share">{share.map(([name, href]) => <a href={href} target="_blank" rel="noopener">{name}</a>)}</p></>}
+      </div>
     </div>
   </article>
+  <VisitBand />
+  <ChoiceBar />
 </Base>
 <style>
-  article { background: linear-gradient(rgb(4 19 44 / .1) 0 0) top/100% 660px no-repeat; }
-  header { text-align: center; padding: 65px 20px 60px; }
-  h1 { font-size: 60px; line-height: 72px; width: 843px; max-width: 100%; margin: 0 auto 24px; }
-  .when i { font-style: normal; margin: 0 12px; } .when { line-height: 25px; }
-  .short { font-size: 16px; line-height: 24px; width: 560px; max-width: 100%; margin: 18px auto 0; }
-  .closed { margin-top: 85px; font-size: 16px; line-height: 24px; } header .btn { margin-top: 32px; }
-  article > img { display: block; margin: 0 auto 50px; width: 979px; max-width: 100%; object-fit: cover; }
-  .text { width: 843px; max-width: calc(100% - 40px); margin: 0 auto; padding-bottom: 60px; font-size: 16px; line-height: 26px; }
-  h2 { font-size: 30px; line-height: 39px; margin: 60px 0 15px; } h2:first-child { margin-top: 0; }
-  .map { margin-top: 24px; } .share { display: flex; gap: 24px; }
-  @media (max-width: 750px) { h1 { font-size: 34px; line-height: 1.25; } header { padding: 32px 20px; } .closed { margin-top: 32px; } }
+  header, .body { padding-inline: max(40px, calc(50vw - 540px)); }
+  header { background: #000; color: #fff; padding-block: 40px 72px; }
+  h1 { font-size: 54px; line-height: 1.15; max-width: 20em; margin: 24px 0 20px; text-wrap: balance; }
+  .when { font-size: 21px; } .over { color: var(--yellow); }
+  .go { display: inline-flex; align-items: center; min-height: 48px; margin-top: 28px; padding: 8px 22px; background: var(--yellow); color: #000; font-weight: 600; text-decoration: none; }
+  .go:hover { text-decoration: underline; }
+  .body { display: grid; grid-template-columns: 1fr 380px; gap: 72px; align-items: start; padding-block: 72px 88px; line-height: 1.6; }
+  .text { max-width: 62ch; } .short { font-size: 22px; line-height: 1.5; } .short + .rich { margin-top: 28px; }
+  .facts img { display: block; width: 100%; margin-bottom: 32px; }
+  h2 { font-size: 26px; line-height: 1.2; margin-bottom: 10px; } p + h2 { margin-top: 32px; }
+  .share { display: flex; gap: 24px; }
+  @media (max-width: 1000px) { .body { grid-template-columns: 1fr 280px; gap: 40px; } }
+  @media (max-width: 750px) {
+    header, .body { padding-inline: 22px; } header { padding-block: 24px 48px; }
+    h1 { font-size: 36px; margin: 16px 0; } .when { font-size: 19px; }
+    .body { grid-template-columns: 1fr; padding-block: 44px 56px; } .short { font-size: 20px; }
+  }
 </style>
