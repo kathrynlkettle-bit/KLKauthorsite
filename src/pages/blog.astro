@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { listPosts } from '../lib/wix';
+const posts = await listPosts();
+const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Base title="Blog">
+  <div class="wrap">
+    {posts.map((p) => (
+      <article>
+        <h2><a href={`/post/${p.slug}`}>{p.title}</a></h2>
+        <p>{date.format(new Date(p.firstPublishedDate))} · {p.minutesToRead} min read</p>
+        <p>{p.excerpt}</p>
+      </article>
+    ))}
+  </div>
+</Base>

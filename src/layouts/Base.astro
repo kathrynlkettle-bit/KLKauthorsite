@@ -1,0 +1,38 @@
+---
+import site from '../content/site.json';
+import '../styles/theme.css';
+interface Props { title: string; description?: string }
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | {site.title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="wordmark"><a href="/">{site.wordmark}</a></p>
+      <div class="wrap">
+        <p class="tagline">{site.tagline}</p>
+        <nav class="site-nav" aria-label="Site">
+          <ul>
+            {site.nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
+                {item.children && <ul>{item.children.map((c) => <li><a href={c.href} aria-current={current(c.href)}>{c.label}</a></li>)}</ul>}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">{site.copyright}</footer>
+  </body>
+</html>

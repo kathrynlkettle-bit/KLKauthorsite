@@ -1,0 +1,19 @@
+{
+  "title": "K L Kettle",
+  "wordmark": ".K.L. Kettle.",
+  "tagline": "Author, Speaker, Nerd",
+  "copyright": "©2026 by K.L.Kettle.",
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Calendar", "href": "/calendar" },
+    { "label": "Shop", "href": "/talks" },
+    { "label": "For Schools", "href": "/for-schools", "children": [
+      { "label": "Talks, Workshops, More", "href": "/services-4" },
+      { "label": "After booking", "href": "/event-support" },
+      { "label": "Learning from you", "href": "/for-schools/learning-from-you" }
+    ] },
+    { "label": "For Writers", "href": "/for-writers", "children": [{ "label": "Dev", "href": "/dev" }] },
+    { "label": "Blog", "href": "/blog" },
+    { "label": "Contact", "href": "/contact-8" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "klkauthorsite",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.1",
+    "astro": "^7.5.8",
+    "wrangler": "^4.177.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  }
+}
