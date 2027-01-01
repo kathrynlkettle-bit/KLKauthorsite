@@ -149,7 +149,7 @@
       "key": "home.visits.title",
       "page": "Home",
       "what": "School visits: heading",
-      "text": "Put an author in the room",
+      "text": "Bring a YA novelist, tech leader and futurist who works where truth, power and control collide into your school.",
       "order": 320
     },
     {
@@ -185,7 +185,7 @@
       "key": "home.price.1.cost",
       "page": "Home",
       "what": "Prices: first price",
-      "text": "£80",
+      "text": "£120",
       "order": 370
     },
     {
@@ -586,7 +586,7 @@
       "key": "services.intro",
       "page": "Talks, Workshops, More",
       "what": "Introduction",
-      "text": "Looking to book a talk, workshop, or a full author visit for your school, library, or festival? Get in touch and I'll help you find the right fit. I work with SOA recommended rates for events and travel. Virtual events for £80/45 mins, £100 for 1hour in person visits, half-day visits are £275 and full-day visits are £450.",
+      "text": "Looking to book a talk, workshop, or a full author visit for your school, library, or festival? Get in touch and I'll help you find the right fit. I work with SOA recommended rates for events and travel. Virtual events for £120/45 mins, £100 for 1hour in person visits, half-day visits are £275 and full-day visits are £450.",
       "order": 20
     },
     {
@@ -1176,7 +1176,7 @@
       "key": "schools.room.title",
       "page": "For Schools",
       "what": "Author in the room: heading",
-      "text": "Put an author in the room",
+      "text": "Bring a YA novelist, tech leader and futurist who works where truth, power and control collide into your school.",
       "order": 50
     },
     {

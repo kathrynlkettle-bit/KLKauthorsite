@@ -131,7 +131,7 @@ const itemsOf = (id: string) => lists.find((l) => l.id === id)!.items;
   ul { list-style: none; padding: 0; }
 
   .top { background: #000; color: #fff; padding: 64px 0 80px; }
-  .top h1 { font-size: 60px; }
+  .top h1 { font-size: 46px; line-height: 1.2; max-width: 22em; }
   .top p { margin-top: 24px; max-width: 62ch; font-size: 21px; text-wrap: balance; }
   .jump { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
   .jump a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 22px; border: 2px solid #fff; color: #fff; font-weight: 600; text-decoration: none; }
@@ -196,7 +196,7 @@ const itemsOf = (id: string) => lists.find((l) => l.id === id)!.items;
   }
   @media (max-width: 750px) {
     .wide { padding-inline: 22px; }
-    .top { padding: 32px 0 52px; } .top h1 { font-size: 42px; } .top p { font-size: 19px; }
+    .top { padding: 32px 0 52px; } .top h1 { font-size: 31px; line-height: 1.25; } .top p { font-size: 19px; }
     .jump { display: grid; }
     .ways, .resources, .why { padding: 52px 0; }
     .ways ul, .why .wide, .note .wide { grid-template-columns: 1fr; } .ways ul { gap: 28px; } .ways h2 { font-size: 28px; }
