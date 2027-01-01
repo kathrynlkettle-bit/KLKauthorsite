@@ -101,12 +101,12 @@ const w = await words('home');
 </Base>
 <style>
   .hero { background: #000; color: #fff; }
-  .canvas { position: relative; width: 980px; height: 588px; margin-inline: auto; }
-  .canvas > * { position: absolute; }
-  .hero h1 { left: 35px; top: 31px; font-size: 72px; font-weight: 700; line-height: 106px; }
-  .hero h1 :global(strong) { display: block; }
+  .canvas { position: relative; width: 980px; min-height: 588px; margin-inline: auto; padding: 31px 0 60px 35px; }
+  .visit, .quote { position: absolute; }
+  .hero h1 { width: 535px; font-size: 72px; font-weight: 700; line-height: 106px; }
+  .hero h1 :global(strong) { font-weight: inherit; }
   .visit { left: 730px; top: 58px; width: 194px; height: 55px; }
-  .intro { left: 35px; top: 290px; width: 495px; font-size: 22px; line-height: 48px; }
+  .intro { margin-top: 47px; width: 495px; font-size: 22px; line-height: 48px; }
   .quote { left: 578px; top: 241px; width: 347px; height: 211px; padding: 30px 50px; background: #fff; color: var(--ink); text-align: center; font: 700 15px/25px var(--plain-font); }
   .quote blockquote { color: var(--dark-red); font-weight: 400; font-size: 14px; line-height: 17.5px; margin: 14px 0 12px; }
   .cad { display: flex; justify-content: space-between; width: 1009px; max-width: 100%; margin: 0 auto; translate: 14px 0; padding: 57px 0 26px; }
@@ -116,6 +116,7 @@ const w = await words('home');
   .buttons .btn { min-height: 57px; min-width: 176px; padding-inline: 48px; }
   .blurb { color: var(--teal); }
   .cover { margin-top: 57px; }
+  .logos { overflow: hidden; }
   .logos ul { position: relative; width: 1280px; height: 400px; margin: 0 0 0 calc(50% - 640px); padding: 0; list-style: none; }
   .logos li { position: absolute; line-height: 0; text-align: center; }
   .logos a { display: block; }
@@ -137,12 +138,12 @@ const w = await words('home');
   .praise { text-align: center; padding: 51px 20px 42px; }
   .praise blockquote { font-size: 56px; line-height: 70px; width: 780px; max-width: 100%; margin: 0 auto 38px; color: var(--heading); }
   .praise figcaption { font-size: 34px; line-height: 42.5px; width: 430px; max-width: 100%; margin: 0 auto; font-weight: 300; }
+  @media (max-width: 1040px) { .cad { translate: none; } }
   @media (max-width: 1000px) {
-    .canvas { width: auto; height: auto; display: flex; flex-direction: column; align-items: center; padding: 20px 0 60px; gap: 20px; }
-    .canvas > * { position: static; }
+    .canvas { width: auto; min-height: 0; display: flex; flex-direction: column; align-items: center; padding: 20px 0 60px; gap: 20px; }
+    .visit, .quote { position: static; }
     .hero h1 { width: 100%; padding: 0 32px; font-size: 52px; line-height: 74px; }
-    .hero h1 :global(strong) { display: inline; }
-    .quote { width: 100%; height: auto; order: 1; } .intro { order: 2; width: auto; padding: 0 46px; line-height: 1.6; }
+    .quote { width: 100%; height: auto; order: 1; } .intro { order: 2; width: auto; margin-top: 0; padding: 0 46px; line-height: 1.6; }
     .visit { width: 250px; }
     .cad { display: block; translate: none; padding: 48px 24px; } .cad > div { width: auto; }
     .cad h2 { margin: 0; white-space: normal; text-align: center; font-size: 46px; line-height: 64px; }

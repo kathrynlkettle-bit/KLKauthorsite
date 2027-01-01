@@ -60,8 +60,8 @@
     {
       "key": "home.hero.title",
       "page": "Home",
-      "what": "Top banner: heading. **Bold** goes on its own line on computers",
-      "text": "Stories that start **something**",
+      "what": "Top banner: heading",
+      "text": "Stories that start something",
       "order": 10
     },
     {
