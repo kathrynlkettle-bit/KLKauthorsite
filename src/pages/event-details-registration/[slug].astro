@@ -6,7 +6,8 @@ import { eventDates, eventOver, img, listEvents } from '../../lib/wix';
 import { words } from '../../lib/content';
 import { richText } from '../../lib/richtext';
 const e = (await listEvents()).find((x) => x.slug === Astro.params.slug);
-if (!e) return Astro.rewrite('/404');
+// Links to an event that has been taken down still arrive somewhere useful.
+if (!e) return Astro.redirect('/calendar', 302);
 const reg = e.registration ?? {}, place = e.location ?? {}, geo = place.address?.geocode;
 const w = await words('calendar');
 const over = eventOver(e);
