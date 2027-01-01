@@ -1,4 +1,5 @@
 ---
+// Hidden at Kat's request: not in the menu or search engines, but the address must keep working.
 import Base from '../layouts/Base.astro';
 import { words, links } from '../lib/content';
 const boxes = (part: string) => [1, 2, 3].map((n) => ({
@@ -10,7 +11,7 @@ const covers = [['control-alter-delete-cover', 'Control Alter Delete cover'], ['
 const useful = await links('Event support useful links');
 const w = await words('support');
 ---
-<Base title="Event Support" description="Information, links, documents and help for teachers, librarians, booksellers, book groups and organisers of events through klkettle.com">
+<Base title="Event Support" noindex description="Information, links, documents and help for teachers, librarians, booksellers, book groups and organisers of events through klkettle.com">
   <section class="hello">
     <h1 set:html={w('title')} />
     <p set:html={w('intro')} />
