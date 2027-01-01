@@ -1,0 +1,68 @@
+---
+// A book's first page with notes in the margin. Every word of it comes from Site text in the Wix CMS
+// ("Book page: ..."). While paragraph 1 is empty, the real site has no such page; test addresses show the empty slots.
+import Base from '../../layouts/Base.astro';
+import { away, books } from '../../lib/books';
+import { words } from '../../lib/content';
+const book = (await books()).find((b) => b.slug === Astro.params.slug);
+if (!book || (!book.ready && Astro.url.hostname === 'www.klkettle.com')) return Astro.rewrite('/404');
+const home = await words('home');
+const { page } = book;
+const slots = [1, 2, 3, 4, 5, 6, 7, 8].filter((n) => (book.ready ? page.plain(`page.${n}`).trim() : n <= 3));
+const teach = [1, 2].map((n) => `${book.id}.teach.${n}`).filter((key) => home.plain(key));
+---
+<Base title={book.title} compact noindex={!book.ready} image={book.cover}>
+  <div class={`desk ${book.id}`}>
+    <div class="sheet">
+      <div class="text first">
+        <h1 class="display">{book.title}</h1>
+        {page.plain('intro') && <p class="intro" set:html={page('intro')} />}
+      </div>
+      <h2 class="display heading" set:html={page('notes.title')} />
+      {slots.map((n) => (
+        <>
+          <div class="text" data-nosnippet><p set:html={book.ready ? page(`page.${n}`) : `[Paragraph ${n} of page 1]`} /></div>
+          {book.ready && !page.plain(`note.${n}`) ? <span /> : <p class="note" set:html={book.ready ? page(`note.${n}`) : `[Your note on paragraph ${n}]`} />}
+        </>
+      ))}
+      <div class="text last"></div>
+    </div>
+  </div>
+  <section class="next">
+    <img src={book.cover} alt={book.alt} width={book.width} height={book.height} />
+    <div>
+      <h2 class="display" set:html={home('read.title')} />
+      <ul>{book.shops.map((s) => <li><a href={s.href} {...away(s.href)}>{s.label}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2 class="display" set:html={home('teach.title')} />
+      <ul>{teach.map((key) => <li><a href={home.link(key)} {...away(home.link(key))} set:html={home(key)} /></li>)}</ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .desk { padding: 52px 0 64px; color: #fff; } .cad { background: rgb(10 68 90); } .boy { background: rgb(168 36 107); }
+  .sheet { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 0 44px; max-width: 1080px; margin: 0 auto; padding: 0 40px; }
+  .text { background: #fff; color: var(--ink); padding: 0 64px 20px; font: 20px/1.7 Georgia, 'Times New Roman', serif; }
+  .text :global(em) { font-style: italic; }
+  .first { padding-top: 56px; } .last { padding-bottom: 36px; }
+  h1 { font-size: 50px; line-height: 1.12; } .intro { margin-top: 14px; font-family: var(--body-font); font-size: 18px; }
+  .heading { align-self: end; padding-bottom: 20px; font-size: 26px; line-height: 1.2; }
+  .note { position: relative; padding: 2px 0 20px; font-size: 20px; line-height: 1.4; }
+  .note::before { content: ''; position: absolute; left: -76px; top: 15px; width: 62px; border-top: 3px solid var(--mark); }
+  .cad { --mark: rgb(255 81 129); } .boy { --mark: var(--gold); }
+  .next { display: grid; grid-template-columns: 180px 1fr 1fr; gap: 48px; max-width: 1080px; margin: 0 auto; padding: 56px 40px 72px; }
+  .next img { width: 100%; } .next h2 { font-size: 32px; line-height: 1.2; margin-bottom: 8px; }
+  ul { list-style: none; padding: 0; } .next a { display: block; padding: 9px 0; border-top: 1px solid var(--grey); line-height: 1.45; }
+  @media (max-width: 1000px) {
+    .sheet { grid-template-columns: 1fr; max-width: 720px; } .heading, .sheet > span { display: none; }
+    .note { background: #fff; color: rgb(10 68 90); padding: 0 64px 28px 98px; font-weight: 600; } .boy .note { color: rgb(168 36 107); }
+    .note::before { left: 64px; top: 13px; width: 22px; }
+  }
+  @media (max-width: 750px) {
+    .desk { padding: 22px 0 30px; } .sheet { padding: 0 14px; } h1 { font-size: 36px; }
+    .text { padding-inline: 22px; font-size: 18px; } .first { padding-top: 30px; } .last { padding-bottom: 10px; }
+    .note { padding: 0 22px 22px 48px; font-size: 18px; } .note::before { left: 22px; width: 16px; top: 12px; }
+    .next { grid-template-columns: 1fr; gap: 28px; padding: 36px 22px 48px; } .next img { width: 110px; }
+  }
+</style>

@@ -1,34 +1,111 @@
 ---
+// The Shop. Shops and praise come from Site links and Site quotes; signed copies and their prices from Wix Store Products.
 import Base from '../layouts/Base.astro';
-import { links, quotes } from '../lib/content';
-// Shops and praise come from Site links and Site quotes in the Wix CMS.
-const colours = ['linear-gradient(rgb(255 58 83), rgb(255 106 125))', 'var(--gold)'];
-const books = await Promise.all([
-  { title: 'Control Alter Delete', cover: '/images/control-alter-delete-cover.jpg', height: 1187 },
-  { title: 'The Boy I Am', cover: '/images/the-boy-i-am-cover.jpg', height: 1124 },
-].map(async (b) => ({ ...b, shops: await links(`Buy ${b.title}`), own: await links(`Buy from me: ${b.title}`), quotes: await quotes(b.title) })));
+import ChoiceBar from '../components/ChoiceBar.astro';
+import { away, books as allBooks, ownCopies } from '../lib/books';
+import { links, quotes, words } from '../lib/content';
+import { img, listProducts, type Raw } from '../lib/wix';
+const w = await words('shop');
+// If Wix is down, the bookshop links still show.
+const products = await listProducts().catch(() => [] as Raw[]);
+const productAt = (href?: string) => products.find((p) => href?.endsWith(`/product-page/${p.slug}`));
+const books = await Promise.all((await allBooks()).map(async (b) => ({
+  ...b,
+  stores: await links(`Buy ${b.title}`),
+  own: (await ownCopies(b.title)).map((l) => ({ ...l, product: productAt(l.href) })),
+  praise: await quotes(b.title),
+})));
+// The lead is the first copy anyone can buy outright: in stock, with nothing to fill in.
+const lead = books.flatMap((b) => b.own).find(({ product: p }) => p && p.inventory?.availabilityStatus !== 'OUT_OF_STOCK' && !(p.modifiers ?? []).length && !(p.options ?? []).length);
+const price = (p?: Raw) => p?.actualPriceRange?.minValue?.formattedAmount;
 ---
-<Base title="Shop" image="/images/the-boy-i-am-cover.jpg">
-  <h1 class="sr">Shop</h1>
-  {books.map((b) => (
-    <section style={`background-image:url(${b.cover});min-height:${b.height}px`}>
-      <div class="card">
-        <h2 class="h1">{b.title}</h2>
-        <p class="shops">{b.shops.map(({ label: name, href }) => <a class="btn navy" href={href} target="_blank" rel="noopener">{name}</a>)}</p>
-        {b.own.length > 0 && <p class="shops own">{b.own.map(({ label: name, href }, i) => <a class="btn" href={href} style={`background:${colours[i % 2]}`}>{name}</a>)}</p>}
-        <div class="quotes">{b.quotes.map(({ quote, who }) => <p><strong>{quote}</strong> {who}</p>)}</div>
+<Base title="Shop" image="/images/the-boy-i-am-cover.jpg" bar>
+  <section class="top"><h1 class="display" set:html={w('title')} /></section>
+
+  {lead?.product && (
+    <section class="mine">
+      <div class="wide">
+        <a class="pic" href={lead.href} tabindex="-1" aria-hidden="true"><img src={img(lead.product.media?.main?.image?.url, 520)} alt="" width="260" height="399" /></a>
+        <div>
+          <h2 class="display"><a href={lead.href}>{lead.product.name}</a></h2>
+          <p class="price">{price(lead.product)}</p>
+          <div class="about" set:html={lead.product.plainDescription} />
+          <form method="post" action="/api/basket">
+            <input type="hidden" name="action" value="add" /><input type="hidden" name="product" value={lead.product.id} />
+            <button class="go">Add to Cart</button>
+          </form>
+        </div>
       </div>
     </section>
+  )}
+
+  {books.map((b) => (
+    <section class={`book ${b.id}`} aria-label={b.title}>
+      <div class="band">
+        <div class="wide">
+          <img src={b.cover} alt={b.alt} width={b.width} height={b.height} loading="lazy" />
+          <div>
+            <h2 class="display">{b.title}</h2>
+            <ul class="stores">{b.stores.map((s) => <li><a href={s.href} {...away(s.href)}>{s.label}</a></li>)}</ul>
+            {b.own.some((o) => o !== lead) && (
+              <p class="own"><Fragment set:html={w('dedicated')} /> {b.own.filter((o) => o !== lead).map((o) => <span><a href={o.href}>{o.label}</a> {price(o.product)}</span>)}</p>
+            )}
+            {b.praise[0] && <figure><blockquote>{b.praise[0].quote}</blockquote><figcaption>{b.praise[0].who}</figcaption></figure>}
+          </div>
+        </div>
+      </div>
+      {b.praise.length > 1 && (
+        <div class="wide praise">{b.praise.slice(1).map((q) => <figure><blockquote>{q.quote}</blockquote><figcaption>{q.who}</figcaption></figure>)}</div>
+      )}
+    </section>
   ))}
+  <ChoiceBar />
 </Base>
 <style>
-  section { background: var(--grey) center/cover no-repeat; padding: 144px 10px 59px; }
-  .card { width: 656px; max-width: 100%; margin: 0 auto; translate: -1px 0; background: #fff; text-align: center; padding: 41px 60px 50px 69px; min-height: 921px; }
-  .card h2 { color: var(--heading); }
-  .shops { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 20px; }
-  .shops .btn { width: 142px; }
-  .own { gap: 18px 29px; } .own .btn { color: var(--navy); font-weight: 700; }
-  .quotes { margin-top: 26px; } .quotes p + p { margin-top: 31px; }
-  section:first-of-type .quotes { margin-top: 75px; }
-  @media (max-width: 750px) { section { padding: 20px 20px 40px; } .card { padding: 24px 20px; min-height: 0; translate: none; } .shops .btn { width: 210px; } section:first-of-type .quotes { margin-top: 26px; } }
+  .wide { max-width: 1160px; margin-inline: auto; padding-inline: 40px; }
+  h1, h2 { line-height: 1.12; text-wrap: balance; }
+  section { line-height: 1.55; }
+  ul { list-style: none; padding: 0; }
+  .top { background: #000; color: #fff; padding: 48px max(40px, calc(50vw - 540px)) 56px; }
+  .top h1 { font-size: 60px; }
+
+  .mine { background: var(--yellow); color: #000; padding: 72px 0; }
+  .mine .wide { display: grid; grid-template-columns: 220px 1fr; gap: 40px 64px; align-items: center; }
+  .pic img { display: block; width: 100%; }
+  .mine h2 { font-size: 48px; } .mine h2 a { text-decoration: none; } .mine h2 a:hover { text-decoration: underline; }
+  .price { margin: 10px 0 14px; font-size: 26px; font-weight: 600; }
+  .about { max-width: 60ch; }
+  .go { display: inline-flex; align-items: center; min-height: 48px; margin-top: 24px; padding: 8px 26px; border: 0; background: #000; color: #fff; font-weight: 600; cursor: pointer; }
+  .go:hover { background: var(--deep-teal); }
+  .mine :focus-visible { outline-color: #000; }
+
+  .band { padding: 72px 0; color: #fff; }
+  .cad .band { background: rgb(10 68 90); } .boy .band { background: rgb(168 36 107); }
+  .band .wide { display: grid; grid-template-columns: 260px 1fr; gap: 40px 64px; align-items: center; }
+  .band img { display: block; width: 100%; }
+  .band h2 { font-size: 52px; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .stores a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 22px; background: #fff; color: #000; font-weight: 600; text-decoration: none; }
+  .stores a:hover { text-decoration: underline; }
+  .band :focus-visible { outline-color: #fff; }
+  .own { margin-top: 18px; } .own span { display: inline-block; margin-left: 8px; } .own a { font-weight: 600; }
+  .band figure { margin-top: 36px; max-width: 58ch; }
+  .band blockquote { font-size: 24px; line-height: 1.4; margin-bottom: 8px; }
+  .praise { columns: 2; column-gap: 64px; padding-block: 56px 40px; }
+  .praise figure { break-inside: avoid; padding: 20px 0 24px; border-top: 2px solid #000; }
+  .praise blockquote { margin-bottom: 6px; }
+  figcaption { font-weight: 600; }
+
+  @media (max-width: 750px) {
+    .wide { padding-inline: 22px; }
+    .top { padding: 28px 22px 36px; } .top h1 { font-size: 42px; }
+    .mine, .band { padding: 44px 0; }
+    .mine .wide, .band .wide { grid-template-columns: 1fr; gap: 26px; }
+    .pic, .band img { width: 180px; }
+    .mine h2, .band h2 { font-size: 36px; }
+    .mine .go { width: 100%; justify-content: center; }
+    .stores { display: grid; }
+    .band blockquote { font-size: 20px; }
+    .praise { columns: 1; padding-block: 32px 20px; }
+  }
 </style>

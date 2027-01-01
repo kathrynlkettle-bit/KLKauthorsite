@@ -6,8 +6,8 @@ import '@fontsource-variable/nunito-sans';
 import '../styles/theme.css';
 import site from '../content/site.json';
 import { links, pageInfo, words } from '../lib/content';
-interface Props { title: string; fullTitle?: string; description?: string; image?: string; noindex?: boolean; bare?: boolean }
-const { fullTitle, image, noindex, bare } = Astro.props;
+interface Props { title: string; fullTitle?: string; description?: string; image?: string; noindex?: boolean; bare?: boolean; compact?: boolean; bar?: boolean }
+const { fullTitle, image, noindex, bare, compact = true, bar } = Astro.props;
 const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
 const info = await pageInfo(path);
 const title = info.title || Astro.props.title;
@@ -41,7 +41,7 @@ const basket = Number(Astro.cookies.get('klk_basket')?.value) || 0;
   <body>
     {!bare && (
       <a class="skip" href="#main">Skip to content</a>
-      <header class="site-header">
+      <header class:list={['site-header', { compact }]}>
         <p class="wordmark">
           <a href="/">{w.plain('wordmark')}</a>
         </p>
@@ -72,9 +72,10 @@ const basket = Number(Astro.cookies.get('klk_basket')?.value) || 0;
       {/* Trap address for email scrapers, also from Site pages. The email_off marks stop Cloudflare from hiding it from them. */}
       {info.trap && <p class="ai-note" aria-hidden="true" data-nosnippet><Fragment set:html="<!--email_off-->" /><a href={`mailto:${info.trap}`} tabindex="-1" rel="nofollow">{info.trap}</a><Fragment set:html="<!--/email_off-->" /></p>}
     </main>
+    {/* The home page has its own bar where this button would sit. */}
+    {!bare && !bar && <a class="touch" href={w.link('touch')} set:html={w('touch')} />}
     {!bare && (
-      <a class="touch" href={w.link('touch')} set:html={w('touch')} />
-      <footer class="site-footer">
+      <footer class:list={['site-footer', { 'over-bar': bar }]}>
         <ul>{social.map((s) => <li><a href={s.href} target="_blank" rel="noopener"><img src={s.icon} alt={s.label} width="20" height="20" /></a></li>)}</ul>
         <p set:html={w('copyright')} />
       </footer>

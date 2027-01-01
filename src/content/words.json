@@ -4,7 +4,7 @@
       "key": "all.wordmark",
       "page": "Every page",
       "what": "Header: name",
-      "text": ".K.L. Kettle.",
+      "text": "K.L. Kettle.",
       "order": 10
     },
     {
@@ -58,70 +58,235 @@
       "order": 40
     },
     {
-      "key": "home.hero.title",
+      "key": "home.top.title",
       "page": "Home",
-      "what": "Top banner: heading. **Bold** goes on its own line on computers",
-      "text": "Stories that start **something**",
-      "order": 10
+      "what": "Top: heading",
+      "text": "Thrillers that smuggle in the big questions",
+      "order": 200
     },
     {
-      "key": "home.hero.button",
+      "key": "home.top.text",
       "page": "Home",
-      "what": "Top banner: button",
-      "text": "Book an author visit",
-      "order": 20,
+      "what": "Top: line beside the heading",
+      "text": "The kind of books that hand teenagers the big questions and trust them to wrestle with the answers.",
+      "order": 210
+    },
+    {
+      "key": "home.read.title",
+      "page": "Home",
+      "what": "Both books: heading over the shops",
+      "text": "Read it",
+      "order": 220
+    },
+    {
+      "key": "home.teach.title",
+      "page": "Home",
+      "what": "Both books: heading over the school links",
+      "text": "Teach it",
+      "order": 230
+    },
+    {
+      "key": "home.cad.question",
+      "page": "Home",
+      "what": "Control Alter Delete panel: question",
+      "text": "A beautiful untrue life, or a broken true one?",
+      "order": 240
+    },
+    {
+      "key": "home.cad.hook",
+      "page": "Home",
+      "what": "Control Alter Delete panel: line under the question",
+      "text": "Hal is living a fairy tale – almost.",
+      "order": 250
+    },
+    {
+      "key": "home.cad.teach.1",
+      "page": "Home",
+      "what": "Control Alter Delete panel: first school link",
+      "text": "Free discussion guide and lessons",
+      "order": 260,
+      "link": "/for-schools#resources"
+    },
+    {
+      "key": "home.cad.teach.2",
+      "page": "Home",
+      "what": "Control Alter Delete panel: second school link",
+      "text": "Book “Twisting Reality”, a 60-minute workshop",
+      "order": 270,
       "link": "/services-4"
     },
     {
-      "key": "home.hero.intro",
+      "key": "home.cad.play",
       "page": "Home",
-      "what": "Top banner: introduction",
-      "text": "Reading for **inspiration.** Speculative thrillers about power, control and who gets to decide what's real - the kind of books that hand teenahers the big questions and trust them to wrestle with the answers.",
-      "order": 30
+      "what": "Control Alter Delete: link to the Bored Yet? game",
+      "text": "Play “Bored Yet?”",
+      "link": "https://bored-yet.pages.dev/",
+      "order": 270
     },
     {
-      "key": "home.cad.title",
+      "key": "home.cad.play.text",
       "page": "Home",
-      "what": "Control Alter Delete: heading",
-      "text": "CONTROL ALTER DELETE",
-      "order": 40
+      "what": "Words beside the game link",
+      "text": "Can you find the door?",
+      "order": 270
     },
     {
-      "key": "home.cad.visit",
+      "key": "home.boy.question",
       "page": "Home",
-      "what": "Control Alter Delete: first button",
-      "text": "Contact to book visit",
-      "order": 50,
-      "link": "/"
+      "what": "The Boy I Am panel: question",
+      "text": "Who holds the power, and who gets to be seen?",
+      "order": 280
     },
     {
-      "key": "home.cad.press",
+      "key": "home.boy.hook",
       "page": "Home",
-      "what": "Control Alter Delete: second button",
+      "what": "The Boy I Am panel: line under the question",
+      "text": "They say we're dangerous. But we're not that different.",
+      "order": 290
+    },
+    {
+      "key": "home.boy.teach.1",
+      "page": "Home",
+      "what": "The Boy I Am panel: first school link",
+      "text": "Free discussion guide and lessons, KS4–5",
+      "order": 300,
+      "link": "/for-schools#resources"
+    },
+    {
+      "key": "home.boy.teach.2",
+      "page": "Home",
+      "what": "The Boy I Am panel: second school link",
+      "text": "Book “Build It Up, Tear It Down!”, a 60-minute workshop",
+      "order": 310,
+      "link": "/services-4"
+    },
+    {
+      "key": "home.visits.title",
+      "page": "Home",
+      "what": "School visits: heading",
+      "text": "Bring a YA novelist, tech leader and futurist who works where truth, power and control collide into your school.",
+      "order": 320
+    },
+    {
+      "key": "home.visits.text",
+      "page": "Home",
+      "what": "School visits: text",
+      "text": "Part storytelling, part how-a-book-gets-made, part honest conversation about the ideas that actually matter to your students.",
+      "order": 330
+    },
+    {
+      "key": "home.visits.button",
+      "page": "Home",
+      "what": "School visits: button",
+      "text": "Book an author visit",
+      "order": 340,
+      "link": "/services-4"
+    },
+    {
+      "key": "home.price.1.title",
+      "page": "Home",
+      "what": "Prices: first name",
+      "text": "Online",
+      "order": 350
+    },
+    {
+      "key": "home.price.1.text",
+      "page": "Home",
+      "what": "Prices: first description",
+      "text": "45 minutes, anywhere. Great for tight budgets and World Book Day.",
+      "order": 360
+    },
+    {
+      "key": "home.price.1.cost",
+      "page": "Home",
+      "what": "Prices: first price",
+      "text": "£120",
+      "order": 370
+    },
+    {
+      "key": "home.price.2.title",
+      "page": "Home",
+      "what": "Prices: second name",
+      "text": "One hour in school",
+      "order": 380
+    },
+    {
+      "key": "home.price.2.text",
+      "page": "Home",
+      "what": "Prices: second description",
+      "text": "A talk with readings and Q&A, or one workshop.",
+      "order": 390
+    },
+    {
+      "key": "home.price.2.cost",
+      "page": "Home",
+      "what": "Prices: second price",
+      "text": "£100",
+      "order": 400
+    },
+    {
+      "key": "home.price.3.title",
+      "page": "Home",
+      "what": "Prices: third name",
+      "text": "Half day in school",
+      "order": 410
+    },
+    {
+      "key": "home.price.3.text",
+      "page": "Home",
+      "what": "Prices: third description",
+      "text": "An assembly and one workshop, or two workshops, plus a book signing.",
+      "order": 420
+    },
+    {
+      "key": "home.price.3.cost",
+      "page": "Home",
+      "what": "Prices: third price",
+      "text": "£275",
+      "order": 430
+    },
+    {
+      "key": "home.price.4.title",
+      "page": "Home",
+      "what": "Prices: fourth name",
+      "text": "Full day in school",
+      "order": 432
+    },
+    {
+      "key": "home.price.4.text",
+      "page": "Home",
+      "what": "Prices: fourth description",
+      "text": "One assembly plus up to three workshops, with a book signing.",
+      "order": 434
+    },
+    {
+      "key": "home.price.4.cost",
+      "page": "Home",
+      "what": "Prices: fourth price",
+      "text": "£450",
+      "order": 436
+    },
+    {
+      "key": "home.about.title",
+      "page": "Home",
+      "what": "About you: heading",
+      "text": "Author, speaker, nerd",
+      "order": 440
+    },
+    {
+      "key": "home.about.text",
+      "page": "Home",
+      "what": "About you: text",
+      "text": "Made in Birmingham, I now live, work and write in London. When I'm not writing, I travel and work around the world transforming business with technology.\n\nThe Boy I Am was nominated for the 2022 Carnegie Awards and was the runner up in the Sheffield Children's Book Award. Control Alter Delete came out in 2026.",
+      "order": 450
+    },
+    {
+      "key": "home.about.press",
+      "page": "Home",
+      "what": "About you: press kit link",
       "text": "Press Kit",
-      "order": 60,
+      "order": 460,
       "link": "https://drive.google.com/drive/folders/1G-DxgmaUWfsiKsYH7wdk6WwE0PdbqlOT?usp=drive_link"
-    },
-    {
-      "key": "home.cad.text",
-      "page": "Home",
-      "what": "Control Alter Delete: description",
-      "text": "**What would you choose – a beautiful untrue life, or a broken true one?**\n\n**Hal is living a fairy tale – almost. Thanks to tech genius Francis Knox and her company’s pioneering work building the perfect World 2.0, the universe is available at a swipe, and Hal has everything she wants. (Except for her family, which fell apart after her dad’s disappearance years ago.)**\n\nExcept, perhaps, winning the notoriously competitive Knox Cup. That’s a dream even World 2.0 can’t fulfil, not when Hal doesn’t have the funds to enter.\n\nThen out of the blue Hal’s guardian challenges her to prove herself, arranging for Hal to compete. It’s an opportunity she can’t waste. If she wins, she’ll meet Francis Knox herself – then all of Hal’s deepest, secret wishes might really come true. But as the competition progresses, Hal discovers decay hidden beneath the world’s perfect veneer – and, as the cracks begin to grow, she is forced to make a choice about what it is she truly wants.",
-      "order": 70
-    },
-    {
-      "key": "home.boy.title",
-      "page": "Home",
-      "what": "The Boy I Am: heading",
-      "text": "THE BOY I AM",
-      "order": 80
-    },
-    {
-      "key": "home.boy.text",
-      "page": "Home",
-      "what": "The Boy I Am: description",
-      "text": "**They say we're dangerous. But we're not that different. Jude is running out of time. Once a year, lucky young men in the House of Boys are auctioned to the female elite.**\n\nBut if Jude fails to be selected before he turns seventeen, a future deep underground in the mines awaits. Yet ever since the death of his best friend at the hands of the all-powerful Chancellor, Jude has been desperate to escape the path set out for him.\n\nFinding himself entangled in a plot to assassinate the Chancellor, he finally has a chance to avenge his friend and win his freedom.\nBut at what price? A gender-flipped, speculative YA thriller, for fans of Malorie Blackman, Louise O'Neill and THE BELLES.\n\nThe Boy I Am was published by Little Tiger on 7 January 2021, and was **nominated for the 2022 Carnegie Awards** and was the runner up in the **Sheffield Children's Book Award.**\nPublished as ‘Jestem Jude. Zniewolony’ in Poland by Books4YA.",
-      "order": 90
     },
     {
       "key": "home.news.title",
@@ -129,6 +294,301 @@
       "what": "News heading",
       "text": "NEWS & MEDIA",
       "order": 100
+    },
+    {
+      "key": "home.bar.teach",
+      "page": "Home",
+      "what": "Bottom bar: first choice",
+      "text": "I teach",
+      "order": 500
+    },
+    {
+      "key": "home.bar.teach.hint",
+      "page": "Home",
+      "what": "Bottom bar: under the first choice",
+      "text": "Visits, prices, free lessons",
+      "order": 510
+    },
+    {
+      "key": "home.bar.lessons",
+      "page": "Home",
+      "what": "Bottom bar: free lessons link",
+      "text": "Free lessons and guides",
+      "order": 520,
+      "link": "/for-schools#resources"
+    },
+    {
+      "key": "home.bar.read",
+      "page": "Home",
+      "what": "Bottom bar: second choice",
+      "text": "I read",
+      "order": 530
+    },
+    {
+      "key": "home.bar.read.hint",
+      "page": "Home",
+      "what": "Bottom bar: under the second choice",
+      "text": "Two books, where to buy them",
+      "order": 540
+    },
+    {
+      "key": "home.bar.look",
+      "page": "Home",
+      "what": "Bottom bar: link to a book’s page",
+      "text": "Look inside",
+      "order": 550
+    },
+    {
+      "key": "book-control-alter-delete.intro",
+      "page": "Book page: Control Alter Delete",
+      "what": "Line above page 1",
+      "text": "",
+      "order": 10
+    },
+    {
+      "key": "book-control-alter-delete.notes.title",
+      "page": "Book page: Control Alter Delete",
+      "what": "Heading over the margin notes",
+      "text": "In the margin",
+      "order": 20
+    },
+    {
+      "key": "book-control-alter-delete.page.1",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 1. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 30
+    },
+    {
+      "key": "book-control-alter-delete.note.1",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 1. Leave empty for none",
+      "text": "",
+      "order": 35
+    },
+    {
+      "key": "book-control-alter-delete.page.2",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 2. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 40
+    },
+    {
+      "key": "book-control-alter-delete.note.2",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 2. Leave empty for none",
+      "text": "",
+      "order": 45
+    },
+    {
+      "key": "book-control-alter-delete.page.3",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 3. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 50
+    },
+    {
+      "key": "book-control-alter-delete.note.3",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 3. Leave empty for none",
+      "text": "",
+      "order": 55
+    },
+    {
+      "key": "book-control-alter-delete.page.4",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 4. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 60
+    },
+    {
+      "key": "book-control-alter-delete.note.4",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 4. Leave empty for none",
+      "text": "",
+      "order": 65
+    },
+    {
+      "key": "book-control-alter-delete.page.5",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 5. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 70
+    },
+    {
+      "key": "book-control-alter-delete.note.5",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 5. Leave empty for none",
+      "text": "",
+      "order": 75
+    },
+    {
+      "key": "book-control-alter-delete.page.6",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 6. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 80
+    },
+    {
+      "key": "book-control-alter-delete.note.6",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 6. Leave empty for none",
+      "text": "",
+      "order": 85
+    },
+    {
+      "key": "book-control-alter-delete.page.7",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 7. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 90
+    },
+    {
+      "key": "book-control-alter-delete.note.7",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 7. Leave empty for none",
+      "text": "",
+      "order": 95
+    },
+    {
+      "key": "book-control-alter-delete.page.8",
+      "page": "Book page: Control Alter Delete",
+      "what": "Page 1, paragraph 8. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 100
+    },
+    {
+      "key": "book-control-alter-delete.note.8",
+      "page": "Book page: Control Alter Delete",
+      "what": "Margin note beside paragraph 8. Leave empty for none",
+      "text": "",
+      "order": 105
+    },
+    {
+      "key": "book-the-boy-i-am.intro",
+      "page": "Book page: The Boy I Am",
+      "what": "Line above page 1",
+      "text": "",
+      "order": 10
+    },
+    {
+      "key": "book-the-boy-i-am.notes.title",
+      "page": "Book page: The Boy I Am",
+      "what": "Heading over the margin notes",
+      "text": "In the margin",
+      "order": 20
+    },
+    {
+      "key": "book-the-boy-i-am.page.1",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 1. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 30
+    },
+    {
+      "key": "book-the-boy-i-am.note.1",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 1. Leave empty for none",
+      "text": "",
+      "order": 35
+    },
+    {
+      "key": "book-the-boy-i-am.page.2",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 2. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 40
+    },
+    {
+      "key": "book-the-boy-i-am.note.2",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 2. Leave empty for none",
+      "text": "",
+      "order": 45
+    },
+    {
+      "key": "book-the-boy-i-am.page.3",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 3. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 50
+    },
+    {
+      "key": "book-the-boy-i-am.note.3",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 3. Leave empty for none",
+      "text": "",
+      "order": 55
+    },
+    {
+      "key": "book-the-boy-i-am.page.4",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 4. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 60
+    },
+    {
+      "key": "book-the-boy-i-am.note.4",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 4. Leave empty for none",
+      "text": "",
+      "order": 65
+    },
+    {
+      "key": "book-the-boy-i-am.page.5",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 5. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 70
+    },
+    {
+      "key": "book-the-boy-i-am.note.5",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 5. Leave empty for none",
+      "text": "",
+      "order": 75
+    },
+    {
+      "key": "book-the-boy-i-am.page.6",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 6. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 80
+    },
+    {
+      "key": "book-the-boy-i-am.note.6",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 6. Leave empty for none",
+      "text": "",
+      "order": 85
+    },
+    {
+      "key": "book-the-boy-i-am.page.7",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 7. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 90
+    },
+    {
+      "key": "book-the-boy-i-am.note.7",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 7. Leave empty for none",
+      "text": "",
+      "order": 95
+    },
+    {
+      "key": "book-the-boy-i-am.page.8",
+      "page": "Book page: The Boy I Am",
+      "what": "Page 1, paragraph 8. The book page stays hidden until paragraph 1 is filled",
+      "text": "",
+      "order": 100
+    },
+    {
+      "key": "book-the-boy-i-am.note.8",
+      "page": "Book page: The Boy I Am",
+      "what": "Margin note beside paragraph 8. Leave empty for none",
+      "text": "",
+      "order": 105
     },
     {
       "key": "services.title",
@@ -141,7 +601,7 @@
       "key": "services.intro",
       "page": "Talks, Workshops, More",
       "what": "Introduction",
-      "text": "Looking to book a talk, workshop, or a full author visit for your school, library, or festival? Get in touch and I'll help you find the right fit. I work with SOA recommended rates for events and travel. Virtual events for £80/45 mins, £100 for 1hour in person visits, half-day and full-day visits start from £275.",
+      "text": "Looking to book a talk, workshop, or a full author visit for your school, library, or festival? Get in touch and I'll help you find the right fit. I work with SOA recommended rates for events and travel. Virtual events for £120/45 mins, £100 for 1hour in person visits, half-day visits are £275 and full-day visits are £450.",
       "order": 20
     },
     {
@@ -395,7 +855,7 @@
       "what": "After the event: box 3 button",
       "text": "Book",
       "order": 220,
-      "link": "/"
+      "link": "/services-4"
     },
     {
       "key": "support.bio.title",
@@ -731,7 +1191,7 @@
       "key": "schools.room.title",
       "page": "For Schools",
       "what": "Author in the room: heading",
-      "text": "Put an author in the room",
+      "text": "Bring a YA novelist, tech leader and futurist who works where truth, power and control collide into your school.",
       "order": 50
     },
     {
@@ -834,6 +1294,21 @@
       "order": 190
     },
     {
+      "key": "schools.play",
+      "page": "For Schools",
+      "what": "Control Alter Delete: link to the Bored Yet? game",
+      "text": "Play “Bored Yet?”",
+      "link": "https://bored-yet.pages.dev/",
+      "order": 190
+    },
+    {
+      "key": "schools.play.text",
+      "page": "For Schools",
+      "what": "Words beside the game link",
+      "text": "How long can you let yourself be bored?",
+      "order": 190
+    },
+    {
       "key": "schools.note.left",
       "page": "For Schools",
       "what": "Technology note: left",
@@ -851,8 +1326,15 @@
       "key": "calendar.title",
       "page": "Calendar",
       "what": "Heading",
-      "text": "Coming Up Next",
+      "text": "Events",
       "order": 10
+    },
+    {
+      "key": "calendar.summary",
+      "page": "Calendar",
+      "what": "Summary box under the heading. Empty it to hide the box",
+      "text": "I don't have any events planned for 2027 yet. The ones below have already happened.\n\nWant me at your school, library or festival? [Book an author visit](/services-4)",
+      "order": 15
     },
     {
       "key": "calendar.none",
@@ -860,6 +1342,34 @@
       "what": "Shown when there are no events",
       "text": "No events at the moment.",
       "order": 20
+    },
+    {
+      "key": "calendar.next",
+      "page": "Calendar",
+      "what": "Heading over events still to come",
+      "text": "Coming up",
+      "order": 30
+    },
+    {
+      "key": "calendar.past",
+      "page": "Calendar",
+      "what": "Heading over events that have happened",
+      "text": "Past events",
+      "order": 40
+    },
+    {
+      "key": "calendar.over",
+      "page": "Calendar",
+      "what": "Shown on the page of an event that has happened",
+      "text": "This event has already happened.",
+      "order": 50
+    },
+    {
+      "key": "calendar.back",
+      "page": "Calendar",
+      "what": "Link from an event back to this page",
+      "text": "All events",
+      "order": 60
     },
     {
       "key": "pricing.title",
@@ -1019,6 +1529,20 @@
       "what": "Item 5: text",
       "text": "A document including follow up links, info and worksheets for additional activies",
       "order": 140
+    },
+    {
+      "key": "shop.title",
+      "page": "Shop",
+      "what": "Heading",
+      "text": "Shop",
+      "order": 10
+    },
+    {
+      "key": "shop.dedicated",
+      "page": "Shop",
+      "what": "Line before the copies that need an event code",
+      "text": "Came to an event and missed out? You can order with your event code.",
+      "order": 20
     }
   ],
   "links": [
@@ -1127,7 +1651,7 @@
     {
       "list": "Contact page icons",
       "label": "Instagram",
-      "link": "https://www.instagram.com/wix",
+      "link": "https://www.instagram.com/kl.kettle",
       "order": 40
     },
     {
@@ -1139,7 +1663,7 @@
     {
       "list": "Buy Control Alter Delete",
       "label": "Local Bookshops",
-      "link": "https://uk.bookshop.org/p/books/the-boy-i-am-k-l-kettle/2466542?ean=9781788951227",
+      "link": "https://uk.bookshop.org/p/books/control-alter-delete-k-l-kettle/7961722?ean=9781788951234",
       "order": 20
     },
     {

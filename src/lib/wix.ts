@@ -116,13 +116,22 @@ export const blogDate = (iso: string) =>
 
 /* ---------- Events ---------- */
 
+/** Events still in the Wix dashboard that the site leaves out. This one never took place. */
+const leftOut = ['ya-evening-at-the-cobham-bookshop'];
+
 export async function listEvents(): Promise<Raw[]> {
   const res = await read('POST', '/events/v3/events/query', {
     query: { paging: { limit: 100 } }, fields: ['DETAILS', 'REGISTRATION', 'TEXTS'],
   });
   const start = (e: Raw) => e.dateAndTimeSettings?.startDate ?? '';
-  return ((res.events ?? []) as Raw[]).sort((a, b) => start(b).localeCompare(start(a)));
+  return ((res.events ?? []) as Raw[]).filter((e) => !leftOut.includes(e.slug)).sort((a, b) => start(b).localeCompare(start(a)));
 }
+
+/** True once an event has finished. One with no date yet still counts as coming up. */
+export const eventOver = (event: Raw) => {
+  const s = event.dateAndTimeSettings ?? {}, end = s.endDate ?? s.startDate;
+  return !s.dateAndTimeTbd && Boolean(end) && new Date(end).getTime() < Date.now();
+};
 
 export function eventDates(event: Raw) {
   const s = event.dateAndTimeSettings ?? {};
@@ -133,8 +142,11 @@ export function eventDates(event: Raw) {
   const day = { day: 'numeric', month: 'short', year: 'numeric' } as const;
   const end = s.hideEndDate || !s.endDate ? '' :
     ` – ${fmt(s.endDate, day) === fmt(s.startDate, day) ? '' : `${fmt(s.endDate, day)}, `}${fmt(s.endDate, time)}`;
+  // Show the year unless it is this year, so past events don't look like upcoming ones.
+  const year = (iso: string) => fmt(iso, { year: 'numeric' });
+  const showYear = year(s.startDate) === year(new Date().toISOString()) ? {} : { year: 'numeric' as const };
   return {
-    short: fmt(s.startDate, { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''),
+    short: fmt(s.startDate, { weekday: 'short', day: 'numeric', month: 'short', ...showYear }).replace(',', ''),
     long: `${fmt(s.startDate, day)}, ${fmt(s.startDate, time)}${end}`,
   };
 }
@@ -147,11 +159,14 @@ export const SHOP_CATEGORIES = [
   { slug: 'school-talks', label: 'School Talks' },
 ];
 
+/** Products still in the Wix dashboard that the site doesn't sell. Kat took the book swag pack off on 1 January 2027. */
+export const notForSale = ['signed-copy'];
+
 export const listProducts = async () =>
-  ((await read('POST', '/stores/v3/products/search', {
+  (((await read('POST', '/stores/v3/products/search', {
     fields: ['CURRENCY', 'MEDIA_ITEMS_INFO', 'PLAIN_DESCRIPTION', 'INFO_SECTION', 'ALL_CATEGORIES_INFO'],
     search: { cursorPaging: { limit: 100 } },
-  })).products ?? []) as Raw[];
+  })).products ?? []) as Raw[]).filter((p) => !notForSale.includes(p.slug));
 
 export async function listCategoryProducts(slug: string): Promise<Raw[]> {
   const products = await listProducts();
