@@ -15,7 +15,7 @@ const books = (await allBooks()).map((b) => ({ ...b, teach: [1, 2].map((n) => `$
 const prices = [1, 2, 3].filter((n) => w.plain(`price.${n}.title`));
 const quoted = (s: string) => (/^["“]/.test(s) ? s : `“${s}”`);
 ---
-<Base title="Home" compact bar>
+<Base title="Home" bar>
   <section class="top">
     <div class="wide">
       <h1 class="display" set:html={w('top.title')} />
