@@ -9,7 +9,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/wrangler-config.mjs",
     "check": "astro check",
-    "deploy": "cf deploy --prebuilt"
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.1",
@@ -21,7 +21,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "cf": "^1.4.0",
     "typescript": "^5.9.3"
   }
 }

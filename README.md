@@ -45,8 +45,8 @@ written by an AI agent, and the word says which page it read. Keep the words out
 `npm install`, then `npm run dev`. `npm run check` and `npm run build` must both pass.
 
 It runs on Cloudflare Workers. In Cloudflare's Workers Builds, use `npm run build` as the build
-command. Either deploy command works: the default `npx wrangler deploy` or `npm run deploy`. Any address other than www.klkettle.com asks
-search engines not to list it.
+command and keep the default deploy command, `npx wrangler deploy`. The build leaves the finished
+site in `.deploy`. Any address other than www.klkettle.com asks search engines not to list it.
 
 ## Before the domain moves
 
