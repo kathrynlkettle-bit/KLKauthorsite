@@ -48,13 +48,12 @@ It runs on Cloudflare Workers. In Cloudflare's Workers Builds, use `npm run buil
 command and keep the default deploy command, `npx wrangler deploy`. The build leaves the finished
 site in `.deploy`. Any address other than www.klkettle.com asks search engines not to list it.
 
-## Before the domain moves
+## How it shares the address with Wix
 
-- Wix's checkout currently opens on www.klkettle.com. Give the Wix site another address first
-  (a subdomain, say), or checkout and plan purchases will break when the domain points here.
-- Add the new site's address to the allowed redirect domains of the "KLK author site (git)"
-  headless client in Wix.
-- Every address in `docs/live-urls.txt` must work here.
-- `/dev` (menu: For Writers, Dev) was password-protected in Wix and its content isn't here. Once the
-  Wix site has its other address, redirect `/dev` to the same page there, which keeps the original
-  page and its password. Until then it shows the Guest Area page.
+This site answers first at www.klkettle.com. Anything it has no page for goes to the Wix site
+(`src/middleware.ts`): the checkout, downloads stored by Wix and `/dev`, which keeps its password.
+So the Wix site must stay published on www.klkettle.com, with its Cloudflare DNS record unchanged.
+
+The switch is a Cloudflare Workers **route**, `www.klkettle.com/*`, not a custom domain: a custom
+domain would cut Wix off. Removing the route puts the old site back. Every address in
+`docs/live-urls.txt` must work here.
