@@ -7,6 +7,9 @@ import { words, links } from '../lib/content';
 const icons: Record<string, string> = { Facebook: 'facebook', Twitter: 'twitter', LinkedIn: 'linkedin', Instagram: 'instagram-plain', TikTok: 'tiktok' };
 const social = (await links('Contact page icons')).map((s) => ({ name: s.label, href: s.href, icon: `/images/icon-${icons[s.label] ?? 'link'}.png` }));
 const w = await words('contact');
+// "Invite me" beside the videos opens this page with ?podcast, which marks the form as a podcast request.
+const podcast = Astro.url.searchParams.has('podcast');
+const p = await words('podcast');
 ---
 <Base title="Contact">
   <section class="join"><div><Subscribe full /></div></section>
@@ -14,10 +17,11 @@ const w = await words('contact');
     <h1 set:html={w('title')} />
     {w.paras('intro').map((p) => <p set:html={p} />)}
   </section>
-  <section class="form">
+  <section class="form" id="write">
     <h2 set:html={w('social')} />
     <ul>{social.map((s) => <li><a href={s.href} target="_blank" rel="noopener"><img src={s.icon} alt={s.name} width="23" height="23" /></a></li>)}</ul>
-    <div><WixForm id={FORMS.contact} /></div>
+    {podcast && <h2 class="display ask" set:html={p('title')} />}
+    <div><WixForm id={FORMS.contact} topic={podcast ? 'podcast' : undefined} messageLabel={podcast ? p.plain('message') : undefined} /></div>
   </section>
 </Base>
 <style>
@@ -28,6 +32,7 @@ const w = await words('contact');
   .form { width: 1200px; max-width: 100%; min-height: 610px; margin: 0 auto 40px; background: rgb(195 192 192 / .8); padding: 21px 20px; text-align: center; }
   .form h2 { font-size: 16px; color: var(--grey); }
   .form ul { display: flex; justify-content: center; gap: 5px; list-style: none; padding: 0; margin: 10px 0 48px; line-height: 0; }
+  .form .ask { color: var(--ink); margin-bottom: 28px; font-size: 40px; line-height: 1.15; }
   .form div { width: 790px; max-width: 100%; margin: 0 auto; text-align: left; }
   .form div :global(.wix-form) { gap: 10px 20px; }
   .form div :global(textarea) { min-height: 124px; }

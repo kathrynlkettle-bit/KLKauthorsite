@@ -12,6 +12,7 @@ Status: built, not live. klkettle.com is still the Wix editor site.
 | Words and buttons on a page | Wix dashboard, CMS, **Site text** |
 | Search titles, descriptions, hidden AI notes | Wix dashboard, CMS, **Site pages** |
 | Menus, social icons, shop links | Wix dashboard, CMS, **Site links** |
+| Videos on Talks and For Writers | Wix dashboard, CMS, **Site links**, lists `Videos: Talks` and `Videos: For Writers` (YouTube links only) |
 | Praise for books and events | Wix dashboard, CMS, **Site quotes** |
 | Colours, fonts, buttons, header | `src/styles/theme.css` |
 | Header and footer structure | `src/layouts/Base.astro` |

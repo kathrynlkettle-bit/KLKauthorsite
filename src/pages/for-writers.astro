@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Watch from '../components/Watch.astro';
 import WixForm from '../components/WixForm.astro';
 import { FORMS, listTalks } from '../lib/wix';
 import { words } from '../lib/content';
@@ -38,6 +39,8 @@ const packages = [1, 2, 3].filter((n) => w.plain(`web.${n}.title`));
       </ul>
     </div>
   </section>
+
+  <Watch list="Videos: For Writers" title={w('watch.title')} />
 
   <section class="web" id="websites">
     <div class="wide">

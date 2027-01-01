@@ -1,4 +1,5 @@
 // Sends a visitor's answers to a Wix Forms form, so they land in the Wix dashboard.
+import { spamMarkers } from './content';
 import { getForm, wixFetch, type Raw } from './wix';
 
 const SUBMISSIONS = '/form-submission-service/v4/submissions';
@@ -31,7 +32,15 @@ async function upload(formId: string, file: File) {
 }
 
 /** What a button on the site was for. Put at the top of the message, so it shows in the Wix dashboard. */
-const TOPICS: Record<string, string> = { 'website-call': 'WEBSITE CALL REQUEST' };
+const TOPICS: Record<string, string> = { 'website-call': 'WEBSITE CALL REQUEST', podcast: 'PODCAST REQUEST' };
+
+/** Signs that a person didn't write this. The message still goes through, marked, so a real one is never lost. */
+async function spamReason(data: FormData) {
+  const text = [...data].filter(([name]) => !name.startsWith('_')).map(([, v]) => String(v)).join('\n').toLowerCase();
+  if ((await spamMarkers()).some((m) => text.includes(m))) return 'it follows the hidden note for AI, or uses the trap email';
+  const shown = Number(data.get('_shown'));
+  if (shown && Date.now() - shown < 3000) return 'it was sent within 3 seconds of opening the page';
+}
 
 export async function submitForm(formId: string, data: FormData): Promise<Raw> {
   const form = await getForm(formId);
@@ -54,7 +63,9 @@ export async function submitForm(formId: string, data: FormData): Promise<Raw> {
       : input.inputType === 'NUMBER' ? Number(words[0]) : words[0];
   }
   const topic = TOPICS[String(data.get('_topic'))];
-  if (topic && (form.formFields as Raw[]).some((f) => inputOf(f)?.target === 'message')) submissions.message = [topic, submissions.message].filter(Boolean).join('\n\n');
+  const spam = await spamReason(data);
+  const box = ['message', 'anything_else'].find((name) => (form.formFields as Raw[]).some((f) => inputOf(f)?.target === name));
+  if (box) submissions[box] = [spam && `POSSIBLE SPAM: ${spam}`, topic, submissions[box]].filter(Boolean).join('\n\n') || undefined;
   // Without a status Wix leaves it PENDING: it answers "fine", never shows it in the dashboard, and later deletes it.
   await wixFetch('POST', SUBMISSIONS, { submission: { formId, status: 'CONFIRMED', submissions } });
   return form;

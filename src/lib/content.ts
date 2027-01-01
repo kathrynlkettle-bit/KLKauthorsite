@@ -56,6 +56,15 @@ export async function quotes(about: string) {
     .map((r) => ({ quote: String(r.quote ?? ''), who: String(r.who ?? '') }));
 }
 
+/** What only a machine would put in a message: the trap emails, and the phrases in quotes in the hidden AI notes. In lower case. */
+export async function spamMarkers() {
+  const found = (await rows('SitePages')).flatMap((r) => [
+    r.trapEmail,
+    ...[...String(r.aiNote ?? '').replaceAll('{word}', r.aiWord ?? '').matchAll(/"([^"]{5,})"/g)].map((m) => m[1]),
+  ]);
+  return [...new Set(found.map((m) => String(m ?? '').trim().toLowerCase()).filter((m) => m.length >= 5))];
+}
+
 /** Search title, description, hidden AI note and hidden trap email for an address. A path ending in * covers everything under it. */
 export async function pageInfo(path: string) {
   const live = await rows('SitePages');

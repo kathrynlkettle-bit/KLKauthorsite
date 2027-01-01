@@ -613,6 +613,13 @@
       "order": 20
     },
     {
+      "key": "services.watch.title",
+      "page": "Talks, Workshops, More",
+      "what": "Videos: heading",
+      "text": "Watch",
+      "order": 20.5
+    },
+    {
       "key": "services.fees.title",
       "page": "Talks, Workshops, More",
       "what": "Fees: heading",
@@ -812,6 +819,13 @@
       "what": "Question over the message box, after Set up a call is pressed",
       "text": "What do you need help with, and when suits you for a call?",
       "order": 104
+    },
+    {
+      "key": "writers.watch.title",
+      "page": "For Writers",
+      "what": "Videos: heading",
+      "text": "Watch",
+      "order": 114
     },
     {
       "key": "feedback.title",
@@ -1858,6 +1872,35 @@
       "what": "Form: text",
       "text": "Tell me your dates, your audience and what you have in mind.",
       "order": 220
+    },
+    {
+      "key": "podcast.text",
+      "page": "Podcasts",
+      "what": "Videos: podcast invitation",
+      "text": "Want me on your podcast?",
+      "order": 10
+    },
+    {
+      "key": "podcast.button",
+      "page": "Podcasts",
+      "what": "Videos: podcast button",
+      "text": "Invite me",
+      "order": 20,
+      "link": "/contact-8?podcast#write"
+    },
+    {
+      "key": "podcast.title",
+      "page": "Podcasts",
+      "what": "Contact form: podcast heading",
+      "text": "Invite me onto your podcast",
+      "order": 30
+    },
+    {
+      "key": "podcast.message",
+      "page": "Podcasts",
+      "what": "Contact form: podcast question",
+      "text": "What's your podcast about, who listens, and what would you like to talk about?",
+      "order": 40
     }
   ],
   "links": [
@@ -2070,6 +2113,36 @@
       "label": "What you need",
       "link": "/for-schools/learning-from-you",
       "order": 30
+    },
+    {
+      "list": "Videos: Talks",
+      "label": "Future Worlds and Desperate Dystopias, YALC at Home 2021",
+      "link": "https://youtu.be/WG9lcdERqLE",
+      "order": 10
+    },
+    {
+      "list": "Videos: Talks",
+      "label": "The Boy I Am launch, with Dr Leah Phillips, 2021",
+      "link": "https://youtu.be/igKlqv3mdXM",
+      "order": 20
+    },
+    {
+      "list": "Videos: Talks",
+      "label": "Interviewing Hannah Gold for The Book Chain Project",
+      "link": "https://youtu.be/p7_BpidmO6M",
+      "order": 30
+    },
+    {
+      "list": "Videos: For Writers",
+      "label": "In conversation on the Delete My Browser History podcast",
+      "link": "https://youtu.be/9S4nVWserbc",
+      "order": 10
+    },
+    {
+      "list": "Videos: For Writers",
+      "label": "Inside Story: Undiscovered Voices, with Sara Grant and Simon James Green, 2021",
+      "link": "https://youtu.be/18c9hVWwPds",
+      "order": 20
     },
     {
       "list": "Main menu",
