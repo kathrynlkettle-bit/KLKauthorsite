@@ -46,7 +46,7 @@ const praise = (await quotes('Control Alter Delete')).find((q) => q.who.includes
         <ul>
           {past.map((e) => (
             <li>
-              <p>{eventDates(e).short}</p>
+              <p>{eventDates(e).month}</p>
               <div><h3 class="display"><a href={`/event-details-registration/${e.slug}`}>{e.title}</a></h3><p>{e.location?.name}</p></div>
               {e.mainImage && <img src={img(e.mainImage.url, 440, 440)} alt="" width="220" height="220" loading="lazy" />}
             </li>
