@@ -1,0 +1,15 @@
+---
+// Posts are written in the Wix dashboard (Blog). They appear here within about a minute.
+import Base from '../../layouts/Base.astro';
+import BlogBar from '../../components/BlogBar.astro';
+import PostList from '../../components/PostList.astro';
+import { listPosts } from '../../lib/wix';
+const q = (Astro.url.searchParams.get('q') ?? '').trim().toLowerCase();
+const posts = (await listPosts()).filter((p) => !q || `${p.title} ${p.excerpt}`.toLowerCase().includes(q));
+---
+<Base title="Blog" noindex={!!q}>
+  <h1 class="sr">Blog</h1>
+  <BlogBar />
+  {posts.length ? <PostList posts={posts} /> : <p class="none">No posts found for “{q}”.</p>}
+</Base>
+<style>.none { text-align: center; padding: 100px 20px; }</style>

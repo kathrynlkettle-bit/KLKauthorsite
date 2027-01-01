@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+const before = [
+  { title: 'Author info & Images', text: ["You can visit the 'For Events' page or download this pack below."], button: 'Full Press Pack', href: '/_files/archives/e9101d_674f0cd3e5a14298b975b742cd8e6ece.zip', download: 'KLKettle - Full Press Event pack 2025.zip' },
+  { title: 'Promo materials', text: ["Please do share your feedback, testimonials and any images of the event that you are happy for me to share with others (no children's faces, please)", 'Earn 10% off your next event.'], button: 'Posters', href: '/_files/ugd/e9101d_957f8f65592a446fb7b5fff4b9064a76.pdf' },
+  { title: 'Resources', text: ['Click the link below to download resources relevant to the event, including learning plans, presentations, worksheets and more. Depending on the event you may need a password to access.'], button: 'Click Here', href: '/tiny-stories-big-ideas' },
+] as { title: string; text: string[]; button: string; href: string; download?: string }[];
+const after: typeof before = [
+  { title: 'Buy a book', text: ["You can buy a copy of any of my books from the store or any retailer. I'd love it if you used an independent local retailer.", "If you would like an exclusive dedicated copy (and didn't get hold of one at the event) you can visit my store here."], button: 'Buy', href: '/category/all-products' },
+  { title: 'Your feedback!', text: ["Please do share your feedback, testimonials and any images of the event that you are happy for me to share with others (no children's faces, please)", 'Earn 10% off your next event.'], button: 'Form', href: '/feedback' },
+  { title: 'Book another event?', text: ['I do a limited number of events a year, but this will increase nearer the time of my new book launch, so book early to avoid dissapointment !', 'If booking a follow event you may have a discount code to apply.'], button: 'Book', href: '/' },
+];
+const headshots = ['headshot-1', 'headshot-2', 'headshot-3', 'headshot-4'];
+const covers = [['control-alter-delete-cover', 'Control Alter Delete cover'], ['the-boy-i-am-square', 'The Boy I Am cover'], ['jude-cover', 'Jestem Jude. Zniewolony cover'], ['banner-1', 'The Boy I Am banner'], ['banner-2', 'The Boy I Am wide banner']];
+const links = [
+  ['Extract (Reading Zone)', 'https://www.readingzone.com/media/ghjdothi/theboyiam_chap1_3.pdf'],
+  ['Interview (Reading Zone)', 'https://www.readingzone.com/media/ghjdothi/theboyiam_chap1_3.pdf'],
+  ['Synopsis & Reviews (Reading Zone)', 'https://www.readingzone.com/books/the-boy-i-am'],
+  ['National Press Review', 'https://www.thenational.scot/news/18957139.young-adult-fiction-review-boy-kl-kettle'],
+  ['Lockdown Authors Article', 'https://www.femalefirst.co.uk/books/the-boy-i-am-k-l-kettle-1269104.html'],
+  ['Society of Childrens Book Writers & Illustractors Interview', 'https://www.wordsandpics.org/2021/04/debut-journeys-kl-kettle.html'],
+];
+---
+<Base title="Event Support" description="Information, links, documents and help for teachers, librarians, booksellers, book groups and organisers of events through klkettle.com">
+  <section class="hello">
+    <h1>Here are some helpful things!</h1>
+    <p>If you're thinking about organising an event /talk or workshop, or have already scheduled something, these things may com in handy!</p>
+  </section>
+  {[{ title: 'Before the event', list: before, side: 'var(--blue)' }, { title: 'After the event', list: after, side: 'var(--navy)' }].map((part) => (
+    <section class="part" style={`background:${part.side}`}>
+      <div>
+        <h2 class="display">{part.title}</h2>
+        <ul>{part.list.map((i) => <li><h3>{i.title}</h3>{i.text.map((t) => <p>{t}</p>)}<a class="btn teal" href={i.href} download={i.download}>{i.button}</a></li>)}</ul>
+      </div>
+    </section>
+  ))}
+  <section class="half bio">
+    <div class="left"><h2 class="h1">Author Bio</h2><a class="btn caps" href="/_files/ugd/e9101d_b1640f952f8e495496228ad4ea0b2037.docx" download="KLKettle Bio.docx">Download<span class="sr"> author bio</span></a></div>
+    <div class="right stack">
+      <h3>One line Bio</h3>
+      <p>Kathryn ‘KL’ Kettle is a UK YA author fascinated with themes of power and society; her debut ‘The Boy I am’ (Little Tiger, 2021) has been nominated and shortlisted for multiple book awards, including the Carnegie, and her second book 'Control Alter Delete' was launched in 2026.</p>
+      <p><strong><u>Full Bio</u></strong><br />Made in Birmingham, Kathryn (she/her) now lives, works and writes in London. The opening of her debut YA novel, The Boy I am, was shortlisted for the Society of Childrens' Book Writers and Illustrator (SCBWI British Isles) Undiscovered Voices 2018. She has won competitions and been highly commended for her flash fiction, including being longlisted as part of the 2017 Bath Flash Fiction Award. Her debut was been nominated and shortlisted for multiple book awards, including a nomination for the 2022 Carnegie, and second prize in the SCBWI BI Crystal Kite 2022 and Sheffield Children’s book award.</p>
+      <p>When not writing Kathryn can be found travelling and working around the world transforming business with technology. She is passionate about promoting the role of women as leaders, the value of creativity, and need for diversity at all levels in STEM and business-based careers.</p>
+      <p>Kathryn is also the creator of <a href="/thebookchainproject">the ‘Book Chain Project’</a> , a video and podcast series where authors interview authors.</p>
+      <p>(Last update 2026)</p>
+    </div>
+  </section>
+  <section class="half promo">
+    <div class="pics">
+      <h2>Headshots</h2>
+      <ul>{headshots.map((h, i) => <li><a href={`/images/${h}.jpg`} target="_blank"><img src={`/images/${h}.jpg`} alt={`K.L. Kettle headshot ${i + 1}`} loading="lazy" /></a></li>)}</ul>
+      <h2>Covers &amp; Banners</h2>
+      <ul>{covers.map(([file, alt]) => <li><a href={`/images/${file}.jpg`} target="_blank"><img src={`/images/${file}.jpg`} alt={alt} loading="lazy" /></a></li>)}</ul>
+    </div>
+    <div class="left all"><h2 class="h1">Promotional Images</h2><a class="btn caps" href="/_files/archives/e9101d_89dc2aebdf30449ab1f22aa36d1128fd.zip" download="KLKettle Promo images package.zip">Download all</a></div>
+  </section>
+  <section class="links">
+    <h2 class="h1">The Boy I am<br /><br /><em>useful links</em></h2>
+    <ul>{links.map(([name, href]) => <li><a href={href} target="_blank" rel="noopener">{name}</a></li>)}</ul>
+  </section>
+</Base>
+<style>
+  ul { list-style: none; padding: 0; }
+  .hello { width: 1120px; max-width: 100%; margin: 40px auto; padding: 80px 20px 66px; min-height: 325px; background: var(--blue); color: #fff; text-align: center; }
+  .hello h1 { color: var(--yellow); margin-bottom: 41px; } .hello p { max-width: 580px; margin: 0 auto; }
+  .part > div { width: 1120px; max-width: 100%; margin: 0 auto; background: #fff; padding: 80px 80px 38px; text-align: center; }
+  .part h2 { font-size: 38px; line-height: 56px; color: var(--coral); margin-bottom: 50px; }
+  .part ul { display: grid; grid-template-columns: repeat(3, 220px); gap: 116px; justify-content: center; padding-bottom: 127px; border-bottom: 1px solid var(--gold); }
+  .part li { display: flex; flex-direction: column; align-items: center; }
+  .part h3 { font-size: 20px; font-style: italic; font-weight: 600; line-height: 27px; color: var(--navy); margin-bottom: 21px; white-space: nowrap; }
+  .part p { font-size: 16px; line-height: 28.8px; color: var(--teal); margin-bottom: 28px; }
+  .part .btn { width: 142px; margin-top: 20px; padding-inline: 4px; }
+  .part:nth-of-type(3) .btn { margin-top: auto; }
+  .half { display: grid; grid-template-columns: 1fr 1fr; }
+  .left { background: var(--coral); color: #fff; padding: 90px 98px; }
+  .left h2 { max-width: 300px; } .left h2::after { content: ''; display: block; width: 28px; border-top: 1px solid currentColor; margin: 32px 0 50px; }
+  .left .btn { min-width: 144px; }
+  .all { background: var(--teal); }
+  .right { padding: 76px 20px 40px 58px; } .right > * { max-width: 407px; }
+  .right h3 { font-size: 20px; font-style: italic; color: var(--grey); margin-bottom: 46px; }
+  .pics { padding: 84px 10px 200px max(20px, calc(50% - 266px)); }
+  .pics h2 { font-size: 50px; line-height: 67px; margin-bottom: 18px; color: var(--heading); }
+  .pics ul { display: grid; grid-template-columns: repeat(3, 183px); gap: 10px; margin-bottom: 14px; }
+  .pics img { display: block; width: 183px; height: 183px; object-fit: cover; }
+  .links { background: var(--navy); color: var(--gold); display: grid; grid-template-columns: 250px 440px; gap: 256px; min-height: 530px; padding: 75px 20px 75px 72px; }
+  .links h2 { line-height: 67px; }
+  .links li { font-size: 20px; line-height: 27.6px; color: var(--grey); font-style: italic; margin: 4px 0 38px; }
+  @media (max-width: 1100px) { .part ul { gap: 48px; } .links { gap: 48px; } .pics ul { grid-template-columns: repeat(auto-fill, 150px); } .pics img { width: 150px; height: 150px; } }
+  @media (max-width: 800px) {
+    .hello { margin: 0; padding: 40px 20px; } .part > div { padding: 40px 20px; } .part ul { grid-template-columns: minmax(0, 300px); padding-bottom: 48px; }
+    .half, .links { grid-template-columns: 1fr; } .left, .right, .pics, .links { padding: 40px 24px; } .pics { padding-bottom: 40px; } .pics h2 { font-size: 32px; line-height: 1.3; } .links h2 { line-height: 1.2; }
+  }
+</style>

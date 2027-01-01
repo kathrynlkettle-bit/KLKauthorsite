@@ -1,0 +1,34 @@
+---
+// Events come from the Wix dashboard (Events).
+import Base from '../layouts/Base.astro';
+import { eventDates, img, listEvents } from '../lib/wix';
+const events = await listEvents();
+---
+<Base title="Calendar">
+  <h1>Coming Up Next</h1>
+  {events.length === 0 && <p class="none">No events at the moment.</p>}
+  <ul>
+    {events.map((e) => {
+      const href = `/event-details-registration/${e.slug}`;
+      return (
+        <li>
+          <a href={href} tabindex="-1" aria-hidden="true">{e.mainImage && <img src={img(e.mainImage.url, 1240, 840)} alt="" width="620" height="420" />}</a>
+          <div><h2><a href={href}>{e.title}</a></h2><p><span>{eventDates(e).short}</span><span>{e.location?.name}</span></p><a class="btn navy" href={href}>{e.registration?.type === 'NONE' ? 'Learn more' : 'Details'}<span class="sr">: {e.title}</span></a></div>
+        </li>
+      );
+    })}
+  </ul>
+</Base>
+<style>
+  h1 { text-align: center; padding: 62px 20px 111px; line-height: 75px; color: var(--heading); }
+  .none { text-align: center; }
+  ul { list-style: none; padding: 0; width: 1240px; max-width: 100%; margin: 0 auto 54px; }
+  li { display: grid; grid-template-columns: 1fr 1fr; min-height: 420px; }
+  li:nth-child(even) > a { order: 1; }
+  li > a { background: var(--ink); } img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  div { display: grid; align-content: center; justify-items: center; padding: 20px 60px; text-align: center; font: 18px/1.4 var(--small-font); }
+  h2 { font: 700 24px/1.4 var(--small-font); margin-bottom: 6px; } h2 a { text-decoration: none; }
+  span + span::before { content: '|'; margin: 0 9px; }
+  .btn { width: 160px; height: 42px; font-size: 18px; margin-top: 32px; }
+  @media (max-width: 800px) { h1 { padding: 40px 20px; line-height: 1.3; } li { grid-template-columns: 1fr; } li > a { order: 0 !important; } div { padding: 32px 20px; } img { height: auto; } }
+</style>

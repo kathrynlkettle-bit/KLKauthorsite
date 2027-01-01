@@ -1,38 +1,80 @@
 ---
-import site from '../content/site.json';
+import '@fontsource-variable/jost';
+import '@fontsource-variable/jost/wght-italic.css';
+import '@fontsource/anton';
+import '@fontsource-variable/nunito-sans';
 import '../styles/theme.css';
-interface Props { title: string; description?: string }
-const { title, description } = Astro.props;
-const path = Astro.url.pathname;
+import site from '../content/site.json';
+interface Props { title: string; fullTitle?: string; description?: string; image?: string; noindex?: boolean; bare?: boolean }
+const { title, fullTitle, description, image, noindex, bare } = Astro.props;
+const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
 const current = (href: string) => (path === href ? 'page' : undefined);
+const within = (item: { href: string; children?: { href: string }[] }) =>
+  path === item.href || item.children?.some((c) => c.href === path) ? 'page' : undefined;
+const heading = fullTitle ?? `${title} | ${site.title}`;
+const basket = Number(Astro.cookies.get('klk_basket')?.value) || 0;
+const video = 'https://video.wixstatic.com/video/e9101d_d889246e564c445591745783a51b1e1e/480p/mp4/file.mp4';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | {site.title}</title>
+    <title>{heading}</title>
     {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title={site.title} href="/blog-feed.xml" />
+    <meta property="og:title" content={heading} />
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:url" content={new URL(path, Astro.site)} />
+    {description && <meta property="og:description" content={description} />}
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
   </head>
   <body>
-    <header class="site-header">
-      <p class="wordmark"><a href="/">{site.wordmark}</a></p>
-      <div class="wrap">
+    {!bare && (
+      <a class="skip" href="#main">Skip to content</a>
+      <header class="site-header">
+        <p class="wordmark">
+          <video muted loop playsinline autoplay poster="/images/wordmark.jpg" src={video} aria-hidden="true" tabindex="-1"></video>
+          <a href="/">{site.wordmark}</a>
+        </p>
         <p class="tagline">{site.tagline}</p>
-        <nav class="site-nav" aria-label="Site">
-          <ul>
-            {site.nav.map((item) => (
-              <li>
-                <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
-                {item.children && <ul>{item.children.map((c) => <li><a href={c.href} aria-current={current(c.href)}>{c.label}</a></li>)}</ul>}
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </header>
-    <main><slot /></main>
-    <footer class="site-footer">{site.copyright}</footer>
+        <details class="menu" open>
+          <summary aria-label="Menu"><span></span></summary>
+          <nav aria-label="Site">
+            <ul>
+              {site.nav.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={within(item)}>{item.label}</a>
+                  {item.children && <ul>{item.children.map((c) => <li><a href={c.href} aria-current={current(c.href)}>{c.label}</a></li>)}</ul>}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+        <a class="basket" href="/cart-page" aria-label={`Basket, ${basket} ${basket === 1 ? 'item' : 'items'}`}>
+          <svg viewBox="0 0 30 38" aria-hidden="true"><path d="M8 13V9a7 7 0 0 1 14 0v4" fill="none" stroke="currentColor" stroke-width="2" /><path d="M3 12h24l3 26H0z" fill="currentColor" /></svg>
+          <span>{basket}</span>
+        </a>
+      </header>
+    )}
+    <main id="main"><slot /></main>
+    {!bare && (
+      <a class="touch" href="/contact-8">Get in touch</a>
+      <footer class="site-footer">
+        <ul>{site.social.map((s) => <li><a href={s.href} target="_blank" rel="noopener"><img src={s.icon} alt={s.label} width="20" height="20" /></a></li>)}</ul>
+        <p>{site.copyright}</p>
+      </footer>
+    )}
+    <script is:inline>
+      // The menu is a row on a computer and folds away on a phone.
+      (() => {
+        const menu = document.querySelector('.menu'), phone = matchMedia('(max-width: 750px)');
+        const set = () => menu && (menu.open = !phone.matches);
+        set(); phone.addEventListener('change', set);
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.wordmark video')?.pause();
+      })();
+    </script>
   </body>
 </html>

@@ -1,0 +1,9 @@
+---
+// Wix sends shoppers here once they've paid. Their receipt comes from Wix by email.
+import Base from '../layouts/Base.astro';
+Astro.cookies.set('klk_basket', '0', { path: '/' });
+---
+<Base title="Thank you" noindex>
+  <section><h1>Thank you!</h1><p>Your order is in, and a confirmation is on its way to your email.</p><a class="btn navy" href="/">Back to site</a></section>
+</Base>
+<style>section { min-height: 400px; padding: 80px 20px; text-align: center; } p { margin: 16px 0 32px; }</style>

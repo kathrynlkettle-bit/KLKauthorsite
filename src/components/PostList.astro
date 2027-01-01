@@ -1,0 +1,32 @@
+---
+import { blogDate, img, postImage, type Post } from '../lib/wix';
+const { posts } = Astro.props as { posts: Post[] };
+const count = (n: number | undefined, word: string) => `${n ?? 0} ${word}${n === 1 ? '' : 's'}`;
+---
+<ul>
+  {posts.map((p, i) => {
+    const href = `/post/${p.slug}`, pic = postImage(p);
+    return (
+      <li class:list={{ plain: !pic }}>
+        {pic && <a class="pic" href={href} tabindex="-1" aria-hidden="true"><img src={img(pic, 908, 682)} alt="" width="454" height="341" loading={i > 1 ? 'lazy' : 'eager'} /></a>}
+        <div>
+          <p class="meta">Kathryn Kettle<br />{blogDate(p.firstPublishedDate)} · {p.minutesToRead ?? 1} min read</p>
+          <h2><a href={href}>{p.title}</a></h2>
+          <p class="excerpt">{p.excerpt}</p>
+          <p class="counts"><span>{count(p.metrics?.views, 'view')}</span><span>{count(p.metrics?.comments, 'comment')}</span></p>
+        </div>
+      </li>
+    );
+  })}
+</ul>
+<style>
+  ul { list-style: none; padding: 0; width: 940px; max-width: calc(100% - 40px); margin: 0 auto 32px; display: grid; gap: 32px; }
+  li { display: grid; grid-template-columns: 454px 1fr; min-height: 341px; border: 1px solid rgb(195 192 192 / .75); } .plain { grid-template-columns: 1fr; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  div { padding: 24px 36px; display: flex; flex-direction: column; min-width: 0; }
+  .meta, .counts { font-size: 12px; line-height: 18px; }
+  h2 { font-size: 28px; line-height: 37px; margin: 12px 0; } h2 a { text-decoration: none; } h2 a:hover { text-decoration: underline; }
+  .excerpt { font-size: 16px; line-height: 24px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .counts { margin-top: auto; padding-top: 15px; border-top: 1px solid rgb(13 1 3 / .2); display: flex; gap: 16px; }
+  @media (max-width: 800px) { ul { gap: 20px; max-width: 100%; } li { grid-template-columns: 1fr; border-width: 0 0 1px; } .pic { aspect-ratio: 3/2; } div { padding: 24px 20px; } h2 { font-size: 26px; } .counts { margin-top: 20px; } }
+</style>

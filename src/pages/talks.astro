@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+const boyBookshop = 'https://uk.bookshop.org/p/books/the-boy-i-am-k-l-kettle/2466542?ean=9781788951227';
+const books = [
+  {
+    title: 'Control Alter Delete', cover: '/images/control-alter-delete-cover.jpg', height: 1187,
+    shops: [
+      ['Waterstones', 'https://www.waterstones.com/book/control-alter-delete/k-l-kettle/9781788951234'],
+      // As on the old site, this goes to The Boy I Am.
+      ['Local Bookshops', boyBookshop],
+      ['Foyles', 'https://www.foyles.co.uk/book/control-alter-delete/k-l-kettle/9781788951234'],
+    ],
+    own: [] as string[][],
+    quotes: [
+      ['"This speculative thriller explores a seemingly perfect world with plenty of darkness lurking underneath and examines where an over-reliance on technology might lead. It\'s twisty, inventive and thought-provoking."', '— Ravena Guron, author of THIS BOOK KILLS'],
+      ['"Absolutely loved this incredible dystopian sci-fi mystery adventure. Richly imagined, creative and deeply compelling, and perfect for anyone who loves the world of gaming. A book that really makes the reader reflect on our world and where it might be headed. Amazing. MORE please."', '— Rashmi Sirdeshpande'],
+      ['"I loved this book! I was hooked by page three, and by the end I wanted more from this world and these characters."', '— Ben Oliver, author of THE LOOP'],
+      ['"A bold, thought-provoking addition to the YA science fiction and dystopian genre, set in a world that feels both dazzlingly futuristic and uncomfortably familiar."', "— Muirne Sullivan, Children's Books Ireland"],
+    ],
+  },
+  {
+    title: 'The Boy I Am', cover: '/images/the-boy-i-am-cover.jpg', height: 1124,
+    shops: [['Waterstones', 'http://bit.ly/order_wts'], ['Local Bookshops', boyBookshop], ['Foyles', 'http://bit.ly/order_foy']],
+    own: [['Signed Copy', '/product-page/signed-copy', 'linear-gradient(rgb(255 58 83), rgb(255 106 125))'], ['Dedicated Copy', '/product-page/exclusive-dedicated-copy', 'var(--gold)']],
+    quotes: [
+      ['"Brutal, uncompromising and edge-of-your-seat action all the way through"', '- Alex Bell, author of FROZEN CHARLOTTE'],
+      ['"The best kind of up-all-night dystopian YA, thought-provoking, different and above all, an extraordinarily exciting story, whose main character, Jude, will stay with me for a very long time"', 'Lucy Coats'],
+      ['"It\'s a gutsy, intelligent, tension-building tale. A bit Handmaid\'s Tale, a bit Mad Max, and a creature all its own."', "Sinead O'Hart, author of THE EYE OF THE NORTH"],
+      ['"Mind blowingly good. Love it. It\'s going to get readers thinking."', 'Dr Vanessa Harbour'],
+      ['"A dark, thought-provoking dystopian that is gorgeously written too"', 'Amy McCaw, author of MINA AND THE UNDEAD'],
+      ['"It\'s so gripping and tense and thought-provoking"', 'Ben Oliver, author of THE LOOP'],
+    ],
+  },
+];
+---
+<Base title="Shop" image="/images/the-boy-i-am-cover.jpg">
+  <h1 class="sr">Shop</h1>
+  {books.map((b) => (
+    <section style={`background-image:url(${b.cover});min-height:${b.height}px`}>
+      <div class="card">
+        <h2 class="h1">{b.title}</h2>
+        <p class="shops">{b.shops.map(([name, href]) => <a class="btn navy" href={href} target="_blank" rel="noopener">{name}</a>)}</p>
+        {b.own.length > 0 && <p class="shops own">{b.own.map(([name, href, colour]) => <a class="btn" href={href} style={`background:${colour}`}>{name}</a>)}</p>}
+        <div class="quotes">{b.quotes.map(([quote, who]) => <p><strong>{quote}</strong> {who}</p>)}</div>
+      </div>
+    </section>
+  ))}
+</Base>
+<style>
+  section { background: var(--grey) center/cover no-repeat; padding: 144px 10px 59px; }
+  .card { width: 656px; max-width: 100%; margin: 0 auto; translate: -1px 0; background: #fff; text-align: center; padding: 41px 60px 50px 69px; min-height: 921px; }
+  .card h2 { color: var(--heading); }
+  .shops { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 20px; }
+  .shops .btn { width: 142px; }
+  .own { gap: 18px 29px; } .own .btn { color: var(--navy); font-weight: 700; }
+  .quotes { margin-top: 26px; } .quotes p + p { margin-top: 31px; }
+  section:first-of-type .quotes { margin-top: 75px; }
+  @media (max-width: 750px) { section { padding: 20px 20px 40px; } .card { padding: 24px 20px; min-height: 0; translate: none; } .shops .btn { width: 210px; } section:first-of-type .quotes { margin-top: 26px; } }
+</style>

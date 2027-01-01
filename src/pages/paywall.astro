@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Paywall" noindex>
+  <section><h1>You don't have permissions to access this page.</h1><a class="btn navy" href="/">Back to site</a></section>
+</Base>
+<style>
+  section { min-height: 500px; padding: 80px 20px; text-align: center; }
+  h1 { font-size: 50px; line-height: 75px; width: 700px; max-width: 100%; margin: 0 auto 40px; }
+  @media (max-width: 750px) { h1 { font-size: 32px; line-height: 1.4; } }
+</style>

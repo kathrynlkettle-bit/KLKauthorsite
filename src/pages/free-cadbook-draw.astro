@@ -1,0 +1,12 @@
+---
+// Shows the "School nominations" form. Open or close the draw from the Wix dashboard.
+import Base from '../layouts/Base.astro';
+import WixForm from '../components/WixForm.astro';
+import { FORMS } from '../lib/wix';
+---
+<Base title="School Library Free book Draw">
+  <section><WixForm id={FORMS.bookDraw} next="/thanks-school-library-free-book-draw" labels="var(--blue)" choices="var(--coral)" /></section>
+</Base>
+<style>
+  section { width: 716px; max-width: calc(100% - 40px); min-height: 1081px; margin: 0 auto; padding: 52px 0; display: grid; align-content: center; }
+</style>

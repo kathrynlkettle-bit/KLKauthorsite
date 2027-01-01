@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Tiles from '../components/Tiles.astro';
+import DownloadCards from '../components/DownloadCards.astro';
+const share = 'https://wa.me/?text=' + encodeURIComponent("I've nominated a school library to win a free signed book from author K.L.Kettle. You can nominate a school too, it takes 30 seconds: https://go.klkettle.com/nominate");
+const tiles = [
+  { icon: 'news', title: 'Subscribe for news', text: 'No spam, 1-2 emails per year (max!)', href: 'http://go.klkettle.com/ty-join', color: 'var(--pink)' },
+  { icon: 'chat', title: 'Share on whatsapp', text: 'More nominations for your school!', href: share, color: 'var(--teal)' },
+  { icon: 'mail', title: 'Read Chap 1', text: 'Treat yourself to a coffee or tea... put your feet up for 3 mins', href: 'https://littletiger.co.uk/control-alter-delete-exclusive-extract', color: 'var(--gold)' },
+  { icon: 'book', title: 'Buy the book', text: 'Something for the summer?', href: 'http://go.klkettle.com/ty-buy', color: 'var(--red)' },
+];
+---
+<Base title="Thank you" description="a thank you for parents, teachers, readers and more who sign up for the free book draw for Control Alter Delete in Summer 2026" noindex>
+  <section class="thanks">
+    <h1>Thank you, you're in!<br />What now?...</h1>
+    <div class="stack">
+      <p>I'll email you to confirm your nomination landed. Nominations close on International Literacy Day (8 September 2026), and I'll draw the winning schools shortly after, and let everyone who entered know, including the one school picked for a free virtual author visit.</p>
+      <p>Want to give your school a better chance? Anyone can nominate, and every nomination is another entry in the draw, so the more people who put it forward, the better its odds.</p>
+      <p>Thank you for putting a school forward. — KLK</p>
+    </div>
+  </section>
+  <section class="band"><Tiles tiles={tiles} /></section>
+  <section class="downloads">
+    <div class="wrap"><h2 class="display">Free downloads for the classroom below...</h2><p>Discussion guides, activity sheets and reading-group notes — for before or after a visit, or on their own. Take what's useful.</p></div>
+    <p class="strip"><em>Open the resource guide below to see everything related to each book. Or navigate to a resource by type, key stage below</em></p>
+    <div class="wrap"><DownloadCards boySummary="/_files/ugd/e9101d_4dabd943d800486481f3c0b8ed1455da.pdf" cadSummary="/_files/ugd/e9101d_28b148bbebad4764a8a7bab3aad9f298.pdf" /></div>
+  </section>
+</Base>
+<style>
+  .downloads { background: var(--ink); color: #fff; padding: 55px 0 41px; }
+  .downloads h2 { font-size: 40px; line-height: 59px; letter-spacing: .4px; margin: 0 0 12px 26px; }
+  .downloads .wrap > p { font-size: 20px; line-height: 33.4px; max-width: 460px; margin-left: 26px; }
+  .strip { background: #fff; color: var(--pink); padding: 15px 20px 29px max(20px, calc(50% - 473px)); margin: 11px 0 23px; font-size: 20px; line-height: 27.6px; }
+  @media (max-width: 750px) { .downloads h2, .downloads .wrap > p { margin-left: 0; line-height: 1.3; } }
+</style>

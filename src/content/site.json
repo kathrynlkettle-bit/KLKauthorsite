@@ -15,5 +15,10 @@
     { "label": "For Writers", "href": "/for-writers", "children": [{ "label": "Dev", "href": "/dev" }] },
     { "label": "Blog", "href": "/blog" },
     { "label": "Contact", "href": "/contact-8" }
+  ],
+  "social": [
+    { "label": "Instagram", "href": "https://www.instagram.com/kl.kettle", "icon": "/images/icon-instagram.png" },
+    { "label": "TikTok", "href": "https://www.tiktok.com/@klkettle", "icon": "/images/icon-tiktok.png" },
+    { "label": "Bookshop.org", "href": "https://uk.bookshop.org/shop/klkettle", "icon": "/images/icon-link.png" }
   ]
 }
