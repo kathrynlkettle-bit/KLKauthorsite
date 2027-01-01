@@ -54,13 +54,6 @@ const w = await words('schools');
     <div class="wrap"><DownloadCards boySummary="/_files/ugd/e9101d_9501a164cf0846dab5cc491ca69e7f61.pdf" cadSummary="/_files/ugd/e9101d_34a6f00eb6ed4cc1b373dc91ea42f132.pdf?index=true" /></div>
   </section>
 
-  <section class="note">
-    <div class="wrap">
-      <div>{w.paras('note.left').map((p) => <p set:html={p} />)}</div>
-      <div>{w.paras('note.right').map((p) => <p set:html={p} />)}</div>
-    </div>
-  </section>
-
   <section class="wrap library" aria-label="Resources">
     <div class="filters">
       {filters.map((f) => <label><span>{f.label}</span><select data-filter={f.key}><option value="">{f.all}</option>{unique(f.key).map((v) => <option>{v}</option>)}</select></label>)}
@@ -75,6 +68,13 @@ const w = await words('schools');
         </li>
       ))}
     </ul>
+  </section>
+
+  <section class="note">
+    <div class="wrap">
+      <div>{w.paras('note.left').map((p) => <p set:html={p} />)}</div>
+      <div>{w.paras('note.right').map((p) => <p set:html={p} />)}</div>
+    </div>
   </section>
 </Base>
 <script>
