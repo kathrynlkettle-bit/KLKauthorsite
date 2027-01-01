@@ -12,6 +12,15 @@ export const settingsOf = (input: Raw): Raw => {
   return key ? c[key] : {};
 };
 
+/** A hidden question that Wix brings in after a certain answer ("If ... is ..., show ..."): which answers, and whether it must then be filled in. */
+export function revealOf(form: Raw, field: Raw): { when: { target: string; value: string }[]; required: boolean } | undefined {
+  const changes = (rule: Raw) => ((rule.overrides ?? []) as Raw[]).map((o) => o.fieldOptions ?? {}).filter((o) => o.fieldId === field.id);
+  const rules = ((form.formRules ?? []) as Raw[]).filter((r) => changes(r).some((o) => o.hiddenOptions?.hidden === false));
+  const when = rules.flatMap((r) => (r.expression?.or?.conditions ?? []) as Raw[]).map((c) => c.condition)
+    .filter((c) => c?.operator === 'EQUAL').map((c) => ({ target: String(c.target), value: String(c.value) }));
+  return when.length ? { when, required: rules.some((r) => changes(r).some((o) => o.requiredOptions?.required)) } : undefined;
+}
+
 async function upload(formId: string, file: File) {
   const fileType = file.type || 'application/octet-stream';
   const { uploadUrl } = await wixFetch('POST', `${SUBMISSIONS}/media-upload-url`, { formId, filename: file.name, mimeType: fileType });
@@ -30,7 +39,8 @@ export async function submitForm(formId: string, data: FormData): Promise<Raw> {
   const submissions: Raw = {};
   for (const field of form.formFields as Raw[]) {
     const input = inputOf(field);
-    if (!input || field.hidden) continue;
+    if (!input) continue;
+    if (field.hidden && !revealOf(form, field)?.when.some((c) => data.getAll(c.target).includes(c.value))) continue;
     const values = data.getAll(input.target);
     if (input.inputType === 'WIX_FILE') {
       const files = values.filter((v): v is File => v instanceof File && v.size > 0);

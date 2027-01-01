@@ -2,14 +2,14 @@
 // Draws a form that is managed in the Wix dashboard (Forms). Change its questions there;
 // change how it looks here. Answers go back to the Wix dashboard.
 import { getForm, type Raw } from '../lib/wix';
-import { componentOf, inputOf, settingsOf } from '../lib/forms';
+import { componentOf, inputOf, revealOf, settingsOf } from '../lib/forms';
 import { plainText, richText } from '../lib/richtext';
 interface Props { id: string; next?: string; topic?: string; messageLabel?: string; labels?: string; choices?: string; buttonWidth?: string }
 const { id, next, topic, messageLabel, labels = 'var(--ink)', choices = 'var(--ink)', buttonWidth } = Astro.props;
 const form = await getForm(id);
 const fields = new Map<string, Raw>((form.formFields as Raw[]).map((f) => [f.id, f]));
 const rows = ((form.steps ?? []) as Raw[]).flatMap((s, step) => ((s.layout?.large?.items ?? []) as Raw[]).map((i) => ({ ...i, step, row: i.row ?? 0, column: i.column ?? 0, field: fields.get(i.fieldId) })))
-  .filter((i) => i.field && !i.field.hidden)
+  .filter((i) => i.field && (!i.field.hidden || revealOf(form, i.field)))
   .sort((a, b) => a.step - b.step || a.row - b.row || a.column - b.column) as Raw[];
 const closed = form.enabled === false;
 const sent = Astro.url.searchParams.get('sent') === id;
@@ -34,31 +34,34 @@ const auto: Raw = { CONTACTS_FIRST_NAME: 'given-name', CONTACTS_LAST_NAME: 'fami
         return <div class="note" style={span} set:html={richText(d.richContentOptions?.richContent)} />;
       }
       const s = settingsOf(input), c = componentOf(input), name = input.target, key = `${id.slice(0, 4)}-${name}`;
-      const label = (name === 'message' && messageLabel) || plainText(s.label), required = !!input.required, kind = c.componentType;
+      const label = (name === 'message' && messageLabel) || plainText(s.label), reveal = field.hidden ? revealOf(form, field) : undefined, kind = c.componentType;
+      // A question that only appears after a certain answer is made required by the script once it shows.
+      const required = !!input.required || !!reveal?.required, strict = required && !reveal;
+      const extra = reveal ? { 'data-when': JSON.stringify(reveal.when), 'data-must': reveal.required ? '' : undefined } : {};
       const help = plainText(s.description);
       const v = c.validation ?? {};
       const star = required && <span aria-hidden="true">*</span>;
       const options = (s.options ?? []) as Raw[];
-      if (kind === 'CHECKBOX') return <label class="tick" style={span}><input type="checkbox" name={name} value="true" required={required} checked={s.checked} /><span>{label} {star}</span></label>;
+      if (kind === 'CHECKBOX') return <label class="tick" style={span} {...extra}><input type="checkbox" name={name} value="true" required={strict} checked={s.checked} /><span>{label} {star}</span></label>;
       if (kind === 'CHECKBOX_GROUP' || kind === 'RADIO_GROUP') {
         const type = kind === 'RADIO_GROUP' ? 'radio' : 'checkbox';
         return (
-          <fieldset style={span} data-need-one={required && type === 'checkbox' ? '' : undefined}>
+          <fieldset style={span} {...extra} data-need-one={required && type === 'checkbox' ? '' : undefined}>
             <legend>{label} {star}</legend>
             <div class="choices" style={`--cols:${s.numberOfColumns === 'THREE' ? 3 : s.numberOfColumns === 'TWO' ? 2 : 1}`}>
-              {options.map((o) => <label class="tick"><input type={type} name={name} value={o.value} required={required && type === 'radio'} checked={o.default} /><span>{o.label}</span></label>)}
-              {s.customOption && <label class="tick"><input type={type} name={name} value="Other" required={required && type === 'radio'} /><span>{plainText(s.customOption.label) || 'Other'}</span></label>}
+              {options.map((o) => <label class="tick"><input type={type} name={name} value={o.value} required={strict && type === 'radio'} checked={o.default} /><span>{o.label}</span></label>)}
+              {s.customOption && <label class="tick"><input type={type} name={name} value="Other" required={strict && type === 'radio'} /><span>{plainText(s.customOption.label) || 'Other'}</span></label>}
             </div>
           </fieldset>
         );
       }
-      const common = { id: key, name, required, placeholder: s.placeholder || undefined, autocomplete: auto[field.identifier], maxlength: v.maxLength };
+      const common = { id: key, name, required: strict, placeholder: s.placeholder || undefined, autocomplete: auto[field.identifier], maxlength: v.maxLength };
       return (
-        <div class="field" style={span}>
+        <div class="field" style={span} {...extra}>
           <label for={key}>{label} {star}</label>
-          {kind === 'DROPDOWN' ? <select id={key} name={name} required={required}><option value="">{s.placeholder ?? ''}</option>{options.map((o) => <option value={o.value}>{o.label}</option>)}</select>
+          {kind === 'DROPDOWN' ? <select id={key} name={name} required={strict}><option value="">{s.placeholder ?? ''}</option>{options.map((o) => <option value={o.value}>{o.label}</option>)}</select>
             : field.identifier === 'TEXT_AREA' ? <textarea {...common} rows="3"></textarea>
-            : kind === 'FILE_UPLOAD' ? <input id={key} name={name} type="file" required={required} multiple={(v.fileLimit ?? 1) > 1} />
+            : kind === 'FILE_UPLOAD' ? <input id={key} name={name} type="file" required={strict} multiple={(v.fileLimit ?? 1) > 1} />
             : <input {...common} type={v.format === 'EMAIL' ? 'email' : v.format === 'PHONE' ? 'tel' : v.format === 'DATE' ? 'date' : v.format === 'URL' ? 'url' : input.inputType === 'NUMBER' ? 'number' : 'text'} />}
           {help && <small>{help}</small>}
         </div>
@@ -80,6 +83,7 @@ const auto: Raw = { CONTACTS_FIRST_NAME: 'given-name', CONTACTS_LAST_NAME: 'fami
   .tick input { flex: none; width: 16px; height: 16px; margin: 4px 0; }
   .btn { font: 16px/1.2 var(--body-font); min-height: 41px; width: var(--button); }
   small { display: block; margin-top: 8px; color: var(--charcoal); font-size: 14px; }
+  @media (scripting: enabled) { [data-when]:not([data-on]) { display: none; } }
   .trap { position: absolute; left: -9999px; }
   .status { grid-column: 1 / -1; color: var(--dark-red); font-size: 16px; }
   .status:empty { display: none; }
