@@ -135,7 +135,7 @@ export const eventOver = (event: Raw) => {
 
 export function eventDates(event: Raw) {
   const s = event.dateAndTimeSettings ?? {};
-  if (s.dateAndTimeTbd || !s.startDate) return { short: 'Date to be confirmed', long: s.dateAndTimeTbdMessage ?? 'Date to be confirmed' };
+  if (s.dateAndTimeTbd || !s.startDate) return { short: 'Date to be confirmed', month: 'Date to be confirmed', long: s.dateAndTimeTbdMessage ?? 'Date to be confirmed' };
   const timeZone = s.timeZoneId ?? 'Europe/London';
   const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-GB', { timeZone, ...o }).format(new Date(iso));
   const time = { hour: '2-digit', minute: '2-digit' } as const;
@@ -145,9 +145,14 @@ export function eventDates(event: Raw) {
   // Show the year unless it is this year, so past events don't look like upcoming ones.
   const year = (iso: string) => fmt(iso, { year: 'numeric' });
   const showYear = year(s.startDate) === year(new Date().toISOString()) ? {} : { year: 'numeric' as const };
+  // A convention that ran for several days shows as its month once it's over.
+  const severalDays = Boolean(s.endDate) && fmt(s.endDate, day) !== fmt(s.startDate, day);
   return {
-    short: fmt(s.startDate, { weekday: 'short', day: 'numeric', month: 'short', ...showYear }).replace(',', ''),
+    short: severalDays && eventOver(event)
+      ? fmt(s.startDate, { month: 'long', year: 'numeric' })
+      : fmt(s.startDate, { weekday: 'short', day: 'numeric', month: 'short', ...showYear }).replace(',', ''),
     long: `${fmt(s.startDate, day)}, ${fmt(s.startDate, time)}${end}`,
+    month: fmt(s.startDate, { month: 'long', year: 'numeric' }),
   };
 }
 
