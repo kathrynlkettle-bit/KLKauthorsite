@@ -43,7 +43,10 @@ written by an AI agent, and the word says which page it read. Keep the words out
 ## Running it
 
 `npm install`, then `npm run dev`. `npm run check` and `npm run build` must both pass.
-It is built for Cloudflare Workers.
+
+It runs on Cloudflare Workers. In Cloudflare's Workers Builds, use `npm run build` as the build
+command and `npm run deploy` as the deploy command. Any address other than www.klkettle.com asks
+search engines not to list it.
 
 ## Before the domain moves
 
@@ -53,3 +56,6 @@ It is built for Cloudflare Workers.
   headless client in Wix.
 - Every address in `docs/live-urls.txt` must work here.
 - `/dev` needs its contents; the old page was behind a password.
+- `/dev` (menu: For Writers, Dev) was password-protected in Wix and its content isn't here. Once the
+  Wix site has its other address, redirect `/dev` to the same page there, which keeps the original
+  page and its password. Until then it shows the Guest Area page.
