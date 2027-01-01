@@ -2,6 +2,7 @@
 // Plans come from the Wix dashboard (Pricing Plans). Buying opens the Wix sign-in and checkout.
 import Base from '../../layouts/Base.astro';
 import { listPlans, type Raw } from '../../lib/wix';
+import { words } from '../../lib/content';
 const plans = await listPlans();
 const price = (p: Raw) => Number(p.pricingVariants?.[0]?.pricingStrategies?.[0]?.flatRate?.amount ?? 0);
 const symbol = (p: Raw) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: p.currency ?? 'GBP' }).formatToParts(0).find((x) => x.type === 'currency')?.value;
@@ -12,10 +13,11 @@ const terms = (p: Raw) => {
   const length = `${n} ${unit}${n === 1 ? '' : 's'}`;
   return b.endType === 'CYCLES_COMPLETED' && Number(b.cyclesCompletedDetails?.billingCycleCount) === 1 ? `Valid for ${length}` : `Every ${length}`;
 };
+const w = await words('pricing');
 ---
 <Base title="Plans & Pricing">
   <section class="wrap">
-    <h1>Choose your pricing plan</h1>
+    <h1 set:html={w('title')} />
     <ul>
       {plans.map((p) => (
         <li>

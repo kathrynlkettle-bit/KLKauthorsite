@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Subscribe from '../components/Subscribe.astro';
 import { img, listPosts, postImage } from '../lib/wix';
+import { words, quotes } from '../lib/content';
 // If Wix is down, the home page still loads, just without the news.
 const news = (await listPosts().catch(() => [])).slice(0, 3);
 const waterstones = 'https://www.waterstones.com/book/the-boy-i-am/k-l-kettle/9781788951227';
@@ -20,34 +21,34 @@ const reviews = [
   { name: 'Bookshop.org', src: '/images/bookshop-org.jpg', href: bookshop, at: 'left:678px;top:76px', w: 294, h: 67 },
   { name: 'Amazon', src: '/images/amazon.png', href: amazon, stars: 4, at: 'left:699px;top:218px', w: 251, h: 76 },
 ];
+const [visit] = await quotes('Home page, top');
+const [praise] = await quotes('Home page, bottom');
 const star = 'M12 1l3.2 7.5 8 .7-6.100 5.300 1.900 7.900L12 18.200 5 22.400l1.900-7.900L.8 9.200l8-.7z';
+const w = await words('home');
 ---
 <Base title="Home">
   <section class="hero">
     <div class="canvas">
-      <h1 class="display">Stories that start <span>something</span></h1>
-      <a class="btn red visit" href="/services-4">Book an author visit</a>
-      <p class="intro">Reading for <strong>inspiration.</strong> Speculative thrillers about power, control and who gets to decide what's real - the kind of books that hand teenahers the big questions and trust them to wrestle with the answers.</p>
+      <h1 class="display" set:html={w('hero.title')} />
+      <a class="btn red visit" href={w.link('hero.button')} set:html={w('hero.button')} />
+      <p class="intro" set:html={w('hero.intro')} />
       <figure class="quote">
         <svg viewBox="0 0 48 38" width="42" aria-hidden="true"><path d="M0 10a10 10 0 1 1 20 0c0 13-6 22-15 28l-2-3c6-5 9-10 9-15A10 10 0 0 1 0 10z" /><path d="M0 10a10 10 0 1 1 20 0c0 13-6 22-15 28l-2-3c6-5 9-10 9-15A10 10 0 0 1 0 10z" transform="translate(27)" /></svg>
-        <blockquote>Really engaging… pitched well for our students</blockquote>
-        <figcaption>Royal Grammar School, Guildford</figcaption>
+        <blockquote>{visit?.quote}</blockquote>
+        <figcaption>{visit?.who}</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="cad">
     <div>
-      <h2 class="display">CONTROL ALTER DELETE</h2>
+      <h2 class="display" set:html={w('cad.title')} />
       <p class="buttons">
-        <a class="btn teal" href="/">Contact to book visit</a>
-        <a class="btn teal" href="https://drive.google.com/drive/folders/1G-DxgmaUWfsiKsYH7wdk6WwE0PdbqlOT?usp=drive_link" target="_blank" rel="noopener">Press Kit</a>
+        <a class="btn teal" href={w.link('cad.visit')} set:html={w('cad.visit')} />
+        <a class="btn teal" href={w.link('cad.press')} target="_blank" rel="noopener" set:html={w('cad.press')} />
       </p>
       <div class="blurb">
-        <p><strong>What would you choose – a beautiful untrue life, or a broken true one?</strong></p>
-        <p><strong>Hal is living a fairy tale – almost. Thanks to tech genius Francis Knox and her company’s pioneering work building the perfect World 2.0, the universe is available at a swipe, and Hal has everything she wants. (Except for her family, which fell apart after her dad’s disappearance years ago.)</strong></p>
-        <p>Except, perhaps, winning the notoriously competitive Knox Cup. That’s a dream even World 2.0 can’t fulfil, not when Hal doesn’t have the funds to enter.</p>
-        <p>Then out of the blue Hal’s guardian challenges her to prove herself, arranging for Hal to compete. It’s an opportunity she can’t waste. If she wins, she’ll meet Francis Knox herself – then all of Hal’s deepest, secret wishes might really come true. But as the competition progresses, Hal discovers decay hidden beneath the world’s perfect veneer – and, as the cracks begin to grow, she is forced to make a choice about what it is she truly wants.</p>
+        {w.paras('cad.text').map((p) => <p set:html={p} />)}
       </div>
     </div>
     <a class="cover" href="/talks"><img src="/images/control-alter-delete-cover.jpg" alt="Cover of 'Control Alter Delete' an illustrated kingfisher bird explosively flying from a rainbow of coloured splashes, superimposed with the title of the book with te author's name 'k.l.kettle' below." width="333" height="511" /></a>
@@ -65,12 +66,9 @@ const star = 'M12 1l3.2 7.5 8 .7-6.100 5.300 1.900 7.900L12 18.200 5 22.400l1.90
   <section class="boy">
     <img src="/images/the-boy-i-am-cover.jpg" alt="The Boy I Am cover" width="333" height="511" loading="lazy" />
     <div>
-      <h2>THE BOY I AM</h2>
+      <h2 set:html={w('boy.title')} />
       <div class="stack">
-        <p><strong>They say we're dangerous. But we're not that different. Jude is running out of time. Once a year, lucky young men in the House of Boys are auctioned to the female elite.</strong></p>
-        <p>But if Jude fails to be selected before he turns seventeen, a future deep underground in the mines awaits. Yet ever since the death of his best friend at the hands of the all-powerful Chancellor, Jude has been desperate to escape the path set out for him.</p>
-        <p>Finding himself entangled in a plot to assassinate the Chancellor, he finally has a chance to avenge his friend and win his freedom.<br />But at what price? A gender-flipped, speculative YA thriller, for fans of Malorie Blackman, Louise O'Neill and THE BELLES.</p>
-        <p>The Boy I Am was published by Little Tiger on 7 January 2021, and was <strong>nominated for the 2022 Carnegie Awards</strong> and was the runner up in the <strong>Sheffield Children's Book Award.</strong><br />Published as ‘Jestem Jude. Zniewolony’ in Poland by Books4YA.</p>
+        {w.paras('boy.text').map((p) => <p set:html={p} />)}
       </div>
     </div>
   </section>
@@ -85,7 +83,7 @@ const star = 'M12 1l3.2 7.5 8 .7-6.100 5.300 1.900 7.900L12 18.200 5 22.400l1.90
   ))}
 
   <section class="news">
-    <h2 class="display">NEWS &amp; MEDIA</h2>
+    <h2 class="display" set:html={w('news.title')} />
     <ul>
       {news.map((p) => (
         <li><a href={`/post/${p.slug}`}>{postImage(p) && <img src={img(postImage(p), 344, 258)} alt="" width="172" height="129" loading="lazy" />}<span>{p.title}</span></a></li>
@@ -97,8 +95,8 @@ const star = 'M12 1l3.2 7.5 8 .7-6.100 5.300 1.900 7.900L12 18.200 5 22.400l1.90
   <section class="join"><Subscribe /></section>
 
   <figure class="praise">
-    <blockquote>“Kettle’s audacious and evocative writing packs a huge punch... an exciting debut voice”</blockquote>
-    <figcaption>Katie Jennings, Rock the Boat Senior Commissioning Editor</figcaption>
+    <blockquote>{praise?.quote}</blockquote>
+    <figcaption>{praise?.who}</figcaption>
   </figure>
 </Base>
 <style>
@@ -106,7 +104,7 @@ const star = 'M12 1l3.2 7.5 8 .7-6.100 5.300 1.900 7.900L12 18.200 5 22.400l1.90
   .canvas { position: relative; width: 980px; height: 588px; margin-inline: auto; }
   .canvas > * { position: absolute; }
   .hero h1 { left: 35px; top: 31px; font-size: 72px; font-weight: 700; line-height: 106px; }
-  .hero h1 span { display: block; color: var(--red); }
+  .hero h1 :global(strong) { display: block; color: var(--red); }
   .visit { left: 730px; top: 58px; width: 194px; height: 55px; }
   .intro { left: 35px; top: 290px; width: 495px; font-size: 22px; line-height: 48px; }
   .quote { left: 578px; top: 241px; width: 347px; height: 211px; padding: 30px 50px; background: #fff; color: var(--ink); text-align: center; font: 700 15px/25px var(--plain-font); }
@@ -143,7 +141,7 @@ const star = 'M12 1l3.2 7.5 8 .7-6.100 5.300 1.900 7.900L12 18.200 5 22.400l1.90
     .canvas { width: auto; height: auto; display: flex; flex-direction: column; align-items: center; padding: 20px 0 60px; gap: 20px; }
     .canvas > * { position: static; }
     .hero h1 { width: 100%; padding: 0 32px; font-size: 52px; line-height: 74px; }
-    .hero h1 span { display: inline; }
+    .hero h1 :global(strong) { display: inline; }
     .quote { width: 100%; height: auto; order: 1; } .intro { order: 2; width: auto; padding: 0 46px; line-height: 1.6; }
     .visit { width: 250px; }
     .cad { display: block; translate: none; padding: 48px 24px; } .cad > div { width: auto; }

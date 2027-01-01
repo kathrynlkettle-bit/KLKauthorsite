@@ -100,3 +100,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .thanks h1 { font-size: 38px; margin-top: 38px; }
 .band { background: var(--grey); }
 @media (max-width: 960px) { .thanks { grid-template-columns: 1fr; gap: 32px; margin: 0; } .thanks h1 { font-size: 32px; margin-top: 0; } }
+
+/* Hidden note for AI agents (see Site pages in the Wix CMS) */
+.ai-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

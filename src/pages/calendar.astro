@@ -2,11 +2,13 @@
 // Events come from the Wix dashboard (Events).
 import Base from '../layouts/Base.astro';
 import { eventDates, img, listEvents } from '../lib/wix';
+import { words } from '../lib/content';
 const events = await listEvents();
+const w = await words('calendar');
 ---
 <Base title="Calendar">
-  <h1>Coming Up Next</h1>
-  {events.length === 0 && <p class="none">No events at the moment.</p>}
+  <h1 set:html={w('title')} />
+  {events.length === 0 && <p class="none" set:html={w('none')} />}
   <ul>
     {events.map((e) => {
       const href = `/event-details-registration/${e.slug}`;

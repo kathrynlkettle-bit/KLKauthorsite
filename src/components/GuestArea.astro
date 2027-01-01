@@ -2,9 +2,11 @@
 // /dev and /tiny-stories-big-ideas were behind a password in the Wix editor, so their content
 // couldn't be copied across. Until it is, these pages say how to get the material.
 import Base from '../layouts/Base.astro';
+import { words } from '../lib/content';
+const w = await words('guest');
 ---
 <Base title="Guest Area" noindex bare>
-  <section><h1>Guest Area</h1><p>This page is for event guests. Please get in touch for the materials.</p><a class="btn navy" href="/contact-8">Get in touch</a></section>
+  <section><h1 set:html={w('title')} /><p set:html={w('text')} /><a class="btn navy" href={w.link('button')} set:html={w('button')} /></section>
 </Base>
 <style>
   section { padding: 255px 20px 40px; text-align: center; } h1 { font-size: 48px; }

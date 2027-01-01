@@ -2,34 +2,34 @@
 import Base from '../../layouts/Base.astro';
 import DownloadCards from '../../components/DownloadCards.astro';
 import { fileHref, img, listResources } from '../../lib/wix';
+import { words, links } from '../../lib/content';
 const resources = await listResources();
 const unique = (key: string) => [...new Set(resources.map((r) => r[key]).filter(Boolean))].sort() as string[];
+const top = await links('For Schools top buttons');
 const filters = [
   { key: 'book', label: 'Filter by Linked book', all: 'Select Linked book' },
   { key: 'resourceType', label: 'Filter by Type (Teaching pack / Discussion guide / Activity)', all: 'Select Type (Teaching pack…)' },
   { key: 'title', label: 'Filter by Resource', all: 'Select Title' },
   { key: 'keyStage', label: 'Filter by Key stage / Age', all: 'Select Key stage / Age' },
 ];
+const w = await words('schools');
 ---
 <Base title="For Schools">
   <p class="jump">
-    <a href="/services-4">Book an author visit</a><a href="#resources">Free Resources</a><a href="/for-schools/learning-from-you">What you need</a>
+    {top.map((t) => <a href={t.href}>{t.label}</a>)}
   </p>
 
   <section class="dark">
     <div class="wrap why">
       <div>
-        <h1 class="display">Thrillers that smuggle in the big questions</h1>
-        <p>I write speculative dystopian thrillers about power and control. In The Boy I Am, boys are auctioned to a female elite. In Control, Alter, Delete, a girl fights through a flawless digital world to reach the truth beneath it. Different worlds, same charge: who holds the power, who gets to be seen, and what it takes to push back.</p>
+        <h1 class="display" set:html={w('why.title')} />
+        <p set:html={w('why.text')} />
       </div>
       <div>
         <ul>
-          <li><strong>Themes with teeth:</strong> power and control, identity and freedom, truth versus illusion, being seen and heard, the courage to resist.</li>
-          <li><strong>Flexible formats</strong>: assemblies, year-group talks, small workshops — in person or online.</li>
-          <li><strong>Made to provoke:</strong> discussion that runs straight into English and PSHE<strong>.</strong></li>
-          <li><strong>Reaches reluctant readers: plot-first stories that pull people in.</strong>: plot-first stories that pull people in.</li>
+          {w.paras('why.list').map((p) => <li set:html={p} />)}
         </ul>
-        <a class="btn red" href="/for-schools/learning-from-you">Tell me what you need</a>
+        <a class="btn red" href={w.link('why.button')} set:html={w('why.button')} />
       </div>
     </div>
   </section>
@@ -37,27 +37,27 @@ const filters = [
   <section class="room">
     <div class="wrap">
       <div class="top">
-        <div><h2 class="display">Put an author in the room</h2><p>Tailored, high-energy, interactive — part storytelling, part how-a-book-gets-made, part honest conversation about the ideas that actually matter to your students.</p></div>
-        <a class="btn red" href="/services-4">Browse Talks &amp; Workshops</a>
+        <div><h2 class="display" set:html={w('room.title')} /><p set:html={w('room.text')} /></div>
+        <a class="btn red" href={w.link('room.button')} set:html={w('room.button')} />
       </div>
       <ul class="ways">
-        <li><p>In person - UK</p><h3>Assemblies &amp; year talks</h3><p>Big-energy sessions on writing, ideas and speaking up. Half or full days.</p></li>
-        <li><p>Online - anywhere</p><h3>Virtual visits</h3><p>Great for tight budgets, World Book Day &amp; international schools.</p></li>
-        <li><p>Small groups</p><h3>Writing workshops</h3><p>Hands-on for book clubs &amp; aspiring writers — from first idea to finished scene.</p></li>
+        <li><p set:html={w('way.1.tag')} /><h3 set:html={w('way.1.title')} /><p set:html={w('way.1.text')} /></li>
+        <li><p set:html={w('way.2.tag')} /><h3 set:html={w('way.2.title')} /><p set:html={w('way.2.text')} /></li>
+        <li><p set:html={w('way.3.tag')} /><h3 set:html={w('way.3.title')} /><p set:html={w('way.3.text')} /></li>
       </ul>
     </div>
   </section>
 
   <section class="dark downloads" id="resources">
-    <div class="wrap intro"><h2 class="display">Free downloads for the classroom</h2><p>Discussion guides, activity sheets and reading-group notes</p></div>
-    <p class="strip"><em>Open the resource guide below to see everything related to each book. Or navigate to a resource by type, key stage below</em></p>
+    <div class="wrap intro"><h2 class="display" set:html={w('downloads.title')} /><p set:html={w('downloads.text')} /></div>
+    <p class="strip"><em set:html={w('downloads.strip')} /></p>
     <div class="wrap"><DownloadCards boySummary="/_files/ugd/e9101d_9501a164cf0846dab5cc491ca69e7f61.pdf" cadSummary="/_files/ugd/e9101d_34a6f00eb6ed4cc1b373dc91ea42f132.pdf?index=true" /></div>
   </section>
 
   <section class="note">
     <div class="wrap">
-      <div><p>Development note on usage of technology.</p><p>I believe in ethical disclosure in the use of LLMs and <a href="https://tokenoffset.com/" target="_blank" rel="noopener">sustainable offsetting.</a></p><p>I will never use LLMs in creative work on my books and do not agree with unauthorised ingestion of books or creative materials for the purpose of LLM training and use.</p></div>
-      <div><p>These <strong>initial</strong> free resources have been designed by the author and reviewed independently (Human) to ensure alignment with KS3-5 specifications.</p><p>However, To save administrative time Claude Opus 4.8 was used strictly for formatting, layout, basic brainstorming and curricula review under strict non-ingestion privacy settings. 100% of the educational content, questions and answers were written, fact checked and approved by humans.</p></div>
+      <div>{w.paras('note.left').map((p) => <p set:html={p} />)}</div>
+      <div>{w.paras('note.right').map((p) => <p set:html={p} />)}</div>
     </div>
   </section>
 

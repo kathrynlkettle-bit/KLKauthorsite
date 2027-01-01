@@ -1,0 +1,1332 @@
+{
+  "text": [
+    {
+      "key": "all.wordmark",
+      "page": "Every page",
+      "what": "Header: name",
+      "text": ".K.L. Kettle.",
+      "order": 10
+    },
+    {
+      "key": "all.tagline",
+      "page": "Every page",
+      "what": "Header: line under the name",
+      "text": "Author, Speaker, Nerd",
+      "order": 20
+    },
+    {
+      "key": "all.touch",
+      "page": "Every page",
+      "what": "Floating button",
+      "text": "Get in touch",
+      "order": 30,
+      "link": "/contact-8"
+    },
+    {
+      "key": "all.copyright",
+      "page": "Every page",
+      "what": "Footer: small print",
+      "text": "©2026 by K.L.Kettle.",
+      "order": 40
+    },
+    {
+      "key": "subscribe.title",
+      "page": "Mailing list box",
+      "what": "Heading",
+      "text": "Subscribe to hear news",
+      "order": 10
+    },
+    {
+      "key": "subscribe.agree",
+      "page": "Mailing list box",
+      "what": "Tick box",
+      "text": "I'mhappy to recieve news from KLKettle",
+      "order": 20
+    },
+    {
+      "key": "subscribe.email",
+      "page": "Mailing list box",
+      "what": "Email label",
+      "text": "Enter your email here *",
+      "order": 30
+    },
+    {
+      "key": "subscribe.button",
+      "page": "Mailing list box",
+      "what": "Button",
+      "text": "Sign Up",
+      "order": 40
+    },
+    {
+      "key": "home.hero.title",
+      "page": "Home",
+      "what": "Top banner: heading. **Bold** is the red part",
+      "text": "Stories that start **something**",
+      "order": 10
+    },
+    {
+      "key": "home.hero.button",
+      "page": "Home",
+      "what": "Top banner: button",
+      "text": "Book an author visit",
+      "order": 20,
+      "link": "/services-4"
+    },
+    {
+      "key": "home.hero.intro",
+      "page": "Home",
+      "what": "Top banner: introduction",
+      "text": "Reading for **inspiration.** Speculative thrillers about power, control and who gets to decide what's real - the kind of books that hand teenahers the big questions and trust them to wrestle with the answers.",
+      "order": 30
+    },
+    {
+      "key": "home.cad.title",
+      "page": "Home",
+      "what": "Control Alter Delete: heading",
+      "text": "CONTROL ALTER DELETE",
+      "order": 40
+    },
+    {
+      "key": "home.cad.visit",
+      "page": "Home",
+      "what": "Control Alter Delete: first button",
+      "text": "Contact to book visit",
+      "order": 50,
+      "link": "/"
+    },
+    {
+      "key": "home.cad.press",
+      "page": "Home",
+      "what": "Control Alter Delete: second button",
+      "text": "Press Kit",
+      "order": 60,
+      "link": "https://drive.google.com/drive/folders/1G-DxgmaUWfsiKsYH7wdk6WwE0PdbqlOT?usp=drive_link"
+    },
+    {
+      "key": "home.cad.text",
+      "page": "Home",
+      "what": "Control Alter Delete: description",
+      "text": "**What would you choose – a beautiful untrue life, or a broken true one?**\n\n**Hal is living a fairy tale – almost. Thanks to tech genius Francis Knox and her company’s pioneering work building the perfect World 2.0, the universe is available at a swipe, and Hal has everything she wants. (Except for her family, which fell apart after her dad’s disappearance years ago.)**\n\nExcept, perhaps, winning the notoriously competitive Knox Cup. That’s a dream even World 2.0 can’t fulfil, not when Hal doesn’t have the funds to enter.\n\nThen out of the blue Hal’s guardian challenges her to prove herself, arranging for Hal to compete. It’s an opportunity she can’t waste. If she wins, she’ll meet Francis Knox herself – then all of Hal’s deepest, secret wishes might really come true. But as the competition progresses, Hal discovers decay hidden beneath the world’s perfect veneer – and, as the cracks begin to grow, she is forced to make a choice about what it is she truly wants.",
+      "order": 70
+    },
+    {
+      "key": "home.boy.title",
+      "page": "Home",
+      "what": "The Boy I Am: heading",
+      "text": "THE BOY I AM",
+      "order": 80
+    },
+    {
+      "key": "home.boy.text",
+      "page": "Home",
+      "what": "The Boy I Am: description",
+      "text": "**They say we're dangerous. But we're not that different. Jude is running out of time. Once a year, lucky young men in the House of Boys are auctioned to the female elite.**\n\nBut if Jude fails to be selected before he turns seventeen, a future deep underground in the mines awaits. Yet ever since the death of his best friend at the hands of the all-powerful Chancellor, Jude has been desperate to escape the path set out for him.\n\nFinding himself entangled in a plot to assassinate the Chancellor, he finally has a chance to avenge his friend and win his freedom.\nBut at what price? A gender-flipped, speculative YA thriller, for fans of Malorie Blackman, Louise O'Neill and THE BELLES.\n\nThe Boy I Am was published by Little Tiger on 7 January 2021, and was **nominated for the 2022 Carnegie Awards** and was the runner up in the **Sheffield Children's Book Award.**\nPublished as ‘Jestem Jude. Zniewolony’ in Poland by Books4YA.",
+      "order": 90
+    },
+    {
+      "key": "home.news.title",
+      "page": "Home",
+      "what": "News heading",
+      "text": "NEWS & MEDIA",
+      "order": 100
+    },
+    {
+      "key": "services.title",
+      "page": "Talks, Workshops, More",
+      "what": "Heading",
+      "text": "Talks, Workshops & more",
+      "order": 10
+    },
+    {
+      "key": "services.intro",
+      "page": "Talks, Workshops, More",
+      "what": "Introduction",
+      "text": "Looking to book a talk, workshop, or a full author visit for your school, library, or festival? Get in touch and I'll help you find the right fit. I work with SOA recommended rates for events and travel. Virtual events for £80/45 mins, £100 for 1hour in person visits, half-day and full-day visits start from £275.",
+      "order": 20
+    },
+    {
+      "key": "services.book",
+      "page": "Talks, Workshops, More",
+      "what": "Button to the form",
+      "text": "Book",
+      "order": 30,
+      "link": "#book"
+    },
+    {
+      "key": "services.help",
+      "page": "Talks, Workshops, More",
+      "what": "Already booked: text",
+      "text": "Already booked an event and looking for support info, materials, press/promo and more?\nClick the button here for more info.",
+      "order": 40
+    },
+    {
+      "key": "services.help.button",
+      "page": "Talks, Workshops, More",
+      "what": "Already booked: button",
+      "text": "Event help",
+      "order": 50,
+      "link": "/event-support"
+    },
+    {
+      "key": "services.form.title",
+      "page": "Talks, Workshops, More",
+      "what": "Heading above the form",
+      "text": "Get in touch to book",
+      "order": 60
+    },
+    {
+      "key": "writers.title",
+      "page": "For Writers",
+      "what": "Heading",
+      "text": "Support for writers",
+      "order": 10
+    },
+    {
+      "key": "writers.intro",
+      "page": "For Writers",
+      "what": "Introduction",
+      "text": "Writing a novel is an exciting but challenging journey, and having the right feedback at the right time can make all the difference. As a published YA and speculative fiction author, I offer editorial services designed to help writers refine their work—whether you're polishing a query package, strengthening your opening chapters, or looking for guidance on your writing career.\n\nThese services are tailored specifically for YA and speculative fiction writers (fantasy, science fiction, dystopian, and beyond) and focus on the key areas that agents and publishers see first: query letters, synopses, and early chapters. If you need constructive, actionable feedback to get your work submission-ready, you're in the right place.",
+      "order": 20
+    },
+    {
+      "key": "writers.form.title",
+      "page": "For Writers",
+      "what": "Heading beside the form",
+      "text": "Testimonial/Feedback",
+      "order": 30
+    },
+    {
+      "key": "feedback.title",
+      "page": "Feedback",
+      "what": "Heading",
+      "text": "Testimonial / Feedback",
+      "order": 10
+    },
+    {
+      "key": "learning.title",
+      "page": "Learning from you",
+      "what": "Heading",
+      "text": "Supporting schools and reading",
+      "order": 10
+    },
+    {
+      "key": "learning.intro",
+      "page": "Learning from you",
+      "what": "Introduction",
+      "text": "I am always developing things to help teachers, librarians and home educators to have great conversations about reading, and would love your input to help ... let me know what you need below.",
+      "order": 20
+    },
+    {
+      "key": "contact.title",
+      "page": "Contact",
+      "what": "Heading",
+      "text": "Contact",
+      "order": 10
+    },
+    {
+      "key": "contact.intro",
+      "page": "Contact",
+      "what": "Details",
+      "text": "You can contact for more information on books, events & school visits by filling in the form below.\n\nFor all PR and review copy requests, please [contact Little Tiger](mailto:cmorris@littletiger.co.uk), and for all professional enquiries, please get in touch with [James Wills of Watson,Little](mailto:jw@watsonlittle.com).\n\nIf you want to send me a letter, here’s the address: K.L.Kettle, c/o Little Tiger Group, 3 Coda Studios, 189 Munster Road, London SW6 6AW",
+      "order": 20
+    },
+    {
+      "key": "contact.social",
+      "page": "Contact",
+      "what": "Heading above the icons",
+      "text": "Social Media",
+      "order": 30
+    },
+    {
+      "key": "support.title",
+      "page": "Event Support",
+      "what": "Heading",
+      "text": "Here are some helpful things!",
+      "order": 10
+    },
+    {
+      "key": "support.intro",
+      "page": "Event Support",
+      "what": "Introduction",
+      "text": "If you're thinking about organising an event /talk or workshop, or have already scheduled something, these things may com in handy!",
+      "order": 20
+    },
+    {
+      "key": "support.before.title",
+      "page": "Event Support",
+      "what": "Before the event: heading",
+      "text": "Before the event",
+      "order": 30
+    },
+    {
+      "key": "support.before.1.title",
+      "page": "Event Support",
+      "what": "Before the event: box 1 heading",
+      "text": "Author info & Images",
+      "order": 40
+    },
+    {
+      "key": "support.before.1.text",
+      "page": "Event Support",
+      "what": "Before the event: box 1 text",
+      "text": "You can visit the 'For Events' page or download this pack below.",
+      "order": 50
+    },
+    {
+      "key": "support.before.1.button",
+      "page": "Event Support",
+      "what": "Before the event: box 1 button",
+      "text": "Full Press Pack",
+      "order": 60,
+      "link": "/_files/archives/e9101d_674f0cd3e5a14298b975b742cd8e6ece.zip"
+    },
+    {
+      "key": "support.before.2.title",
+      "page": "Event Support",
+      "what": "Before the event: box 2 heading",
+      "text": "Promo materials",
+      "order": 70
+    },
+    {
+      "key": "support.before.2.text",
+      "page": "Event Support",
+      "what": "Before the event: box 2 text",
+      "text": "Please do share your feedback, testimonials and any images of the event that you are happy for me to share with others (no children's faces, please)\n\nEarn 10% off your next event.",
+      "order": 80
+    },
+    {
+      "key": "support.before.2.button",
+      "page": "Event Support",
+      "what": "Before the event: box 2 button",
+      "text": "Posters",
+      "order": 90,
+      "link": "/_files/ugd/e9101d_957f8f65592a446fb7b5fff4b9064a76.pdf"
+    },
+    {
+      "key": "support.before.3.title",
+      "page": "Event Support",
+      "what": "Before the event: box 3 heading",
+      "text": "Resources",
+      "order": 100
+    },
+    {
+      "key": "support.before.3.text",
+      "page": "Event Support",
+      "what": "Before the event: box 3 text",
+      "text": "Click the link below to download resources relevant to the event, including learning plans, presentations, worksheets and more. Depending on the event you may need a password to access.",
+      "order": 110
+    },
+    {
+      "key": "support.before.3.button",
+      "page": "Event Support",
+      "what": "Before the event: box 3 button",
+      "text": "Click Here",
+      "order": 120,
+      "link": "/tiny-stories-big-ideas"
+    },
+    {
+      "key": "support.after.title",
+      "page": "Event Support",
+      "what": "After the event: heading",
+      "text": "After the event",
+      "order": 130
+    },
+    {
+      "key": "support.after.1.title",
+      "page": "Event Support",
+      "what": "After the event: box 1 heading",
+      "text": "Buy a book",
+      "order": 140
+    },
+    {
+      "key": "support.after.1.text",
+      "page": "Event Support",
+      "what": "After the event: box 1 text",
+      "text": "You can buy a copy of any of my books from the store or any retailer. I'd love it if you used an independent local retailer.\n\nIf you would like an exclusive dedicated copy (and didn't get hold of one at the event) you can visit my store here.",
+      "order": 150
+    },
+    {
+      "key": "support.after.1.button",
+      "page": "Event Support",
+      "what": "After the event: box 1 button",
+      "text": "Buy",
+      "order": 160,
+      "link": "/category/all-products"
+    },
+    {
+      "key": "support.after.2.title",
+      "page": "Event Support",
+      "what": "After the event: box 2 heading",
+      "text": "Your feedback!",
+      "order": 170
+    },
+    {
+      "key": "support.after.2.text",
+      "page": "Event Support",
+      "what": "After the event: box 2 text",
+      "text": "Please do share your feedback, testimonials and any images of the event that you are happy for me to share with others (no children's faces, please)\n\nEarn 10% off your next event.",
+      "order": 180
+    },
+    {
+      "key": "support.after.2.button",
+      "page": "Event Support",
+      "what": "After the event: box 2 button",
+      "text": "Form",
+      "order": 190,
+      "link": "/feedback"
+    },
+    {
+      "key": "support.after.3.title",
+      "page": "Event Support",
+      "what": "After the event: box 3 heading",
+      "text": "Book another event?",
+      "order": 200
+    },
+    {
+      "key": "support.after.3.text",
+      "page": "Event Support",
+      "what": "After the event: box 3 text",
+      "text": "I do a limited number of events a year, but this will increase nearer the time of my new book launch, so book early to avoid dissapointment !\n\nIf booking a follow event you may have a discount code to apply.",
+      "order": 210
+    },
+    {
+      "key": "support.after.3.button",
+      "page": "Event Support",
+      "what": "After the event: box 3 button",
+      "text": "Book",
+      "order": 220,
+      "link": "/"
+    },
+    {
+      "key": "support.bio.title",
+      "page": "Event Support",
+      "what": "Author bio: heading",
+      "text": "Author Bio",
+      "order": 230
+    },
+    {
+      "key": "support.bio.subtitle",
+      "page": "Event Support",
+      "what": "Author bio: small heading",
+      "text": "One line Bio",
+      "order": 240
+    },
+    {
+      "key": "support.bio.text",
+      "page": "Event Support",
+      "what": "Author bio: text",
+      "text": "Kathryn ‘KL’ Kettle is a UK YA author fascinated with themes of power and society; her debut ‘The Boy I am’ (Little Tiger, 2021) has been nominated and shortlisted for multiple book awards, including the Carnegie, and her second book 'Control Alter Delete' was launched in 2026.\n\n**__Full Bio__**\nMade in Birmingham, Kathryn (she/her) now lives, works and writes in London. The opening of her debut YA novel, The Boy I am, was shortlisted for the Society of Childrens' Book Writers and Illustrator (SCBWI British Isles) Undiscovered Voices 2018. She has won competitions and been highly commended for her flash fiction, including being longlisted as part of the 2017 Bath Flash Fiction Award. Her debut was been nominated and shortlisted for multiple book awards, including a nomination for the 2022 Carnegie, and second prize in the SCBWI BI Crystal Kite 2022 and Sheffield Children’s book award.\n\nWhen not writing Kathryn can be found travelling and working around the world transforming business with technology. She is passionate about promoting the role of women as leaders, the value of creativity, and need for diversity at all levels in STEM and business-based careers.\n\nKathryn is also the creator of [the ‘Book Chain Project’](/thebookchainproject) , a video and podcast series where authors interview authors.\n\n(Last update 2026)",
+      "order": 250
+    },
+    {
+      "key": "support.headshots",
+      "page": "Event Support",
+      "what": "Headshots heading",
+      "text": "Headshots",
+      "order": 260
+    },
+    {
+      "key": "support.covers",
+      "page": "Event Support",
+      "what": "Covers heading",
+      "text": "Covers & Banners",
+      "order": 270
+    },
+    {
+      "key": "support.promo",
+      "page": "Event Support",
+      "what": "Promotional images heading",
+      "text": "Promotional Images",
+      "order": 280
+    },
+    {
+      "key": "support.links.title",
+      "page": "Event Support",
+      "what": "Useful links: book",
+      "text": "The Boy I am",
+      "order": 290
+    },
+    {
+      "key": "support.links.subtitle",
+      "page": "Event Support",
+      "what": "Useful links: heading",
+      "text": "useful links",
+      "order": 300
+    },
+    {
+      "key": "thanks.title",
+      "page": "Thank you: mailing list",
+      "what": "Heading",
+      "text": "Thank you!\nNow where do you want to go?...",
+      "order": 10
+    },
+    {
+      "key": "thanks.text",
+      "page": "Thank you: mailing list",
+      "what": "Message",
+      "text": "Thank you for subscribing to hear from me. I spend most of my time writing, working or parenting, so don't post very often, but when I have new resources, a new book, events you may be interested in, or blog posts I will send a news letter.\n\nYou can unsubscribe at any time, but I hope you stick around, the internet is a lonely place, so us book nerds should stick together!\n\n- KLK",
+      "order": 20
+    },
+    {
+      "key": "thanks.tile.1.title",
+      "page": "Thank you: mailing list",
+      "what": "Square 1: heading and link",
+      "text": "Book a talk/event",
+      "order": 30,
+      "link": "/services-4"
+    },
+    {
+      "key": "thanks.tile.1.text",
+      "page": "Thank you: mailing list",
+      "what": "Square 1: text",
+      "text": "Lots of things to talk about...",
+      "order": 40
+    },
+    {
+      "key": "thanks.tile.2.title",
+      "page": "Thank you: mailing list",
+      "what": "Square 2: heading and link",
+      "text": "Share on whatsapp",
+      "order": 50,
+      "link": "https://wa.me/?text=I%20thought%20you%20might%20like%20author%20K.L.Kettle's%20YA%20thrillers%2C%20gripping%20stories%20that%20smuggle%20in%20the%20big%20questions.%20Take%20a%20look%3A%20https%3A%2F%2Fgo.klkettle.com%2Fbooks"
+    },
+    {
+      "key": "thanks.tile.2.text",
+      "page": "Thank you: mailing list",
+      "what": "Square 2: text",
+      "text": "Tell a friend about my books",
+      "order": 60
+    },
+    {
+      "key": "thanks.tile.3.title",
+      "page": "Thank you: mailing list",
+      "what": "Square 3: heading and link",
+      "text": "Read Chapter 1",
+      "order": 70,
+      "link": "https://littletiger.co.uk/control-alter-delete-exclusive-extract"
+    },
+    {
+      "key": "thanks.tile.3.text",
+      "page": "Thank you: mailing list",
+      "what": "Square 3: text",
+      "text": "Go on... treat your self to 5 mins downtime...",
+      "order": 80
+    },
+    {
+      "key": "thanks.tile.4.title",
+      "page": "Thank you: mailing list",
+      "what": "Square 4: heading and link",
+      "text": "Buy the book",
+      "order": 90
+    },
+    {
+      "key": "thanks.tile.4.text",
+      "page": "Thank you: mailing list",
+      "what": "Square 4: text",
+      "text": "Something for the summer?",
+      "order": 100
+    },
+    {
+      "key": "drawthanks.title",
+      "page": "Thank you: book draw",
+      "what": "Heading",
+      "text": "Thank you, you're in!\nWhat now?...",
+      "order": 10
+    },
+    {
+      "key": "drawthanks.text",
+      "page": "Thank you: book draw",
+      "what": "Message",
+      "text": "I'll email you to confirm your nomination landed. Nominations close on International Literacy Day (8 September 2026), and I'll draw the winning schools shortly after, and let everyone who entered know, including the one school picked for a free virtual author visit.\n\nWant to give your school a better chance? Anyone can nominate, and every nomination is another entry in the draw, so the more people who put it forward, the better its odds.\n\nThank you for putting a school forward. — KLK",
+      "order": 20
+    },
+    {
+      "key": "drawthanks.tile.1.title",
+      "page": "Thank you: book draw",
+      "what": "Square 1: heading and link",
+      "text": "Subscribe for news",
+      "order": 30,
+      "link": "http://go.klkettle.com/ty-join"
+    },
+    {
+      "key": "drawthanks.tile.1.text",
+      "page": "Thank you: book draw",
+      "what": "Square 1: text",
+      "text": "No spam, 1-2 emails per year (max!)",
+      "order": 40
+    },
+    {
+      "key": "drawthanks.tile.2.title",
+      "page": "Thank you: book draw",
+      "what": "Square 2: heading and link",
+      "text": "Share on whatsapp",
+      "order": 50,
+      "link": "https://wa.me/?text=I've%20nominated%20a%20school%20library%20to%20win%20a%20free%20signed%20book%20from%20author%20K.L.Kettle.%20You%20can%20nominate%20a%20school%20too%2C%20it%20takes%2030%20seconds%3A%20https%3A%2F%2Fgo.klkettle.com%2Fnominate"
+    },
+    {
+      "key": "drawthanks.tile.2.text",
+      "page": "Thank you: book draw",
+      "what": "Square 2: text",
+      "text": "More nominations for your school!",
+      "order": 60
+    },
+    {
+      "key": "drawthanks.tile.3.title",
+      "page": "Thank you: book draw",
+      "what": "Square 3: heading and link",
+      "text": "Read Chap 1",
+      "order": 70,
+      "link": "https://littletiger.co.uk/control-alter-delete-exclusive-extract"
+    },
+    {
+      "key": "drawthanks.tile.3.text",
+      "page": "Thank you: book draw",
+      "what": "Square 3: text",
+      "text": "Treat yourself to a coffee or tea... put your feet up for 3 mins",
+      "order": 80
+    },
+    {
+      "key": "drawthanks.tile.4.title",
+      "page": "Thank you: book draw",
+      "what": "Square 4: heading and link",
+      "text": "Buy the book",
+      "order": 90,
+      "link": "http://go.klkettle.com/ty-buy"
+    },
+    {
+      "key": "drawthanks.tile.4.text",
+      "page": "Thank you: book draw",
+      "what": "Square 4: text",
+      "text": "Something for the summer?",
+      "order": 100
+    },
+    {
+      "key": "drawthanks.downloads.title",
+      "page": "Thank you: book draw",
+      "what": "Downloads: heading",
+      "text": "Free downloads for the classroom below...",
+      "order": 110
+    },
+    {
+      "key": "drawthanks.downloads.text",
+      "page": "Thank you: book draw",
+      "what": "Downloads: text",
+      "text": "Discussion guides, activity sheets and reading-group notes — for before or after a visit, or on their own. Take what's useful.",
+      "order": 120
+    },
+    {
+      "key": "drawthanks.downloads.strip",
+      "page": "Thank you: book draw",
+      "what": "Downloads: pink line",
+      "text": "Open the resource guide below to see everything related to each book. Or navigate to a resource by type, key stage below",
+      "order": 130
+    },
+    {
+      "key": "downloads.1.tag",
+      "page": "Classroom download cards",
+      "what": "Card 1: small line",
+      "text": "Gender.Power.Society",
+      "order": 10
+    },
+    {
+      "key": "downloads.1.title",
+      "page": "Classroom download cards",
+      "what": "Card 1: heading",
+      "text": "The Boy I Am",
+      "order": 20
+    },
+    {
+      "key": "downloads.1.text",
+      "page": "Classroom download cards",
+      "what": "Card 1: text",
+      "text": "Chapter questions on power, gender & consent, plus debate prompts for PSHE and English.",
+      "order": 30
+    },
+    {
+      "key": "downloads.2.tag",
+      "page": "Classroom download cards",
+      "what": "Card 2: small line",
+      "text": "Technology.Power.Loneliness",
+      "order": 40
+    },
+    {
+      "key": "downloads.2.title",
+      "page": "Classroom download cards",
+      "what": "Card 2: heading",
+      "text": "Control Alter Delete",
+      "order": 50
+    },
+    {
+      "key": "downloads.2.text",
+      "page": "Classroom download cards",
+      "what": "Card 2: text",
+      "text": "The attention economy, what's real online, and “the loudest voice becomes the truth” — prompts for PSHE, English and citizenship.",
+      "order": 60
+    },
+    {
+      "key": "downloads.3.tag",
+      "page": "Classroom download cards",
+      "what": "Card 3: small line",
+      "text": "Craft.Prompts.Ideas",
+      "order": 70
+    },
+    {
+      "key": "downloads.3.title",
+      "page": "Classroom download cards",
+      "what": "Card 3: heading",
+      "text": "Writing Craft",
+      "order": 80
+    },
+    {
+      "key": "downloads.3.text",
+      "page": "Classroom download cards",
+      "what": "Card 3: text",
+      "text": "Writing craft resources for any age group.",
+      "order": 90
+    },
+    {
+      "key": "downloads.button",
+      "page": "Classroom download cards",
+      "what": "Button",
+      "text": "Open resource summary",
+      "order": 100
+    },
+    {
+      "key": "downloads.soon",
+      "page": "Classroom download cards",
+      "what": "Button when there is nothing to open yet",
+      "text": "Coming soon",
+      "order": 110
+    },
+    {
+      "key": "schools.why.title",
+      "page": "For Schools",
+      "what": "Dark panel: heading",
+      "text": "Thrillers that smuggle in the big questions",
+      "order": 10
+    },
+    {
+      "key": "schools.why.text",
+      "page": "For Schools",
+      "what": "Dark panel: text",
+      "text": "I write speculative dystopian thrillers about power and control. In The Boy I Am, boys are auctioned to a female elite. In Control, Alter, Delete, a girl fights through a flawless digital world to reach the truth beneath it. Different worlds, same charge: who holds the power, who gets to be seen, and what it takes to push back.",
+      "order": 20
+    },
+    {
+      "key": "schools.why.list",
+      "page": "For Schools",
+      "what": "Dark panel: bullet points (blank line between each)",
+      "text": "**Themes with teeth:** power and control, identity and freedom, truth versus illusion, being seen and heard, the courage to resist.\n\n**Flexible formats**: assemblies, year-group talks, small workshops — in person or online.\n\n**Made to provoke:** discussion that runs straight into English and PSHE**.**\n\n**Reaches reluctant readers: plot-first stories that pull people in.**: plot-first stories that pull people in.",
+      "order": 30
+    },
+    {
+      "key": "schools.why.button",
+      "page": "For Schools",
+      "what": "Dark panel: button",
+      "text": "Tell me what you need",
+      "order": 40,
+      "link": "/for-schools/learning-from-you"
+    },
+    {
+      "key": "schools.room.title",
+      "page": "For Schools",
+      "what": "Author in the room: heading",
+      "text": "Put an author in the room",
+      "order": 50
+    },
+    {
+      "key": "schools.room.text",
+      "page": "For Schools",
+      "what": "Author in the room: text",
+      "text": "Tailored, high-energy, interactive — part storytelling, part how-a-book-gets-made, part honest conversation about the ideas that actually matter to your students.",
+      "order": 60
+    },
+    {
+      "key": "schools.room.button",
+      "page": "For Schools",
+      "what": "Author in the room: button",
+      "text": "Browse Talks & Workshops",
+      "order": 70,
+      "link": "/services-4"
+    },
+    {
+      "key": "schools.way.1.tag",
+      "page": "For Schools",
+      "what": "White box 1: small line",
+      "text": "In person - UK",
+      "order": 80
+    },
+    {
+      "key": "schools.way.1.title",
+      "page": "For Schools",
+      "what": "White box 1: heading",
+      "text": "Assemblies & year talks",
+      "order": 90
+    },
+    {
+      "key": "schools.way.1.text",
+      "page": "For Schools",
+      "what": "White box 1: text",
+      "text": "Big-energy sessions on writing, ideas and speaking up. Half or full days.",
+      "order": 100
+    },
+    {
+      "key": "schools.way.2.tag",
+      "page": "For Schools",
+      "what": "White box 2: small line",
+      "text": "Online - anywhere",
+      "order": 110
+    },
+    {
+      "key": "schools.way.2.title",
+      "page": "For Schools",
+      "what": "White box 2: heading",
+      "text": "Virtual visits",
+      "order": 120
+    },
+    {
+      "key": "schools.way.2.text",
+      "page": "For Schools",
+      "what": "White box 2: text",
+      "text": "Great for tight budgets, World Book Day & international schools.",
+      "order": 130
+    },
+    {
+      "key": "schools.way.3.tag",
+      "page": "For Schools",
+      "what": "White box 3: small line",
+      "text": "Small groups",
+      "order": 140
+    },
+    {
+      "key": "schools.way.3.title",
+      "page": "For Schools",
+      "what": "White box 3: heading",
+      "text": "Writing workshops",
+      "order": 150
+    },
+    {
+      "key": "schools.way.3.text",
+      "page": "For Schools",
+      "what": "White box 3: text",
+      "text": "Hands-on for book clubs & aspiring writers — from first idea to finished scene.",
+      "order": 160
+    },
+    {
+      "key": "schools.downloads.title",
+      "page": "For Schools",
+      "what": "Downloads: heading",
+      "text": "Free downloads for the classroom",
+      "order": 170
+    },
+    {
+      "key": "schools.downloads.text",
+      "page": "For Schools",
+      "what": "Downloads: text",
+      "text": "Discussion guides, activity sheets and reading-group notes",
+      "order": 180
+    },
+    {
+      "key": "schools.downloads.strip",
+      "page": "For Schools",
+      "what": "Downloads: pink line",
+      "text": "Open the resource guide below to see everything related to each book. Or navigate to a resource by type, key stage below",
+      "order": 190
+    },
+    {
+      "key": "schools.note.left",
+      "page": "For Schools",
+      "what": "Technology note: left",
+      "text": "Development note on usage of technology.\n\nI believe in ethical disclosure in the use of LLMs and [sustainable offsetting.](https://tokenoffset.com/)\n\nI will never use LLMs in creative work on my books and do not agree with unauthorised ingestion of books or creative materials for the purpose of LLM training and use.",
+      "order": 200
+    },
+    {
+      "key": "schools.note.right",
+      "page": "For Schools",
+      "what": "Technology note: right",
+      "text": "These **initial** free resources have been designed by the author and reviewed independently (Human) to ensure alignment with KS3-5 specifications.\n\nHowever, To save administrative time Claude Opus 4.8 was used strictly for formatting, layout, basic brainstorming and curricula review under strict non-ingestion privacy settings. 100% of the educational content, questions and answers were written, fact checked and approved by humans.",
+      "order": 210
+    },
+    {
+      "key": "calendar.title",
+      "page": "Calendar",
+      "what": "Heading",
+      "text": "Coming Up Next",
+      "order": 10
+    },
+    {
+      "key": "calendar.none",
+      "page": "Calendar",
+      "what": "Shown when there are no events",
+      "text": "No events at the moment.",
+      "order": 20
+    },
+    {
+      "key": "pricing.title",
+      "page": "Plans & Pricing",
+      "what": "Heading",
+      "text": "Choose your pricing plan",
+      "order": 10
+    },
+    {
+      "key": "paywall.title",
+      "page": "Paywall",
+      "what": "Message",
+      "text": "You don't have permissions to access this page.",
+      "order": 10
+    },
+    {
+      "key": "paywall.button",
+      "page": "Paywall",
+      "what": "Button",
+      "text": "Back to site",
+      "order": 20,
+      "link": "/"
+    },
+    {
+      "key": "guest.title",
+      "page": "Guest Area",
+      "what": "Heading",
+      "text": "Guest Area",
+      "order": 10
+    },
+    {
+      "key": "guest.text",
+      "page": "Guest Area",
+      "what": "Text",
+      "text": "This page is for event guests. Please get in touch for the materials.",
+      "order": 20
+    },
+    {
+      "key": "guest.button",
+      "page": "Guest Area",
+      "what": "Button",
+      "text": "Get in touch",
+      "order": 30,
+      "link": "/contact-8"
+    },
+    {
+      "key": "ordered.title",
+      "page": "After paying",
+      "what": "Heading",
+      "text": "Thank you!",
+      "order": 10
+    },
+    {
+      "key": "ordered.text",
+      "page": "After paying",
+      "what": "Text",
+      "text": "Your order is in, and a confirmation is on its way to your email.",
+      "order": 20
+    },
+    {
+      "key": "ordered.button",
+      "page": "After paying",
+      "what": "Button",
+      "text": "Back to site",
+      "order": 30,
+      "link": "/"
+    },
+    {
+      "key": "missing.title",
+      "page": "Page not found",
+      "what": "Heading",
+      "text": "That page isn't here.",
+      "order": 10
+    },
+    {
+      "key": "missing.text",
+      "page": "Page not found",
+      "what": "Text",
+      "text": "Try the [home page](/), or [get in touch](/contact-8).",
+      "order": 20
+    }
+  ],
+  "links": [
+    {
+      "list": "Main menu",
+      "label": "Home",
+      "link": "/",
+      "order": 10
+    },
+    {
+      "list": "Main menu",
+      "label": "Calendar",
+      "link": "/calendar",
+      "order": 20
+    },
+    {
+      "list": "Main menu",
+      "label": "Shop",
+      "link": "/talks",
+      "order": 30
+    },
+    {
+      "list": "Main menu",
+      "label": "For Schools",
+      "link": "/for-schools",
+      "order": 40
+    },
+    {
+      "list": "Main menu",
+      "label": "For Writers",
+      "link": "/for-writers",
+      "order": 50
+    },
+    {
+      "list": "Main menu",
+      "label": "Blog",
+      "link": "/blog",
+      "order": 60
+    },
+    {
+      "list": "Main menu",
+      "label": "Contact",
+      "link": "/contact-8",
+      "order": 70
+    },
+    {
+      "list": "Menu under For Schools",
+      "label": "Talks, Workshops, More",
+      "link": "/services-4",
+      "order": 10
+    },
+    {
+      "list": "Menu under For Schools",
+      "label": "After booking",
+      "link": "/event-support",
+      "order": 20
+    },
+    {
+      "list": "Menu under For Schools",
+      "label": "Learning from you",
+      "link": "/for-schools/learning-from-you",
+      "order": 30
+    },
+    {
+      "list": "Menu under For Writers",
+      "label": "Dev",
+      "link": "/dev",
+      "order": 10
+    },
+    {
+      "list": "Footer icons",
+      "label": "Instagram",
+      "link": "https://www.instagram.com/kl.kettle",
+      "order": 10
+    },
+    {
+      "list": "Footer icons",
+      "label": "TikTok",
+      "link": "https://www.tiktok.com/@klkettle",
+      "order": 20
+    },
+    {
+      "list": "Footer icons",
+      "label": "Bookshop.org",
+      "link": "https://uk.bookshop.org/shop/klkettle",
+      "order": 30
+    },
+    {
+      "list": "Contact page icons",
+      "label": "Facebook",
+      "link": "https://www.facebook.com/wix",
+      "order": 10
+    },
+    {
+      "list": "Contact page icons",
+      "label": "Twitter",
+      "link": "https://www.twitter.com/wix",
+      "order": 20
+    },
+    {
+      "list": "Contact page icons",
+      "label": "LinkedIn",
+      "link": "https://www.linkedin.com/company/wix-com",
+      "order": 30
+    },
+    {
+      "list": "Contact page icons",
+      "label": "Instagram",
+      "link": "https://www.instagram.com/wix",
+      "order": 40
+    },
+    {
+      "list": "Buy Control Alter Delete",
+      "label": "Waterstones",
+      "link": "https://www.waterstones.com/book/control-alter-delete/k-l-kettle/9781788951234",
+      "order": 10
+    },
+    {
+      "list": "Buy Control Alter Delete",
+      "label": "Local Bookshops",
+      "link": "https://uk.bookshop.org/p/books/the-boy-i-am-k-l-kettle/2466542?ean=9781788951227",
+      "order": 20
+    },
+    {
+      "list": "Buy Control Alter Delete",
+      "label": "Foyles",
+      "link": "https://www.foyles.co.uk/book/control-alter-delete/k-l-kettle/9781788951234",
+      "order": 30
+    },
+    {
+      "list": "Buy The Boy I Am",
+      "label": "Waterstones",
+      "link": "http://bit.ly/order_wts",
+      "order": 10
+    },
+    {
+      "list": "Buy The Boy I Am",
+      "label": "Local Bookshops",
+      "link": "https://uk.bookshop.org/p/books/the-boy-i-am-k-l-kettle/2466542?ean=9781788951227",
+      "order": 20
+    },
+    {
+      "list": "Buy The Boy I Am",
+      "label": "Foyles",
+      "link": "http://bit.ly/order_foy",
+      "order": 30
+    },
+    {
+      "list": "Buy from me: The Boy I Am",
+      "label": "Signed Copy",
+      "link": "/product-page/signed-copy",
+      "order": 10
+    },
+    {
+      "list": "Buy from me: The Boy I Am",
+      "label": "Dedicated Copy",
+      "link": "/product-page/exclusive-dedicated-copy",
+      "order": 20
+    },
+    {
+      "list": "Event support useful links",
+      "label": "Extract (Reading Zone)",
+      "link": "https://www.readingzone.com/media/ghjdothi/theboyiam_chap1_3.pdf",
+      "order": 10
+    },
+    {
+      "list": "Event support useful links",
+      "label": "Interview (Reading Zone)",
+      "link": "https://www.readingzone.com/media/ghjdothi/theboyiam_chap1_3.pdf",
+      "order": 20
+    },
+    {
+      "list": "Event support useful links",
+      "label": "Synopsis & Reviews (Reading Zone)",
+      "link": "https://www.readingzone.com/books/the-boy-i-am",
+      "order": 30
+    },
+    {
+      "list": "Event support useful links",
+      "label": "National Press Review",
+      "link": "https://www.thenational.scot/news/18957139.young-adult-fiction-review-boy-kl-kettle",
+      "order": 40
+    },
+    {
+      "list": "Event support useful links",
+      "label": "Lockdown Authors Article",
+      "link": "https://www.femalefirst.co.uk/books/the-boy-i-am-k-l-kettle-1269104.html",
+      "order": 50
+    },
+    {
+      "list": "Event support useful links",
+      "label": "Society of Childrens Book Writers & Illustractors Interview",
+      "link": "https://www.wordsandpics.org/2021/04/debut-journeys-kl-kettle.html",
+      "order": 60
+    },
+    {
+      "list": "For Schools top buttons",
+      "label": "Book an author visit",
+      "link": "/services-4",
+      "order": 10
+    },
+    {
+      "list": "For Schools top buttons",
+      "label": "Free Resources",
+      "link": "#resources",
+      "order": 20
+    },
+    {
+      "list": "For Schools top buttons",
+      "label": "What you need",
+      "link": "/for-schools/learning-from-you",
+      "order": 30
+    }
+  ],
+  "quotes": [
+    {
+      "about": "Home page, top",
+      "quote": "Really engaging… pitched well for our students",
+      "who": "Royal Grammar School, Guildford",
+      "order": 10
+    },
+    {
+      "about": "Home page, bottom",
+      "quote": "“Kettle’s audacious and evocative writing packs a huge punch... an exciting debut voice”",
+      "who": "Katie Jennings, Rock the Boat Senior Commissioning Editor",
+      "order": 10
+    },
+    {
+      "about": "Control Alter Delete",
+      "quote": "\"This speculative thriller explores a seemingly perfect world with plenty of darkness lurking underneath and examines where an over-reliance on technology might lead. It's twisty, inventive and thought-provoking.\"",
+      "who": "— Ravena Guron, author of THIS BOOK KILLS",
+      "order": 10
+    },
+    {
+      "about": "Control Alter Delete",
+      "quote": "\"Absolutely loved this incredible dystopian sci-fi mystery adventure. Richly imagined, creative and deeply compelling, and perfect for anyone who loves the world of gaming. A book that really makes the reader reflect on our world and where it might be headed. Amazing. MORE please.\"",
+      "who": "— Rashmi Sirdeshpande",
+      "order": 20
+    },
+    {
+      "about": "Control Alter Delete",
+      "quote": "\"I loved this book! I was hooked by page three, and by the end I wanted more from this world and these characters.\"",
+      "who": "— Ben Oliver, author of THE LOOP",
+      "order": 30
+    },
+    {
+      "about": "Control Alter Delete",
+      "quote": "\"A bold, thought-provoking addition to the YA science fiction and dystopian genre, set in a world that feels both dazzlingly futuristic and uncomfortably familiar.\"",
+      "who": "— Muirne Sullivan, Children's Books Ireland",
+      "order": 40
+    },
+    {
+      "about": "The Boy I Am",
+      "quote": "\"Brutal, uncompromising and edge-of-your-seat action all the way through\"",
+      "who": "- Alex Bell, author of FROZEN CHARLOTTE",
+      "order": 10
+    },
+    {
+      "about": "The Boy I Am",
+      "quote": "\"The best kind of up-all-night dystopian YA, thought-provoking, different and above all, an extraordinarily exciting story, whose main character, Jude, will stay with me for a very long time\"",
+      "who": "Lucy Coats",
+      "order": 20
+    },
+    {
+      "about": "The Boy I Am",
+      "quote": "\"It's a gutsy, intelligent, tension-building tale. A bit Handmaid's Tale, a bit Mad Max, and a creature all its own.\"",
+      "who": "Sinead O'Hart, author of THE EYE OF THE NORTH",
+      "order": 30
+    },
+    {
+      "about": "The Boy I Am",
+      "quote": "\"Mind blowingly good. Love it. It's going to get readers thinking.\"",
+      "who": "Dr Vanessa Harbour",
+      "order": 40
+    },
+    {
+      "about": "The Boy I Am",
+      "quote": "\"A dark, thought-provoking dystopian that is gorgeously written too\"",
+      "who": "Amy McCaw, author of MINA AND THE UNDEAD",
+      "order": 50
+    },
+    {
+      "about": "The Boy I Am",
+      "quote": "\"It's so gripping and tense and thought-provoking\"",
+      "who": "Ben Oliver, author of THE LOOP",
+      "order": 60
+    }
+  ],
+  "pages": [
+    {
+      "page": "Home",
+      "path": "/",
+      "title": "Home",
+      "order": 10
+    },
+    {
+      "page": "For Schools",
+      "path": "/for-schools",
+      "title": "For Schools",
+      "order": 20
+    },
+    {
+      "page": "Learning from you",
+      "path": "/for-schools/learning-from-you",
+      "title": "Learning from you",
+      "order": 30
+    },
+    {
+      "page": "Talks, Workshops, More",
+      "path": "/services-4",
+      "title": "Talks, Workshops, More",
+      "order": 40
+    },
+    {
+      "page": "Event Support",
+      "path": "/event-support",
+      "title": "Event Support",
+      "order": 50,
+      "description": "Information, links, documents and help for teachers, librarians, booksellers, book groups and organisers of events through klkettle.com"
+    },
+    {
+      "page": "For Writers",
+      "path": "/for-writers",
+      "title": "Editorial services",
+      "order": 60,
+      "description": "Get expert editorial feedback on your YA or speculative fiction with K.L. Kettle’s professional editing services. From query critiques to partial manuscript reviews and mentoring, receive industry-aware insights to refine your writing and submission materials. Book your session today!"
+    },
+    {
+      "page": "Contact",
+      "path": "/contact-8",
+      "title": "Contact",
+      "order": 70
+    },
+    {
+      "page": "Shop",
+      "path": "/talks",
+      "title": "Shop",
+      "order": 80
+    },
+    {
+      "page": "Calendar",
+      "path": "/calendar",
+      "title": "Calendar",
+      "order": 90
+    },
+    {
+      "page": "Blog",
+      "path": "/blog",
+      "title": "Blog",
+      "order": 100
+    },
+    {
+      "page": "Feedback",
+      "path": "/feedback",
+      "title": "Feedback",
+      "order": 110
+    },
+    {
+      "page": "Book draw",
+      "path": "/free-cadbook-draw",
+      "title": "School Library Free book Draw",
+      "order": 120
+    },
+    {
+      "page": "Plans & Pricing",
+      "path": "/pricing-plans/plans-pricing",
+      "title": "Plans & Pricing",
+      "order": 130
+    },
+    {
+      "page": "Thank you: mailing list",
+      "path": "/copy-of-thank-you",
+      "title": "SubscribeThank you",
+      "order": 140,
+      "description": "a thank you for parents, teachers, readers and more who sign up for the free book draw for Control Alter Delete in Summer 2026"
+    },
+    {
+      "page": "Thank you: book draw",
+      "path": "/thanks-school-library-free-book-draw",
+      "title": "Thank you",
+      "order": 150,
+      "description": "a thank you for parents, teachers, readers and more who sign up for the free book draw for Control Alter Delete in Summer 2026"
+    },
+    {
+      "page": "All blog posts",
+      "path": "/post/*",
+      "order": 160
+    }
+  ]
+}

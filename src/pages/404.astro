@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import { words } from '../lib/content';
 Astro.response.status = 404;
+const w = await words('missing');
 ---
 <Base title="Page not found" noindex>
-  <section><h1>That page isn't here.</h1><p>Try the <a href="/">home page</a>, or <a href="/contact-8">get in touch</a>.</p></section>
+  <section><h1 set:html={w('title')} /><p set:html={w('text')} /></section>
 </Base>
 <style>section { min-height: 400px; padding: 80px 20px; text-align: center; } h1 { margin-bottom: 24px; }</style>

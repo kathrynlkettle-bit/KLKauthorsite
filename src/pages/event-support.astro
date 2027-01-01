@@ -1,62 +1,47 @@
 ---
 import Base from '../layouts/Base.astro';
-const before = [
-  { title: 'Author info & Images', text: ["You can visit the 'For Events' page or download this pack below."], button: 'Full Press Pack', href: '/_files/archives/e9101d_674f0cd3e5a14298b975b742cd8e6ece.zip', download: 'KLKettle - Full Press Event pack 2025.zip' },
-  { title: 'Promo materials', text: ["Please do share your feedback, testimonials and any images of the event that you are happy for me to share with others (no children's faces, please)", 'Earn 10% off your next event.'], button: 'Posters', href: '/_files/ugd/e9101d_957f8f65592a446fb7b5fff4b9064a76.pdf' },
-  { title: 'Resources', text: ['Click the link below to download resources relevant to the event, including learning plans, presentations, worksheets and more. Depending on the event you may need a password to access.'], button: 'Click Here', href: '/tiny-stories-big-ideas' },
-] as { title: string; text: string[]; button: string; href: string; download?: string }[];
-const after: typeof before = [
-  { title: 'Buy a book', text: ["You can buy a copy of any of my books from the store or any retailer. I'd love it if you used an independent local retailer.", "If you would like an exclusive dedicated copy (and didn't get hold of one at the event) you can visit my store here."], button: 'Buy', href: '/category/all-products' },
-  { title: 'Your feedback!', text: ["Please do share your feedback, testimonials and any images of the event that you are happy for me to share with others (no children's faces, please)", 'Earn 10% off your next event.'], button: 'Form', href: '/feedback' },
-  { title: 'Book another event?', text: ['I do a limited number of events a year, but this will increase nearer the time of my new book launch, so book early to avoid dissapointment !', 'If booking a follow event you may have a discount code to apply.'], button: 'Book', href: '/' },
-];
+import { words, links } from '../lib/content';
+const boxes = (part: string) => [1, 2, 3].map((n) => ({
+  title: w(`${part}.${n}.title`), text: w.paras(`${part}.${n}.text`), button: w(`${part}.${n}.button`), href: w.link(`${part}.${n}.button`),
+}));
+
 const headshots = ['headshot-1', 'headshot-2', 'headshot-3', 'headshot-4'];
 const covers = [['control-alter-delete-cover', 'Control Alter Delete cover'], ['the-boy-i-am-square', 'The Boy I Am cover'], ['jude-cover', 'Jestem Jude. Zniewolony cover'], ['banner-1', 'The Boy I Am banner'], ['banner-2', 'The Boy I Am wide banner']];
-const links = [
-  ['Extract (Reading Zone)', 'https://www.readingzone.com/media/ghjdothi/theboyiam_chap1_3.pdf'],
-  ['Interview (Reading Zone)', 'https://www.readingzone.com/media/ghjdothi/theboyiam_chap1_3.pdf'],
-  ['Synopsis & Reviews (Reading Zone)', 'https://www.readingzone.com/books/the-boy-i-am'],
-  ['National Press Review', 'https://www.thenational.scot/news/18957139.young-adult-fiction-review-boy-kl-kettle'],
-  ['Lockdown Authors Article', 'https://www.femalefirst.co.uk/books/the-boy-i-am-k-l-kettle-1269104.html'],
-  ['Society of Childrens Book Writers & Illustractors Interview', 'https://www.wordsandpics.org/2021/04/debut-journeys-kl-kettle.html'],
-];
+const useful = await links('Event support useful links');
+const w = await words('support');
 ---
 <Base title="Event Support" description="Information, links, documents and help for teachers, librarians, booksellers, book groups and organisers of events through klkettle.com">
   <section class="hello">
-    <h1>Here are some helpful things!</h1>
-    <p>If you're thinking about organising an event /talk or workshop, or have already scheduled something, these things may com in handy!</p>
+    <h1 set:html={w('title')} />
+    <p set:html={w('intro')} />
   </section>
-  {[{ title: 'Before the event', list: before, side: 'var(--blue)' }, { title: 'After the event', list: after, side: 'var(--navy)' }].map((part) => (
+  {[{ title: w('before.title'), list: boxes('before'), side: 'var(--blue)' }, { title: w('after.title'), list: boxes('after'), side: 'var(--navy)' }].map((part) => (
     <section class="part" style={`background:${part.side}`}>
       <div>
-        <h2 class="display">{part.title}</h2>
-        <ul>{part.list.map((i) => <li><h3>{i.title}</h3>{i.text.map((t) => <p>{t}</p>)}<a class="btn teal" href={i.href} download={i.download}>{i.button}</a></li>)}</ul>
+        <h2 class="display" set:html={part.title} />
+        <ul>{part.list.map((i) => <li><h3 set:html={i.title} />{i.text.map((t) => <p set:html={t} />)}<a class="btn teal" href={i.href} download={i.href?.endsWith('.zip') ? 'KLKettle press pack.zip' : undefined} set:html={i.button} /></li>)}</ul>
       </div>
     </section>
   ))}
   <section class="half bio">
-    <div class="left"><h2 class="h1">Author Bio</h2><a class="btn caps" href="/_files/ugd/e9101d_b1640f952f8e495496228ad4ea0b2037.docx" download="KLKettle Bio.docx">Download<span class="sr"> author bio</span></a></div>
+    <div class="left"><h2 class="h1" set:html={w('bio.title')} /><a class="btn caps" href="/_files/ugd/e9101d_b1640f952f8e495496228ad4ea0b2037.docx" download="KLKettle Bio.docx">Download<span class="sr"> author bio</span></a></div>
     <div class="right stack">
-      <h3>One line Bio</h3>
-      <p>Kathryn ‘KL’ Kettle is a UK YA author fascinated with themes of power and society; her debut ‘The Boy I am’ (Little Tiger, 2021) has been nominated and shortlisted for multiple book awards, including the Carnegie, and her second book 'Control Alter Delete' was launched in 2026.</p>
-      <p><strong><u>Full Bio</u></strong><br />Made in Birmingham, Kathryn (she/her) now lives, works and writes in London. The opening of her debut YA novel, The Boy I am, was shortlisted for the Society of Childrens' Book Writers and Illustrator (SCBWI British Isles) Undiscovered Voices 2018. She has won competitions and been highly commended for her flash fiction, including being longlisted as part of the 2017 Bath Flash Fiction Award. Her debut was been nominated and shortlisted for multiple book awards, including a nomination for the 2022 Carnegie, and second prize in the SCBWI BI Crystal Kite 2022 and Sheffield Children’s book award.</p>
-      <p>When not writing Kathryn can be found travelling and working around the world transforming business with technology. She is passionate about promoting the role of women as leaders, the value of creativity, and need for diversity at all levels in STEM and business-based careers.</p>
-      <p>Kathryn is also the creator of <a href="/thebookchainproject">the ‘Book Chain Project’</a> , a video and podcast series where authors interview authors.</p>
-      <p>(Last update 2026)</p>
+      <h3 set:html={w('bio.subtitle')} />
+      {w.paras('bio.text').map((p) => <p set:html={p} />)}
     </div>
   </section>
   <section class="half promo">
     <div class="pics">
-      <h2>Headshots</h2>
+      <h2 set:html={w('headshots')} />
       <ul>{headshots.map((h, i) => <li><a href={`/images/${h}.jpg`} target="_blank"><img src={`/images/${h}.jpg`} alt={`K.L. Kettle headshot ${i + 1}`} loading="lazy" /></a></li>)}</ul>
-      <h2>Covers &amp; Banners</h2>
+      <h2 set:html={w('covers')} />
       <ul>{covers.map(([file, alt]) => <li><a href={`/images/${file}.jpg`} target="_blank"><img src={`/images/${file}.jpg`} alt={alt} loading="lazy" /></a></li>)}</ul>
     </div>
-    <div class="left all"><h2 class="h1">Promotional Images</h2><a class="btn caps" href="/_files/archives/e9101d_89dc2aebdf30449ab1f22aa36d1128fd.zip" download="KLKettle Promo images package.zip">Download all</a></div>
+    <div class="left all"><h2 class="h1" set:html={w('promo')} /><a class="btn caps" href="/_files/archives/e9101d_89dc2aebdf30449ab1f22aa36d1128fd.zip" download="KLKettle Promo images package.zip">Download all</a></div>
   </section>
   <section class="links">
-    <h2 class="h1">The Boy I am<br /><br /><em>useful links</em></h2>
-    <ul>{links.map(([name, href]) => <li><a href={href} target="_blank" rel="noopener">{name}</a></li>)}</ul>
+    <h2 class="h1"><Fragment set:html={w('links.title')} /><br /><br /><em set:html={w('links.subtitle')} /></h2>
+    <ul>{useful.map(({ label: name, href }) => <li><a href={href} target="_blank" rel="noopener">{name}</a></li>)}</ul>
   </section>
 </Base>
 <style>

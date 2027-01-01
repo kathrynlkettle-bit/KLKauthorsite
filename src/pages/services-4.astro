@@ -3,18 +3,20 @@ import Base from '../layouts/Base.astro';
 import TalkCards from '../components/TalkCards.astro';
 import WixForm from '../components/WixForm.astro';
 import { FORMS } from '../lib/wix';
+import { words } from '../lib/content';
+const w = await words('services');
 ---
 <Base title="Talks, Workshops, More">
   <section class="top">
     <div>
-      <h1>Talks, Workshops &amp; more</h1>
-      <div class="row"><p>Looking to book a talk, workshop, or a full author visit for your school, library, or festival? Get in touch and I'll help you find the right fit. I work with SOA recommended rates for events and travel. Virtual events for £80/45 mins, £100 for 1hour in person visits, half-day and full-day visits start from £275.</p><a class="btn teal" href="#book">Book</a></div>
-      <div class="row"><p>Already booked an event and looking for support info, materials, press/promo and more?<br />Click the button here for more info.</p><a class="btn teal" href="/event-support">Event help</a></div>
+      <h1 set:html={w('title')} />
+      <div class="row"><p set:html={w('intro')} /><a class="btn teal" href={w.link('book')} set:html={w('book')} /></div>
+      <div class="row"><p set:html={w('help')} /><a class="btn teal" href={w.link('help.button')} set:html={w('help.button')} /></div>
     </div>
   </section>
   <TalkCards group="Schools & Festivals" />
   <section class="book" id="book">
-    <div><h2>Get in touch to book</h2><div class="box"><WixForm id={FORMS.enquiry} /></div></div>
+    <div><h2 set:html={w('form.title')} /><div class="box"><WixForm id={FORMS.enquiry} /></div></div>
   </section>
 </Base>
 <style>

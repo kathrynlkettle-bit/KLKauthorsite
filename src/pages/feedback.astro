@@ -2,9 +2,11 @@
 import Base from '../layouts/Base.astro';
 import WixForm from '../components/WixForm.astro';
 import { FORMS } from '../lib/wix';
+import { words } from '../lib/content';
+const w = await words('feedback');
 ---
 <Base title="Feedback">
-  <h1>Testimonial / Feedback</h1>
+  <h1 set:html={w('title')} />
   <section><WixForm id={FORMS.eventFeedback} next="/talks" /></section>
 </Base>
 <style>

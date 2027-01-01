@@ -3,16 +3,17 @@ import Base from '../layouts/Base.astro';
 import TalkCards from '../components/TalkCards.astro';
 import WixForm from '../components/WixForm.astro';
 import { FORMS } from '../lib/wix';
+import { words } from '../lib/content';
+const w = await words('writers');
 ---
 <Base title="Editorial services" description="Get expert editorial feedback on your YA or speculative fiction with K.L. Kettle’s professional editing services. From query critiques to partial manuscript reviews and mentoring, receive industry-aware insights to refine your writing and submission materials. Book your session today!">
   <section class="top">
-    <h1 class="display">Support for writers</h1>
-    <p>Writing a novel is an exciting but challenging journey, and having the right feedback at the right time can make all the difference. As a published YA and speculative fiction author, I offer editorial services designed to help writers refine their work—whether you're polishing a query package, strengthening your opening chapters, or looking for guidance on your writing career.</p>
-    <p>These services are tailored specifically for YA and speculative fiction writers (fantasy, science fiction, dystopian, and beyond) and focus on the key areas that agents and publishers see first: query letters, synopses, and early chapters. If you need constructive, actionable feedback to get your work submission-ready, you're in the right place.</p>
+    <h1 class="display" set:html={w('title')} />
+    {w.paras('intro').map((p) => <p set:html={p} />)}
   </section>
   <TalkCards group="Writers" />
   <section class="feedback">
-    <div class="inner"><h2 class="h1">Testimonial/<wbr />Feedback</h2><div class="box"><WixForm id={FORMS.writerFeedback} next="/talks" /></div></div>
+    <div class="inner"><h2 class="h1" set:html={w('form.title').replace('/', '/<wbr />')} /><div class="box"><WixForm id={FORMS.writerFeedback} next="/talks" /></div></div>
   </section>
 </Base>
 <style>

@@ -170,9 +170,15 @@ export const listPlans = async () =>
 
 /* ---------- Dashboard lists (CMS collections) ---------- */
 
-const listItems = async (collection: string) =>
-  (((await read('POST', '/wix-data/v2/items/query', { dataCollectionId: collection, query: { paging: { limit: 100 } } }))
-    .dataItems ?? []) as Raw[]).map((i) => i.data as Raw);
+export async function listItems(collection: string): Promise<Raw[]> {
+  const items: Raw[] = [];
+  for (let offset = 0; offset < 2000; offset += 100) {
+    const page = ((await read('POST', '/wix-data/v2/items/query', { dataCollectionId: collection, query: { paging: { limit: 100, offset } } })).dataItems ?? []) as Raw[];
+    items.push(...page.map((i) => i.data as Raw));
+    if (page.length < 100) break;
+  }
+  return items;
+}
 
 export const listTalks = async (group: 'Schools & Festivals' | 'Writers') =>
   (await listItems('Talks')).filter((t) => t.audienceGroup === group);

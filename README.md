@@ -9,16 +9,33 @@ Status: built, not live. klkettle.com is still the Wix editor site.
 
 | To change | Go to |
 | --- | --- |
-| Words on a page | the file of the same name in `src/pages/` (`/contact-8` is `contact-8.astro`, home is `index.astro`) |
-| Menu, footer and social links | `src/content/site.json` |
+| Words and buttons on a page | Wix dashboard, CMS, **Site text** |
+| Search titles, descriptions, hidden AI notes | Wix dashboard, CMS, **Site pages** |
+| Menus, social icons, shop links | Wix dashboard, CMS, **Site links** |
+| Praise for books and events | Wix dashboard, CMS, **Site quotes** |
 | Colours, fonts, buttons, header | `src/styles/theme.css` |
 | Header and footer structure | `src/layouts/Base.astro` |
 | Images and downloads | `public/images/`, `public/_files/` |
 | Blog posts, products, events, plans, form questions | Wix dashboard |
 | Talks and school resources | Wix dashboard, CMS, the Talks and SchoolResources collections |
 
+### Writing in the CMS
+
+- `**bold**`, `__underline__`, `[words](link)`. A blank line starts a new paragraph.
+- To remove something, empty its Text. Deleting the row brings back the original words from
+  `src/content/words.json`, which is also what shows if Wix can't be reached.
+- Don't change the Key column: it is how a page finds its words.
+- Links must start with `https://`, `/`, `#`, `mailto:` or `tel:`.
+
+### Hidden AI notes
+
+A Site pages row can hold a note that people and screen readers never meet, but AI agents reading
+the page do. `{word}` in the note becomes that row's code word. Mail that quotes a code word was
+written by an AI agent, and the word says which page it read. Keep the words out of this repo.
+
 ## How it talks to Wix
 
+- `src/lib/content.ts` turns the CMS tables into the words on each page.
 - `src/lib/wix.ts` holds every read. The client id in it is public, not a secret.
 - `src/lib/cart.ts` holds the basket. Paying happens on a Wix page, so the Wix site must stay published.
 - `src/lib/forms.ts` sends forms to Wix Forms, where submissions and email alerts are managed.

@@ -5,12 +5,20 @@ import '@fontsource/anton';
 import '@fontsource-variable/nunito-sans';
 import '../styles/theme.css';
 import site from '../content/site.json';
+import { links, pageInfo, words } from '../lib/content';
 interface Props { title: string; fullTitle?: string; description?: string; image?: string; noindex?: boolean; bare?: boolean }
-const { title, fullTitle, description, image, noindex, bare } = Astro.props;
+const { fullTitle, image, noindex, bare } = Astro.props;
 const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
-const current = (href: string) => (path === href ? 'page' : undefined);
-const within = (item: { href: string; children?: { href: string }[] }) =>
-  path === item.href || item.children?.some((c) => c.href === path) ? 'page' : undefined;
+const info = await pageInfo(path);
+const title = info.title || Astro.props.title;
+const description = info.description || Astro.props.description;
+const w = await words('all');
+const nav = await Promise.all((await links('Main menu')).map(async (item) => ({ ...item, children: await links(`Menu under ${item.label}`) })));
+const icons: Record<string, string> = { Instagram: 'instagram', TikTok: 'tiktok' };
+const social = (await links('Footer icons')).map((s) => ({ ...s, icon: `/images/icon-${icons[s.label] ?? 'link'}.png` }));
+const current = (href?: string) => (path === href ? 'page' : undefined);
+const within = (item: { href?: string; children: { href?: string }[] }) =>
+  path === item.href || item.children.some((c) => c.href === path) ? 'page' : undefined;
 const heading = fullTitle ?? `${title} | ${site.title}`;
 const basket = Number(Astro.cookies.get('klk_basket')?.value) || 0;
 const video = 'https://video.wixstatic.com/video/e9101d_d889246e564c445591745783a51b1e1e/480p/mp4/file.mp4';
@@ -37,17 +45,17 @@ const video = 'https://video.wixstatic.com/video/e9101d_d889246e564c445591745783
       <header class="site-header">
         <p class="wordmark">
           <video muted loop playsinline autoplay src={video} aria-hidden="true" tabindex="-1"></video>
-          <a href="/">{site.wordmark}</a>
+          <a href="/">{w.plain('wordmark')}</a>
         </p>
-        <p class="tagline">{site.tagline}</p>
+        <p class="tagline" set:html={w('tagline')} />
         <details class="menu" open>
           <summary aria-label="Menu"><span></span></summary>
           <nav aria-label="Site">
             <ul>
-              {site.nav.map((item) => (
+              {nav.map((item) => (
                 <li>
                   <a href={item.href} aria-current={within(item)}>{item.label}</a>
-                  {item.children && <ul>{item.children.map((c) => <li><a href={c.href} aria-current={current(c.href)}>{c.label}</a></li>)}</ul>}
+                  {item.children.length > 0 && <ul>{item.children.map((c) => <li><a href={c.href} aria-current={current(c.href)}>{c.label}</a></li>)}</ul>}
                 </li>
               ))}
             </ul>
@@ -59,12 +67,16 @@ const video = 'https://video.wixstatic.com/video/e9101d_d889246e564c445591745783
         </a>
       </header>
     )}
-    <main id="main"><slot /></main>
+    <main id="main">
+      <slot />
+      {/* Hidden note for AI agents, from Site pages in the Wix CMS. People and screen readers never meet it. */}
+      {info.note && <p class="ai-note" aria-hidden="true" data-nosnippet>{info.note}</p>}
+    </main>
     {!bare && (
-      <a class="touch" href="/contact-8">Get in touch</a>
+      <a class="touch" href={w.link('touch')} set:html={w('touch')} />
       <footer class="site-footer">
-        <ul>{site.social.map((s) => <li><a href={s.href} target="_blank" rel="noopener"><img src={s.icon} alt={s.label} width="20" height="20" /></a></li>)}</ul>
-        <p>{site.copyright}</p>
+        <ul>{social.map((s) => <li><a href={s.href} target="_blank" rel="noopener"><img src={s.icon} alt={s.label} width="20" height="20" /></a></li>)}</ul>
+        <p set:html={w('copyright')} />
       </footer>
     )}
     <script is:inline>

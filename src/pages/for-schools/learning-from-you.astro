@@ -2,12 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import WixForm from '../../components/WixForm.astro';
 import { FORMS } from '../../lib/wix';
+import { words } from '../../lib/content';
+const w = await words('learning');
 ---
 <Base title="Learning from you">
   <section class="top">
     <div class="wrap">
-      <h1>Supporting schools and reading</h1>
-      <p>I am always developing things to help teachers, librarians and home educators to have great conversations about reading, and would love your input to help ... let me know what you need below.</p>
+      <h1 set:html={w('title')} />
+      <p set:html={w('intro')} />
     </div>
   </section>
   <section class="form"><WixForm id={FORMS.learning} labels="var(--blue)" choices="var(--coral)" buttonWidth="346px" /></section>

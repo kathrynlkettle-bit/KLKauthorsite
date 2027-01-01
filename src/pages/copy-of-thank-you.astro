@@ -2,22 +2,15 @@
 // Where people land after joining the mailing list.
 import Base from '../layouts/Base.astro';
 import Tiles from '../components/Tiles.astro';
-const share = 'https://wa.me/?text=' + encodeURIComponent("I thought you might like author K.L.Kettle's YA thrillers, gripping stories that smuggle in the big questions. Take a look: https://go.klkettle.com/books");
-const tiles = [
-  { icon: 'calendar', title: 'Book a talk/event', text: 'Lots of things to talk about...', href: '/services-4', color: 'var(--pink)' },
-  { icon: 'chat', title: 'Share on whatsapp', text: 'Tell a friend about my books', href: share, color: 'var(--teal)' },
-  { icon: 'cup', title: 'Read Chapter 1', text: 'Go on... treat your self to 5 mins downtime...', href: 'https://littletiger.co.uk/control-alter-delete-exclusive-extract', color: 'var(--gold)' },
-  // This one had no link on the old site either.
-  { icon: 'book', title: 'Buy the book', text: 'Something for the summer?', color: 'var(--red)' },
-];
+import { words } from '../lib/content';
+const w = await words('thanks');
+const tiles = [['calendar', 'var(--pink)'], ['chat', 'var(--teal)'], ['cup', 'var(--gold)'], ['book', 'var(--red)']].map(([icon, color], i) => ({ icon, color, title: w.plain(`tile.${i + 1}.title`), text: w.plain(`tile.${i + 1}.text`), href: w.link(`tile.${i + 1}.title`) }));
 ---
 <Base title="SubscribeThank you" description="a thank you for parents, teachers, readers and more who sign up for the free book draw for Control Alter Delete in Summer 2026" noindex>
   <section class="thanks">
-    <h1>Thank you!<br />Now where do you want to go?...</h1>
+    <h1 set:html={w('title')} />
     <div class="stack">
-      <p>Thank you for subscribing to hear from me. I spend most of my time writing, working or parenting, so don't post very often, but when I have new resources, a new book, events you may be interested in, or blog posts I will send a news letter.</p>
-      <p>You can unsubscribe at any time, but I hope you stick around, the internet is a lonely place, so us book nerds should stick together!</p>
-      <p>- KLK</p>
+      {w.paras('text').map((p) => <p set:html={p} />)}
     </div>
   </section>
   <section class="band"><Tiles tiles={tiles} /></section>

@@ -3,24 +3,19 @@ import Base from '../layouts/Base.astro';
 import Subscribe from '../components/Subscribe.astro';
 import WixForm from '../components/WixForm.astro';
 import { FORMS } from '../lib/wix';
-// These point at Wix's own accounts, as they did on the old site. Swap in yours or delete them.
-const social = [
-  { name: 'Facebook', href: 'https://www.facebook.com/wix', icon: '/images/icon-facebook.png' },
-  { name: 'Twitter', href: 'https://www.twitter.com/wix', icon: '/images/icon-twitter.png' },
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/wix-com', icon: '/images/icon-linkedin.png' },
-  { name: 'Instagram', href: 'https://www.instagram.com/wix', icon: '/images/icon-instagram-plain.png' },
-];
+import { words, links } from '../lib/content';
+const icons: Record<string, string> = { Facebook: 'facebook', Twitter: 'twitter', LinkedIn: 'linkedin', Instagram: 'instagram-plain', TikTok: 'tiktok' };
+const social = (await links('Contact page icons')).map((s) => ({ name: s.label, href: s.href, icon: `/images/icon-${icons[s.label] ?? 'link'}.png` }));
+const w = await words('contact');
 ---
 <Base title="Contact">
   <section class="join"><div><Subscribe full /></div></section>
   <section class="words stack">
-    <h1>Contact</h1>
-    <p>You can contact for more information on books, events &amp; school visits by filling in the form below.</p>
-    <p>For all PR and review copy requests, please <a href="mailto:cmorris@littletiger.co.uk">contact Little Tiger</a>, and for all professional enquiries, please get in touch with <a href="mailto:jw@watsonlittle.com">James Wills of Watson,Little</a>.</p>
-    <p>If you want to send me a letter, here’s the address: K.L.Kettle, c/o Little Tiger Group, 3 Coda Studios, 189 Munster Road, London SW6 6AW</p>
+    <h1 set:html={w('title')} />
+    {w.paras('intro').map((p) => <p set:html={p} />)}
   </section>
   <section class="form">
-    <h2>Social Media</h2>
+    <h2 set:html={w('social')} />
     <ul>{social.map((s) => <li><a href={s.href} target="_blank" rel="noopener"><img src={s.icon} alt={s.name} width="23" height="23" /></a></li>)}</ul>
     <div><WixForm id={FORMS.contact} /></div>
   </section>

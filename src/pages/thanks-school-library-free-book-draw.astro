@@ -2,27 +2,21 @@
 import Base from '../layouts/Base.astro';
 import Tiles from '../components/Tiles.astro';
 import DownloadCards from '../components/DownloadCards.astro';
-const share = 'https://wa.me/?text=' + encodeURIComponent("I've nominated a school library to win a free signed book from author K.L.Kettle. You can nominate a school too, it takes 30 seconds: https://go.klkettle.com/nominate");
-const tiles = [
-  { icon: 'news', title: 'Subscribe for news', text: 'No spam, 1-2 emails per year (max!)', href: 'http://go.klkettle.com/ty-join', color: 'var(--pink)' },
-  { icon: 'chat', title: 'Share on whatsapp', text: 'More nominations for your school!', href: share, color: 'var(--teal)' },
-  { icon: 'mail', title: 'Read Chap 1', text: 'Treat yourself to a coffee or tea... put your feet up for 3 mins', href: 'https://littletiger.co.uk/control-alter-delete-exclusive-extract', color: 'var(--gold)' },
-  { icon: 'book', title: 'Buy the book', text: 'Something for the summer?', href: 'http://go.klkettle.com/ty-buy', color: 'var(--red)' },
-];
+import { words } from '../lib/content';
+const w = await words('drawthanks');
+const tiles = [['news', 'var(--pink)'], ['chat', 'var(--teal)'], ['mail', 'var(--gold)'], ['book', 'var(--red)']].map(([icon, color], i) => ({ icon, color, title: w.plain(`tile.${i + 1}.title`), text: w.plain(`tile.${i + 1}.text`), href: w.link(`tile.${i + 1}.title`) }));
 ---
 <Base title="Thank you" description="a thank you for parents, teachers, readers and more who sign up for the free book draw for Control Alter Delete in Summer 2026" noindex>
   <section class="thanks">
-    <h1>Thank you, you're in!<br />What now?...</h1>
+    <h1 set:html={w('title')} />
     <div class="stack">
-      <p>I'll email you to confirm your nomination landed. Nominations close on International Literacy Day (8 September 2026), and I'll draw the winning schools shortly after, and let everyone who entered know, including the one school picked for a free virtual author visit.</p>
-      <p>Want to give your school a better chance? Anyone can nominate, and every nomination is another entry in the draw, so the more people who put it forward, the better its odds.</p>
-      <p>Thank you for putting a school forward. — KLK</p>
+      {w.paras('text').map((p) => <p set:html={p} />)}
     </div>
   </section>
   <section class="band"><Tiles tiles={tiles} /></section>
   <section class="downloads">
-    <div class="wrap"><h2 class="display">Free downloads for the classroom below...</h2><p>Discussion guides, activity sheets and reading-group notes — for before or after a visit, or on their own. Take what's useful.</p></div>
-    <p class="strip"><em>Open the resource guide below to see everything related to each book. Or navigate to a resource by type, key stage below</em></p>
+    <div class="wrap"><h2 class="display" set:html={w('downloads.title')} /><p set:html={w('downloads.text')} /></div>
+    <p class="strip"><em set:html={w('downloads.strip')} /></p>
     <div class="wrap"><DownloadCards boySummary="/_files/ugd/e9101d_4dabd943d800486481f3c0b8ed1455da.pdf" cadSummary="/_files/ugd/e9101d_28b148bbebad4764a8a7bab3aad9f298.pdf" /></div>
   </section>
 </Base>

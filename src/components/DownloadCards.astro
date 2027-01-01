@@ -1,20 +1,22 @@
 ---
+import { words } from '../lib/content';
 // The three book cards on For Schools and on the book draw thank-you page.
 interface Props { boySummary: string; cadSummary: string }
 const { boySummary, cadSummary } = Astro.props;
 const cards = [
-  { tag: 'Gender.Power.Society', title: 'The Boy I Am', text: 'Chapter questions on power, gender & consent, plus debate prompts for PSHE and English.', image: '/images/the-boy-i-am-cover-front.jpg', alt: 'The Boy I Am cover', href: boySummary },
-  { tag: 'Technology.Power.Loneliness', title: 'Control Alter Delete', text: "The attention economy, what's real online, and “the loudest voice becomes the truth” — prompts for PSHE, English and citizenship.", image: '/images/control-alter-delete-cover.jpg', alt: 'Control Alter Delete cover', href: cadSummary },
-  { tag: 'Craft.Prompts.Ideas', title: 'Writing Craft', text: 'Writing craft resources for any age group.', image: '/images/writing-craft.jpg', alt: '', href: undefined },
+  { image: '/images/the-boy-i-am-cover-front.jpg', alt: 'The Boy I Am cover', href: boySummary },
+  { image: '/images/control-alter-delete-cover.jpg', alt: 'Control Alter Delete cover', href: cadSummary },
+  { image: '/images/writing-craft.jpg', alt: '', href: undefined },
 ];
+const w = await words('downloads');
 ---
 <ul class="cards">
-  {cards.map((c) => (
+  {cards.map((c, i) => (
     <li>
-      <p class="tag">{c.tag}</p>
-      <h3>{c.title}</h3>
-      <div><p>{c.text}</p><img src={c.image} alt={c.alt} width="106" height="163" loading="lazy" /></div>
-      {c.href ? <a class="btn caps" href={c.href} target="_blank">Open resource summary</a> : <span class="btn caps">Coming soon</span>}
+      <p class="tag">{w.plain(`${i + 1}.tag`)}</p>
+      <h3>{w.plain(`${i + 1}.title`)}</h3>
+      <div><p set:html={w(`${i + 1}.text`)} /><img src={c.image} alt={c.alt} width="106" height="163" loading="lazy" /></div>
+      {c.href ? <a class="btn caps" href={c.href} target="_blank" set:html={w('button')} /> : <span class="btn caps" set:html={w('soon')} />}
     </li>
   ))}
 </ul>
