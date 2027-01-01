@@ -44,6 +44,7 @@ const quoted = (s: string) => (/^["“]/.test(s) ? s : `“${s}”`);
               <ul>{b.teach.map((key) => <li><a href={w.link(key)} {...away(w.link(key))} set:html={w(key)} /></li>)}</ul>
             </div>
           </div>
+          {w.plain(`${b.id}.play`) && <p class="play"><a href={w.link(`${b.id}.play`)} {...away(w.link(`${b.id}.play`))} set:html={w(`${b.id}.play`)} /> <span set:html={w(`${b.id}.play.text`)} /></p>}
         </div>
       </section>
     ))}
@@ -113,6 +114,8 @@ const quoted = (s: string) => (/^["“]/.test(s) ? s : `“${s}”`);
   .ways h3 { font-size: 28px; margin-bottom: 8px; }
   ul { list-style: none; padding: 0; }
   .ways a { display: block; padding: 10px 0; border-top: 1px solid rgb(255 255 255 / .5); line-height: 1.4; }
+  .play { margin-top: 28px; padding-top: 18px; border-top: 2px solid; }
+  .play a { display: inline-block; padding: 8px 0; margin-right: 12px; font-weight: 600; font-size: 20px; }
   .ways a:hover { text-decoration-thickness: 3px; }
   .book :focus-visible { outline-color: #fff; }
 
@@ -148,6 +151,7 @@ const quoted = (s: string) => (/^["“]/.test(s) ? s : `“${s}”`);
     .book { padding: 36px 22px 40px; }
     .pitch { grid-template-columns: 1fr 124px; gap: 18px; min-height: 0; } .pitch h2 { font-size: 31px; }
     .ways { gap: 20px; margin-top: 26px; }
+    .play span { display: block; }
     .visits { padding: 44px 0; } .visits .wide { gap: 28px; } .visits h2 { font-size: 29px; }
     .prices li { grid-template-columns: 1fr auto; } .prices p { grid-column: 1 / -1; grid-row: 2; }
     .about { grid-template-columns: 1fr; gap: 24px; padding-block: 48px; } .about > img { width: 180px; }

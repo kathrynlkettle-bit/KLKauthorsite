@@ -116,6 +116,21 @@
       "link": "/services-4"
     },
     {
+      "key": "home.cad.play",
+      "page": "Home",
+      "what": "Control Alter Delete: link to the Bored Yet? game",
+      "text": "Play “Bored Yet?”",
+      "link": "https://bored-yet.pages.dev/",
+      "order": 270
+    },
+    {
+      "key": "home.cad.play.text",
+      "page": "Home",
+      "what": "Words beside the game link",
+      "text": "Can you find the door?",
+      "order": 270
+    },
+    {
       "key": "home.boy.question",
       "page": "Home",
       "what": "The Boy I Am panel: question",
@@ -1276,6 +1291,21 @@
       "page": "For Schools",
       "what": "Downloads: pink line",
       "text": "Open the resource guide below to see everything related to each book. Or navigate to a resource by type, key stage below",
+      "order": 190
+    },
+    {
+      "key": "schools.play",
+      "page": "For Schools",
+      "what": "Control Alter Delete: link to the Bored Yet? game",
+      "text": "Play “Bored Yet?”",
+      "link": "https://bored-yet.pages.dev/",
+      "order": 190
+    },
+    {
+      "key": "schools.play.text",
+      "page": "For Schools",
+      "what": "Words beside the game link",
+      "text": "How long can you let yourself be bored?",
       "order": 190
     },
     {

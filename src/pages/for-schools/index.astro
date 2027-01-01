@@ -74,6 +74,7 @@ const itemsOf = (id: string) => lists.find((l) => l.id === id)!.items;
               <h3 class="display" set:html={d(`${g.n}.title`)} />
               <p set:html={d(`${g.n}.text`)} />
               {g.summary ? <a class="summary" href={g.summary} target="_blank" set:html={d('button')} /> : itemsOf(g.id).length === 0 && <p class="soon" set:html={d('soon')} />}
+              {g.id === 'cad' && w.plain('play') && <p class="play"><a href={w.link('play')} {...away(w.link('play'))} set:html={w('play')} /> <span set:html={w('play.text')} /></p>}
             </div>
           </header>
           {itemsOf(g.id).length > 0 && (
@@ -163,6 +164,8 @@ const itemsOf = (id: string) => lists.find((l) => l.id === id)!.items;
   header img { display: block; width: 100%; height: auto; }
   h3 { font-size: 30px; margin-bottom: 10px; }
   .summary { display: inline-block; margin-top: 8px; padding: 8px 0; color: #fff; font-weight: 600; }
+  .play a { display: inline-block; margin-right: 10px; padding: 8px 0; color: #fff; font-weight: 600; }
+  .play span { display: block; }
   .more { grid-column: 1 / -1; }
   .more header { display: block; min-height: 0; padding: 24px 0 0; border-top: 2px solid #000; color: inherit; }
   .soon { font-weight: 600; }
