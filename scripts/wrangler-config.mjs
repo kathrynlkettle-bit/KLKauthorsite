@@ -21,6 +21,9 @@ const config = {
   no_bundle: true,
   rules: [{ type: 'ESModule', globs: ['**/*.mjs', '**/*.js'] }],
   workers_dev: true,
+  // Puts this site in front of Wix on the real address. It must stay a route: a custom domain would
+  // replace Wix's DNS record and break the checkout. Remove this line and deploy to go back to Wix.
+  routes: [{ pattern: 'www.klkettle.com/*', zone_name: 'klkettle.com' }],
   kv_namespaces: named('kv'),
   images: named('images')[0],
   // Cloudflare builds branches other than the live one with `wrangler preview`, which needs this.
