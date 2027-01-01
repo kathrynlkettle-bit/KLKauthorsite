@@ -696,7 +696,7 @@
       "key": "writers.web.text",
       "page": "For Writers",
       "what": "Websites: line under the heading",
-      "text": "By an author and industry leading marketing technologist.\nQuotes on request, based on what you need.\n\nI use AI to help with the code, never for your words or your art.",
+      "text": "By an author and industry leading marketing technologist.\nQuotes on request, based on what you need.",
       "order": 50
     },
     {
@@ -766,8 +766,8 @@
       "key": "writers.web.button",
       "page": "For Writers",
       "what": "Websites: button",
-      "text": "Ask about your website",
-      "link": "#enquire",
+      "text": "Set up a call",
+      "link": "/for-writers?call#enquire",
       "order": 95
     },
     {
@@ -776,6 +776,20 @@
       "what": "Heading beside the enquiry form",
       "text": "Tell me what you’re working on",
       "order": 100
+    },
+    {
+      "key": "writers.call.title",
+      "page": "For Writers",
+      "what": "Heading beside the form, after Set up a call is pressed",
+      "text": "Set up a call",
+      "order": 102
+    },
+    {
+      "key": "writers.call.message",
+      "page": "For Writers",
+      "what": "Question over the message box, after Set up a call is pressed",
+      "text": "What do you need help with, and when suits you for a call?",
+      "order": 104
     },
     {
       "key": "feedback.title",

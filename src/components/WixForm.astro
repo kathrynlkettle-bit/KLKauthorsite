@@ -4,8 +4,8 @@
 import { getForm, type Raw } from '../lib/wix';
 import { componentOf, inputOf, settingsOf } from '../lib/forms';
 import { plainText, richText } from '../lib/richtext';
-interface Props { id: string; next?: string; labels?: string; choices?: string; buttonWidth?: string }
-const { id, next, labels = 'var(--ink)', choices = 'var(--ink)', buttonWidth } = Astro.props;
+interface Props { id: string; next?: string; topic?: string; messageLabel?: string; labels?: string; choices?: string; buttonWidth?: string }
+const { id, next, topic, messageLabel, labels = 'var(--ink)', choices = 'var(--ink)', buttonWidth } = Astro.props;
 const form = await getForm(id);
 const fields = new Map<string, Raw>((form.formFields as Raw[]).map((f) => [f.id, f]));
 const rows = ((form.steps ?? []) as Raw[]).flatMap((s, step) => ((s.layout?.large?.items ?? []) as Raw[]).map((i) => ({ ...i, step, row: i.row ?? 0, column: i.column ?? 0, field: fields.get(i.fieldId) })))
@@ -23,6 +23,7 @@ const auto: Raw = { CONTACTS_FIRST_NAME: 'given-name', CONTACTS_LAST_NAME: 'fami
     <input type="hidden" name="_form" value={id} />
     <input type="hidden" name="_back" value={Astro.url.pathname} />
     {next && <input type="hidden" name="_next" value={next} />}
+    {topic && <input type="hidden" name="_topic" value={topic} />}
     <p class="trap" aria-hidden="true"><label>Leave this empty <input name="_website" tabindex="-1" autocomplete="off" /></label></p>
     {rows.map(({ field, column, width }) => {
       const span = `grid-column:${column + 1}/span ${width ?? 12}`;
@@ -33,7 +34,7 @@ const auto: Raw = { CONTACTS_FIRST_NAME: 'given-name', CONTACTS_LAST_NAME: 'fami
         return <div class="note" style={span} set:html={richText(d.richContentOptions?.richContent)} />;
       }
       const s = settingsOf(input), c = componentOf(input), name = input.target, key = `${id.slice(0, 4)}-${name}`;
-      const label = plainText(s.label), required = !!input.required, kind = c.componentType;
+      const label = (name === 'message' && messageLabel) || plainText(s.label), required = !!input.required, kind = c.componentType;
       const help = plainText(s.description);
       const v = c.validation ?? {};
       const star = required && <span aria-hidden="true">*</span>;
