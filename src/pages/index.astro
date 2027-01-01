@@ -12,7 +12,7 @@ const [visit] = await quotes('Home page, top');
 const [praise] = await quotes('Home page, bottom');
 // Each book sits beside both ways in: shops from Site links, school links from Site text.
 const books = (await allBooks()).map((b) => ({ ...b, teach: [1, 2].map((n) => `${b.id}.teach.${n}`).filter((key) => w.plain(key)) }));
-const prices = [1, 2, 3].filter((n) => w.plain(`price.${n}.title`));
+const prices = [1, 2, 3, 4].filter((n) => w.plain(`price.${n}.title`));
 const quoted = (s: string) => (/^["“]/.test(s) ? s : `“${s}”`);
 ---
 <Base title="Home" bar>

@@ -4,7 +4,7 @@ import { away, books } from '../lib/books';
 import { words } from '../lib/content';
 const w = await words('home');
 const all = await books();
-const prices = [1, 2, 3].filter((n) => w.plain(`price.${n}.title`));
+const prices = [1, 2, 3, 4].filter((n) => w.plain(`price.${n}.title`));
 ---
 <aside class="bar" aria-label="Quick links">
   <div class="panel teach" id="bar-teach" hidden>
