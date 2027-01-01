@@ -4,13 +4,12 @@ import { away, books } from '../lib/books';
 import { words } from '../lib/content';
 const w = await words('home');
 const all = await books();
-const prices = [1, 2, 3, 4].filter((n) => w.plain(`price.${n}.title`));
 ---
 <aside class="bar" aria-label="Quick links">
   <div class="panel teach" id="bar-teach" hidden>
-    <ul class="costs">{prices.map((n) => <li><span set:html={w(`price.${n}.title`)} /> <strong set:html={w(`price.${n}.cost`)} /></li>)}</ul>
     <p class="acts">
       <a class="solid" href={w.link('visits.button')} set:html={w('visits.button')} />
+      <a href={w.link('visits.see')} set:html={w('visits.see')} />
       <a href={w.link('bar.lessons')} set:html={w('bar.lessons')} />
     </p>
   </div>
@@ -50,8 +49,6 @@ const prices = [1, 2, 3, 4].filter((n) => w.plain(`price.${n}.title`));
   .panel { max-height: calc(100dvh - 120px); overflow-y: auto; padding-block: 28px 20px; padding-right: 40px; }
   .panel:not([hidden]) { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: center; }
   ul, p { list-style: none; padding: 0; }
-  .costs { display: flex; flex-wrap: wrap; gap: 8px 32px; }
-  strong { font-weight: 600; }
   .acts { display: flex; flex-wrap: wrap; gap: 12px; }
   .acts a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 20px; border: 2px solid #000; font-weight: 600; text-decoration: none; }
   .acts .solid { background: #000; color: #fff; }
@@ -68,8 +65,7 @@ const prices = [1, 2, 3, 4].filter((n) => w.plain(`price.${n}.title`));
     button .display { font-size: 24px; }
     .panel { padding-block: 20px 14px; }
     .panel:not([hidden]) { gap: 18px; }
-    .costs { display: grid; gap: 4px; width: 100%; } .costs li { display: flex; justify-content: space-between; }
-    .acts, .acts a { width: 100%; } .acts a { justify-content: center; }
+      .acts, .acts a { width: 100%; } .acts a { justify-content: center; }
     .book { flex-basis: 100%; grid-template-columns: 64px 1fr; gap: 16px; }
   }
 </style>

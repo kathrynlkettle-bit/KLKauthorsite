@@ -12,7 +12,6 @@ const [visit] = await quotes('Home page, top');
 const [praise] = await quotes('Home page, bottom');
 // Each book sits beside both ways in: shops from Site links, school links from Site text.
 const books = (await allBooks()).map((b) => ({ ...b, teach: [1, 2].map((n) => `${b.id}.teach.${n}`).filter((key) => w.plain(key)) }));
-const prices = [1, 2, 3, 4].filter((n) => w.plain(`price.${n}.title`));
 const quoted = (s: string) => (/^["“]/.test(s) ? s : `“${s}”`);
 ---
 <Base title="Home" bar>
@@ -52,21 +51,15 @@ const quoted = (s: string) => (/^["“]/.test(s) ? s : `“${s}”`);
 
   <section class="visits">
     <div class="wide">
+      <h2 class="display" set:html={w('visits.title')} />
       <div>
-        <h2 class="display" set:html={w('visits.title')} />
         <p set:html={w('visits.text')} />
         {visit && <figure><blockquote>{quoted(visit.quote)}</blockquote><figcaption>{visit.who}</figcaption></figure>}
-        <a class="go" href={w.link('visits.button')} set:html={w('visits.button')} />
+        <p class="acts">
+          <a class="go" href={w.link('visits.button')} set:html={w('visits.button')} />
+          <a href={w.link('visits.see')} set:html={w('visits.see')} />
+        </p>
       </div>
-      <ul class="prices">
-        {prices.map((n) => (
-          <li>
-            <h3 class="display" set:html={w(`price.${n}.title`)} />
-            <p set:html={w(`price.${n}.text`)} />
-            <strong set:html={w(`price.${n}.cost`)} />
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 
@@ -120,15 +113,13 @@ const quoted = (s: string) => (/^["“]/.test(s) ? s : `“${s}”`);
   .book :focus-visible { outline-color: #fff; }
 
   .visits { background: var(--yellow); padding: 64px 0; }
-  .visits .wide { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
-  .visits h2 { font-size: 34px; line-height: 1.2; margin-bottom: 18px; }
+  .visits .wide { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: start; }
+  .visits h2 { font-size: 46px; line-height: 1.15; text-wrap: balance; }
   blockquote { font-size: 22px; line-height: 1.4; margin: 22px 0 6px; }
-  .go { display: inline-flex; align-items: center; min-height: 48px; margin-top: 24px; padding: 8px 22px; background: #000; color: #fff; font-weight: 600; text-decoration: none; }
+  .go { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 22px; background: #000; color: #fff; font-weight: 600; text-decoration: none; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 26px; } .acts a:not(.go) { padding: 10px 0; font-weight: 600; }
   .go:hover { background: var(--deep-teal); }
   .visits :focus-visible { outline-color: #000; }
-  .prices li { display: grid; grid-template-columns: 190px 1fr 110px; gap: 6px 28px; align-items: baseline; padding: 20px 0; border-top: 2px solid; }
-  .prices h3 { font-size: 25px; }
-  .prices strong { font-size: 17px; font-weight: 400; text-align: right; white-space: nowrap; }
 
   .about { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: start; padding-block: 72px; }
   .about h2, .news h2 { font-size: 38px; margin-bottom: 14px; }
@@ -152,9 +143,8 @@ const quoted = (s: string) => (/^["“]/.test(s) ? s : `“${s}”`);
     .pitch { grid-template-columns: 1fr 124px; gap: 18px; min-height: 0; } .pitch h2 { font-size: 31px; }
     .ways { gap: 20px; margin-top: 26px; }
     .play span { display: block; }
-    .visits { padding: 44px 0; } .visits .wide { gap: 28px; } .visits h2 { font-size: 29px; }
-    .prices li { grid-template-columns: 1fr auto; } .prices p { grid-column: 1 / -1; grid-row: 2; }
-    .about { grid-template-columns: 1fr; gap: 24px; padding-block: 48px; } .about > img { width: 180px; }
+    .visits { padding: 44px 0; } .visits .wide { gap: 28px; } .visits h2 { font-size: 32px; }
+      .about { grid-template-columns: 1fr; gap: 24px; padding-block: 48px; } .about > img { width: 180px; }
     .about h2, .news h2 { font-size: 32px; }
     .news ul { grid-template-columns: 1fr; gap: 0; }
     .news a { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--grey); }

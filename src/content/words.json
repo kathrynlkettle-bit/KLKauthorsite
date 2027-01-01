@@ -183,87 +183,95 @@
       "link": "/services-4"
     },
     {
+      "key": "home.visits.see",
+      "page": "Home",
+      "what": "School visits: link to the fees on Talks",
+      "text": "See visits and prices",
+      "order": 341,
+      "link": "/services-4#fees"
+    },
+    {
       "key": "home.price.1.title",
       "page": "Home",
       "what": "Prices: first name",
-      "text": "Online",
+      "text": "",
       "order": 350
     },
     {
       "key": "home.price.1.text",
       "page": "Home",
       "what": "Prices: first description",
-      "text": "45 minutes, anywhere. Great for tight budgets and World Book Day.",
+      "text": "",
       "order": 360
     },
     {
       "key": "home.price.1.cost",
       "page": "Home",
       "what": "Prices: first price",
-      "text": "£120",
+      "text": "",
       "order": 370
     },
     {
       "key": "home.price.2.title",
       "page": "Home",
       "what": "Prices: second name",
-      "text": "One hour in school",
+      "text": "",
       "order": 380
     },
     {
       "key": "home.price.2.text",
       "page": "Home",
       "what": "Prices: second description",
-      "text": "A talk with readings and Q&A, or one workshop.",
+      "text": "",
       "order": 390
     },
     {
       "key": "home.price.2.cost",
       "page": "Home",
       "what": "Prices: second price",
-      "text": "£100",
+      "text": "",
       "order": 400
     },
     {
       "key": "home.price.3.title",
       "page": "Home",
       "what": "Prices: third name",
-      "text": "Half day in school",
+      "text": "",
       "order": 410
     },
     {
       "key": "home.price.3.text",
       "page": "Home",
       "what": "Prices: third description",
-      "text": "An assembly and one workshop, or two workshops, plus a book signing.",
+      "text": "",
       "order": 420
     },
     {
       "key": "home.price.3.cost",
       "page": "Home",
       "what": "Prices: third price",
-      "text": "£275",
+      "text": "",
       "order": 430
     },
     {
       "key": "home.price.4.title",
       "page": "Home",
       "what": "Prices: fourth name",
-      "text": "Full day in school",
+      "text": "",
       "order": 432
     },
     {
       "key": "home.price.4.text",
       "page": "Home",
       "what": "Prices: fourth description",
-      "text": "One assembly plus up to three workshops, with a book signing.",
+      "text": "",
       "order": 434
     },
     {
       "key": "home.price.4.cost",
       "page": "Home",
       "what": "Prices: fourth price",
-      "text": "£450",
+      "text": "",
       "order": 436
     },
     {
@@ -605,10 +613,17 @@
       "order": 20
     },
     {
+      "key": "services.fees.title",
+      "page": "Talks, Workshops, More",
+      "what": "Fees: heading",
+      "text": "Fees",
+      "order": 21
+    },
+    {
       "key": "services.fees",
       "page": "Talks, Workshops, More",
-      "what": "Small print under the half-day and full-day visits",
-      "text": "Virtual events are £120 for 45 minutes. One-hour visits in person are £100.",
+      "what": "Fees: travel and notes under the prices",
+      "text": "Travel is charged at 45p per mile; overnight added for long distances.\nNew prices for 2027.",
       "order": 22
     },
     {
