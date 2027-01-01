@@ -696,7 +696,7 @@
       "key": "writers.web.text",
       "page": "For Writers",
       "what": "Websites: line under the heading",
-      "text": "By an author and industry leading marketing technologist.",
+      "text": "By an author and industry leading marketing technologist.\nQuotes on request, based on what you need.",
       "order": 50
     },
     {
@@ -717,7 +717,7 @@
       "key": "writers.web.1.cost",
       "page": "For Writers",
       "what": "Websites: package 1, price",
-      "text": "£195",
+      "text": "",
       "order": 64
     },
     {
@@ -738,7 +738,7 @@
       "key": "writers.web.2.cost",
       "page": "For Writers",
       "what": "Websites: package 2, price",
-      "text": "£950",
+      "text": "",
       "order": 74
     },
     {
@@ -759,7 +759,7 @@
       "key": "writers.web.3.cost",
       "page": "For Writers",
       "what": "Websites: package 3, price",
-      "text": "from £1,950",
+      "text": "",
       "order": 84
     },
     {
