@@ -1,8 +1,12 @@
-// The Cloudflare adapter writes its build for the `cf` tool. This describes the same build to
-// Wrangler, so Cloudflare's default deploy command (`npx wrangler deploy`) works too.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+// The Cloudflare adapter writes its build for the newer `cf` tool, and `npx wrangler deploy`, the
+// command Cloudflare runs by default, refuses to deploy while that folder exists. This moves the
+// finished worker to `.deploy` and describes it to Wrangler, with settings read from the build.
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 
-const build = '.cloudflare/output/v1/workers/default';
+const build = '.deploy';
+await rm(build, { recursive: true, force: true });
+await rename('.cloudflare/output/v1/workers/default', build);
+await rm('.cloudflare/output', { recursive: true });
 const worker = JSON.parse(await readFile(`${build}/worker.config.json`, 'utf8'));
 const bindings = Object.entries(worker.env ?? {});
 const named = (type) => bindings.filter(([, b]) => b.type === type).map(([binding]) => ({ binding }));
