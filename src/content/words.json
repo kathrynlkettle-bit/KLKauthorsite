@@ -1478,6 +1478,20 @@
       "what": "Item 5: text",
       "text": "A document including follow up links, info and worksheets for additional activies",
       "order": 140
+    },
+    {
+      "key": "shop.title",
+      "page": "Shop",
+      "what": "Heading",
+      "text": "Shop",
+      "order": 10
+    },
+    {
+      "key": "shop.dedicated",
+      "page": "Shop",
+      "what": "Line before the copies that need an event code",
+      "text": "Came to an event and missed out? You can order with your event code.",
+      "order": 20
     }
   ],
   "links": [
