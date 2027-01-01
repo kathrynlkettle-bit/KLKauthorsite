@@ -92,7 +92,7 @@
       "what": "Control Alter Delete: first button",
       "text": "Contact to book visit",
       "order": 50,
-      "link": "/"
+      "link": "/services-4"
     },
     {
       "key": "home.cad.press",
@@ -395,7 +395,7 @@
       "what": "After the event: box 3 button",
       "text": "Book",
       "order": 220,
-      "link": "/"
+      "link": "/services-4"
     },
     {
       "key": "support.bio.title",
@@ -1134,7 +1134,7 @@
     {
       "list": "Contact page icons",
       "label": "Instagram",
-      "link": "https://www.instagram.com/wix",
+      "link": "https://www.instagram.com/kl.kettle",
       "order": 40
     },
     {
@@ -1146,7 +1146,7 @@
     {
       "list": "Buy Control Alter Delete",
       "label": "Local Bookshops",
-      "link": "https://uk.bookshop.org/p/books/the-boy-i-am-k-l-kettle/2466542?ean=9781788951227",
+      "link": "https://uk.bookshop.org/p/books/control-alter-delete-k-l-kettle/7961722?ean=9781788951234",
       "order": 20
     },
     {

@@ -9,11 +9,16 @@ const waterstones = 'https://www.waterstones.com/book/the-boy-i-am/k-l-kettle/97
 const foyles = 'https://www.foyles.co.uk/book/the-boy-i-am/k-l-kettle/9781788951227';
 const bookshop = 'https://uk.bookshop.org/p/books/the-boy-i-am-k-l-kettle/2466542?ean=9781788951227';
 const amazon = 'https://www.amazon.co.uk/Boy-Am-K-L-Kettle/dp/1788951220';
+const cad = {
+  waterstones: 'https://www.waterstones.com/book/control-alter-delete/k-l-kettle/9781788951234',
+  foyles: 'https://www.foyles.co.uk/book/control-alter-delete/k-l-kettle/9781788951234',
+  amazon: 'https://www.amazon.co.uk/Control-Alter-Delete-K-Kettle/dp/1788951239',
+};
 const shops = [
-  { name: 'Waterstones', src: '/images/waterstones.jpg', href: waterstones, at: 'left:167px;top:95px', w: 408, h: 93 },
-  { name: 'Foyles', src: '/images/foyles.png', href: waterstones, at: 'left:225px;top:280px', w: 292, h: 67 },
+  { name: 'Waterstones', src: '/images/waterstones.jpg', href: cad.waterstones, at: 'left:167px;top:95px', w: 408, h: 93 },
+  { name: 'Foyles', src: '/images/foyles.png', href: cad.foyles, at: 'left:225px;top:280px', w: 292, h: 67 },
   { name: 'NetGalley', src: '/images/netgalley.jpg', at: 'left:685px;top:100px', w: 358, h: 67 },
-  { name: 'Amazon', src: '/images/amazon.png', href: amazon, stars: 5, at: 'left:748px;top:206px', w: 251, h: 76 },
+  { name: 'Amazon', src: '/images/amazon.png', href: cad.amazon, stars: 5, at: 'left:748px;top:206px', w: 251, h: 76 },
 ];
 const reviews = [
   { name: 'Waterstones', src: '/images/waterstones.jpg', href: waterstones, stars: 4.5, at: 'left:223px;top:32px', w: 408, h: 93 },
