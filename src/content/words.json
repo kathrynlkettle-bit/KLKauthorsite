@@ -183,87 +183,95 @@
       "link": "/services-4"
     },
     {
+      "key": "home.visits.see",
+      "page": "Home",
+      "what": "School visits: link to the fees on Talks",
+      "text": "See visits and prices",
+      "order": 341,
+      "link": "/services-4#fees"
+    },
+    {
       "key": "home.price.1.title",
       "page": "Home",
       "what": "Prices: first name",
-      "text": "Online",
+      "text": "",
       "order": 350
     },
     {
       "key": "home.price.1.text",
       "page": "Home",
       "what": "Prices: first description",
-      "text": "45 minutes, anywhere. Great for tight budgets and World Book Day.",
+      "text": "",
       "order": 360
     },
     {
       "key": "home.price.1.cost",
       "page": "Home",
       "what": "Prices: first price",
-      "text": "£120",
+      "text": "",
       "order": 370
     },
     {
       "key": "home.price.2.title",
       "page": "Home",
       "what": "Prices: second name",
-      "text": "One hour in school",
+      "text": "",
       "order": 380
     },
     {
       "key": "home.price.2.text",
       "page": "Home",
       "what": "Prices: second description",
-      "text": "A talk with readings and Q&A, or one workshop.",
+      "text": "",
       "order": 390
     },
     {
       "key": "home.price.2.cost",
       "page": "Home",
       "what": "Prices: second price",
-      "text": "£100",
+      "text": "",
       "order": 400
     },
     {
       "key": "home.price.3.title",
       "page": "Home",
       "what": "Prices: third name",
-      "text": "Half day in school",
+      "text": "",
       "order": 410
     },
     {
       "key": "home.price.3.text",
       "page": "Home",
       "what": "Prices: third description",
-      "text": "An assembly and one workshop, or two workshops, plus a book signing.",
+      "text": "",
       "order": 420
     },
     {
       "key": "home.price.3.cost",
       "page": "Home",
       "what": "Prices: third price",
-      "text": "£275",
+      "text": "",
       "order": 430
     },
     {
       "key": "home.price.4.title",
       "page": "Home",
       "what": "Prices: fourth name",
-      "text": "Full day in school",
+      "text": "",
       "order": 432
     },
     {
       "key": "home.price.4.text",
       "page": "Home",
       "what": "Prices: fourth description",
-      "text": "One assembly plus up to three workshops, with a book signing.",
+      "text": "",
       "order": 434
     },
     {
       "key": "home.price.4.cost",
       "page": "Home",
       "what": "Prices: fourth price",
-      "text": "£450",
+      "text": "",
       "order": 436
     },
     {
@@ -328,7 +336,7 @@
       "key": "home.bar.read.hint",
       "page": "Home",
       "what": "Bottom bar: under the second choice",
-      "text": "Two books, where to buy them",
+      "text": "Where to buy my books",
       "order": 540
     },
     {
@@ -601,8 +609,22 @@
       "key": "services.intro",
       "page": "Talks, Workshops, More",
       "what": "Introduction",
-      "text": "Looking to book a talk, workshop, or a full author visit for your school, library, or festival? Get in touch and I'll help you find the right fit. I work with SOA recommended rates for events and travel. Virtual events for £120/45 mins, £100 for 1hour in person visits, half-day visits are £275 and full-day visits are £450.",
+      "text": "Looking to book a talk, workshop, or a full author visit for your school, library, or festival? Get in touch and I'll help you find the right fit. I work with SOA recommended rates for events and travel.",
       "order": 20
+    },
+    {
+      "key": "services.fees.title",
+      "page": "Talks, Workshops, More",
+      "what": "Fees: heading",
+      "text": "Fees",
+      "order": 21
+    },
+    {
+      "key": "services.fees",
+      "page": "Talks, Workshops, More",
+      "what": "Fees: travel and notes under the prices",
+      "text": "Travel is charged at 45p per mile; overnight added for long distances.\nNew prices for 2027.",
+      "order": 22
     },
     {
       "key": "services.book",
@@ -654,6 +676,142 @@
       "what": "Heading beside the form",
       "text": "Testimonial/Feedback",
       "order": 30
+    },
+    {
+      "key": "writers.jump.1",
+      "page": "For Writers",
+      "what": "Top button: editorial services",
+      "text": "Editorial services",
+      "link": "#editorial",
+      "order": 22
+    },
+    {
+      "key": "writers.jump.2",
+      "page": "For Writers",
+      "what": "Top button: websites and marketing",
+      "text": "Websites and marketing",
+      "link": "#websites",
+      "order": 24
+    },
+    {
+      "key": "writers.services.title",
+      "page": "For Writers",
+      "what": "Heading above the editorial services",
+      "text": "Editorial services",
+      "order": 26
+    },
+    {
+      "key": "writers.ask",
+      "page": "For Writers",
+      "what": "Shown in place of a price when a service has none",
+      "text": "Get in touch",
+      "order": 28
+    },
+    {
+      "key": "writers.web.title",
+      "page": "For Writers",
+      "what": "Websites: heading",
+      "text": "Website design and low-cost marketing set-up for authors",
+      "order": 40
+    },
+    {
+      "key": "writers.web.text",
+      "page": "For Writers",
+      "what": "Websites: line under the heading",
+      "text": "By an author and industry leading marketing technologist.\nQuotes on request, based on what you need.",
+      "order": 50
+    },
+    {
+      "key": "writers.web.1.title",
+      "page": "For Writers",
+      "what": "Websites: package 1, name",
+      "text": "Site and marketing check-up",
+      "order": 60
+    },
+    {
+      "key": "writers.web.1.text",
+      "page": "For Writers",
+      "what": "Websites: package 1, what you get",
+      "text": "A 90-minute call and a prioritised fix list.",
+      "order": 62
+    },
+    {
+      "key": "writers.web.1.cost",
+      "page": "For Writers",
+      "what": "Websites: package 1, price",
+      "text": "",
+      "order": 64
+    },
+    {
+      "key": "writers.web.2.title",
+      "page": "For Writers",
+      "what": "Websites: package 2, name",
+      "text": "Launch set-up",
+      "order": 70
+    },
+    {
+      "key": "writers.web.2.text",
+      "page": "For Writers",
+      "what": "Websites: package 2, what you get",
+      "text": "A small site, mailing list, tracked links and basic search set-up.",
+      "order": 72
+    },
+    {
+      "key": "writers.web.2.cost",
+      "page": "For Writers",
+      "what": "Websites: package 2, price",
+      "text": "",
+      "order": 74
+    },
+    {
+      "key": "writers.web.3.title",
+      "page": "For Writers",
+      "what": "Websites: package 3, name",
+      "text": "Full redesign",
+      "order": 80
+    },
+    {
+      "key": "writers.web.3.text",
+      "page": "For Writers",
+      "what": "Websites: package 3, what you get",
+      "text": "The whole site, a page per book and marketing set-up.",
+      "order": 82
+    },
+    {
+      "key": "writers.web.3.cost",
+      "page": "For Writers",
+      "what": "Websites: package 3, price",
+      "text": "",
+      "order": 84
+    },
+    {
+      "key": "writers.web.button",
+      "page": "For Writers",
+      "what": "Websites: button",
+      "text": "Set up a call",
+      "link": "/for-writers?call#enquire",
+      "order": 95
+    },
+    {
+      "key": "writers.enquire.title",
+      "page": "For Writers",
+      "what": "Heading beside the enquiry form",
+      "text": "Tell me what you’re working on",
+      "order": 100
+    },
+    {
+      "key": "writers.call.title",
+      "page": "For Writers",
+      "what": "Heading beside the form, after Set up a call is pressed",
+      "text": "Set up a call",
+      "order": 102
+    },
+    {
+      "key": "writers.call.message",
+      "page": "For Writers",
+      "what": "Question over the message box, after Set up a call is pressed",
+      "text": "What do you need help with, and when suits you for a call?",
+      "order": 104
     },
     {
       "key": "feedback.title",
