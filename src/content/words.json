@@ -65,13 +65,6 @@
       "order": 200
     },
     {
-      "key": "home.top.text",
-      "page": "Home",
-      "what": "Top: line beside the heading",
-      "text": "The kind of books that hand teenagers the big questions and trust them to wrestle with the answers.",
-      "order": 210
-    },
-    {
       "key": "home.read.title",
       "page": "Home",
       "what": "Both books: heading over the shops",
@@ -91,13 +84,6 @@
       "what": "Control Alter Delete panel: question",
       "text": "A beautiful untrue life, or a broken true one?",
       "order": 240
-    },
-    {
-      "key": "home.cad.hook",
-      "page": "Home",
-      "what": "Control Alter Delete panel: line under the question",
-      "text": "Hal is living a fairy tale – almost.",
-      "order": 250
     },
     {
       "key": "home.cad.teach.1",
@@ -123,13 +109,6 @@
       "order": 280
     },
     {
-      "key": "home.boy.hook",
-      "page": "Home",
-      "what": "The Boy I Am panel: line under the question",
-      "text": "They say we're dangerous. But we're not that different.",
-      "order": 290
-    },
-    {
       "key": "home.boy.teach.1",
       "page": "Home",
       "what": "The Boy I Am panel: first school link",
@@ -153,13 +132,6 @@
       "order": 320
     },
     {
-      "key": "home.visits.text",
-      "page": "Home",
-      "what": "School visits: text",
-      "text": "Part storytelling, part how-a-book-gets-made, part honest conversation about the ideas that actually matter to your students.",
-      "order": 330
-    },
-    {
       "key": "home.visits.button",
       "page": "Home",
       "what": "School visits: button",
@@ -173,13 +145,6 @@
       "what": "Prices: first name",
       "text": "Online",
       "order": 350
-    },
-    {
-      "key": "home.price.1.text",
-      "page": "Home",
-      "what": "Prices: first description",
-      "text": "45 minutes, anywhere. Great for tight budgets and World Book Day.",
-      "order": 360
     },
     {
       "key": "home.price.1.cost",
@@ -196,13 +161,6 @@
       "order": 380
     },
     {
-      "key": "home.price.2.text",
-      "page": "Home",
-      "what": "Prices: second description",
-      "text": "A talk with readings and Q&A, or one workshop.",
-      "order": 390
-    },
-    {
       "key": "home.price.2.cost",
       "page": "Home",
       "what": "Prices: second price",
@@ -217,18 +175,18 @@
       "order": 410
     },
     {
-      "key": "home.price.3.text",
-      "page": "Home",
-      "what": "Prices: third description",
-      "text": "Assembly, workshops and a book signing, tailored to your year groups. (Rate provisional.)",
-      "order": 420
-    },
-    {
       "key": "home.price.3.cost",
       "page": "Home",
       "what": "Prices: third price",
       "text": "from £275",
       "order": 430
+    },
+    {
+      "key": "home.price.note",
+      "page": "Home",
+      "what": "Prices: small note underneath",
+      "text": "Half and full day rate provisional.",
+      "order": 435
     },
     {
       "key": "home.about.title",
