@@ -60,7 +60,7 @@
     {
       "key": "home.hero.title",
       "page": "Home",
-      "what": "Top banner: heading. **Bold** is the red part",
+      "what": "Top banner: heading. **Bold** goes on its own line on computers",
       "text": "Stories that start **something**",
       "order": 10
     },
