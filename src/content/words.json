@@ -1872,6 +1872,35 @@
       "what": "Form: text",
       "text": "Tell me your dates, your audience and what you have in mind.",
       "order": 220
+    },
+    {
+      "key": "podcast.text",
+      "page": "Podcasts",
+      "what": "Videos: podcast invitation",
+      "text": "Want me on your podcast?",
+      "order": 10
+    },
+    {
+      "key": "podcast.button",
+      "page": "Podcasts",
+      "what": "Videos: podcast button",
+      "text": "Invite me",
+      "order": 20,
+      "link": "/contact-8?podcast#write"
+    },
+    {
+      "key": "podcast.title",
+      "page": "Podcasts",
+      "what": "Contact form: podcast heading",
+      "text": "Invite me onto your podcast",
+      "order": 30
+    },
+    {
+      "key": "podcast.message",
+      "page": "Podcasts",
+      "what": "Contact form: podcast question",
+      "text": "What's your podcast about, who listens, and what would you like to talk about?",
+      "order": 40
     }
   ],
   "links": [

@@ -1,8 +1,10 @@
 ---
 // Videos of Kat speaking. Nothing comes from YouTube until someone presses play.
+import { words } from '../lib/content';
 import { videos, VIDEO_LISTS } from '../lib/videos';
 interface Props { list: (typeof VIDEO_LISTS)[number]; title: string }
 const list = await videos(Astro.props.list);
+const w = await words('podcast');
 ---
 {list.length > 0 && (
   <section class="watch" id="watch">
@@ -18,6 +20,7 @@ const list = await videos(Astro.props.list);
           </li>
         ))}
       </ul>
+      {w.plain('text') && <p class="invite"><Fragment set:html={w('text')} /> <a href={w.link('button')} set:html={w('button')} /></p>}
     </div>
   </section>
 )}
@@ -57,11 +60,15 @@ const list = await videos(Astro.props.list);
   .play:hover .name { text-decoration: underline; }
   .watch :global(.name) { display: block; margin-top: 14px; font-size: 21px; font-weight: 600; }
   .watch :global(iframe) { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+  .invite { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 48px; font-size: 21px; }
+  .one .invite { grid-column: 2; margin-top: 0; }
+  .invite a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 22px; background: #fff; color: #000; font-size: 18px; font-weight: 600; text-decoration: none; }
+  .invite a:hover { background: var(--yellow); }
   .watch :focus-visible { outline-color: #fff; }
   @media (max-width: 750px) {
     .watch { padding: 52px 0; } .wide { padding-inline: 22px; } h2 { font-size: 34px; }
     ul, .one, .three ul { grid-template-columns: 1fr; } .three li:first-child { grid-row: auto; } .one { gap: 24px; }
     .still svg { width: 60px; height: 60px; padding: 14px; }
-    .watch :global(.name) { font-size: 19px; }
+    .watch :global(.name), .invite { font-size: 19px; } .one .invite { grid-column: 1; } .invite { margin-top: 40px; }
   }
 </style>

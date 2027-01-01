@@ -22,6 +22,7 @@ const auto: Raw = { CONTACTS_FIRST_NAME: 'given-name', CONTACTS_LAST_NAME: 'fami
   <form class="wix-form" id={`form-${id}`} method="post" action="/api/form" enctype="multipart/form-data" data-thanks={thanks} style={`--label:${labels};--choice:${choices};--button:${buttonWidth ?? 'auto'}`}>
     <input type="hidden" name="_form" value={id} />
     <input type="hidden" name="_back" value={Astro.url.pathname} />
+    <input type="hidden" name="_shown" value={Date.now()} />
     {next && <input type="hidden" name="_next" value={next} />}
     {topic && <input type="hidden" name="_topic" value={topic} />}
     <p class="trap" aria-hidden="true"><label>Leave this empty <input name="_website" tabindex="-1" autocomplete="off" /></label></p>
