@@ -703,21 +703,21 @@
       "key": "writers.web.1.title",
       "page": "For Writers",
       "what": "Websites: package 1, name",
-      "text": "Website check-up",
+      "text": "Site and marketing check-up",
       "order": 60
     },
     {
       "key": "writers.web.1.text",
       "page": "For Writers",
       "what": "Websites: package 1, what you get",
-      "text": "A review of the site you have, with a list of what to fix first.",
+      "text": "A 90-minute call and a prioritised fix list.",
       "order": 62
     },
     {
       "key": "writers.web.1.cost",
       "page": "For Writers",
       "what": "Websites: package 1, price",
-      "text": "Price to come",
+      "text": "£195",
       "order": 64
     },
     {
@@ -731,14 +731,14 @@
       "key": "writers.web.2.text",
       "page": "For Writers",
       "what": "Websites: package 2, what you get",
-      "text": "A new author website and the basic marketing to go with it, set up for you.",
+      "text": "A small site, mailing list, tracked links and basic search set-up.",
       "order": 72
     },
     {
       "key": "writers.web.2.cost",
       "page": "For Writers",
       "what": "Websites: package 2, price",
-      "text": "Price to come",
+      "text": "£950",
       "order": 74
     },
     {
@@ -752,22 +752,15 @@
       "key": "writers.web.3.text",
       "page": "For Writers",
       "what": "Websites: package 3, what you get",
-      "text": "Your existing site redesigned and rebuilt, with your marketing set up alongside it.",
+      "text": "The whole site, a page per book, marketing set-up and a training session.",
       "order": 82
     },
     {
       "key": "writers.web.3.cost",
       "page": "For Writers",
       "what": "Websites: package 3, price",
-      "text": "Price to come",
+      "text": "from £1,950",
       "order": 84
-    },
-    {
-      "key": "writers.web.care",
-      "page": "For Writers",
-      "what": "Websites: line about ongoing care",
-      "text": "Ongoing care is available once your site is live. Price to come.",
-      "order": 90
     },
     {
       "key": "writers.web.button",
