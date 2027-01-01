@@ -1,34 +1,103 @@
 ---
 import Base from '../layouts/Base.astro';
-import TalkCards from '../components/TalkCards.astro';
+import ChoiceBar from '../components/ChoiceBar.astro';
 import WixForm from '../components/WixForm.astro';
-import { FORMS } from '../lib/wix';
+import { FORMS, img, listTalks } from '../lib/wix';
 import { words } from '../lib/content';
 const w = await words('services');
+const home = await words('home');
+// The "Talks" list in the Wix dashboard. Half-day and full-day visits lead; every other session follows.
+const talks = await listTalks('Schools & Festivals');
+const isVisit = (t: (typeof talks)[number]) => /\bday visit/i.test(t.title);
+const visits = talks.filter(isVisit);
+const sessions = talks.filter((t) => !isVisit(t));
 ---
-<Base title="Talks, Workshops, More">
+<Base title="Talks, Workshops, More" bar>
   <section class="top">
-    <div>
-      <h1 set:html={w('title')} />
-      <div class="row"><p set:html={w('intro')} /><a class="btn teal" href={w.link('book')} set:html={w('book')} /></div>
-      <div class="row"><p set:html={w('help')} /><a class="btn teal" href={w.link('help.button')} set:html={w('help.button')} /></div>
+    <div class="wide">
+      <h1 class="display" set:html={w('title')} />
+      <p set:html={w('intro')} />
+      <a class="go" href={w.link('book')} set:html={w('book')} />
     </div>
   </section>
-  <TalkCards group="Schools & Festivals" />
-  <section class="book" id="book">
-    <div><h2 set:html={w('form.title')} /><div class="box"><WixForm id={FORMS.enquiry} /></div></div>
+
+  {visits.length > 0 && (
+    <section class="visits" aria-label="Half-day and full-day visits">
+      <ul class="wide">
+        {visits.map((t) => (
+          <li>
+            <h2 class="display">{t.title}</h2>
+            <strong set:html={home('price.3.cost')} />
+            <p>{t.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="sessions" aria-label="Talks and workshops">
+    <ul class="wide">
+      {sessions.map((t) => (
+        <li>
+          <img src={img(t.image, 280, 280)} alt="" width="140" height="140" loading="lazy" />
+          <div><h2 class="display">{t.title}</h2><p>{t.description}</p></div>
+        </li>
+      ))}
+    </ul>
   </section>
+
+  <section class="book" id="book">
+    <div class="wide">
+      <div>
+        <h2 class="display" set:html={w('form.title')} />
+        <div class="help">
+          <p set:html={w('help')} />
+          <a href={w.link('help.button')} set:html={w('help.button')} />
+        </div>
+      </div>
+      <div class="form"><WixForm id={FORMS.enquiry} /></div>
+    </div>
+  </section>
+  <ChoiceBar />
 </Base>
 <style>
-  .top { background: var(--pink); }
-  .top > div { width: 1200px; max-width: 100%; margin: 0 auto; background: #fff; padding: 80px 100px 32px 132px; }
-  h1 { margin-bottom: 40px; }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 40px; margin-bottom: 29px; }
-  .row p { width: 715px; font-size: 16px; line-height: 28.8px; }
-  .row .btn { width: 171px; height: 48px; flex: none; }
-  .book { background: var(--gold); padding: 14px 0 54px; }
-  .book > div { width: 930px; max-width: calc(100% - 40px); margin: 0 auto; }
-  .book h2 { font-size: 88px; line-height: 1.33; color: var(--heading); margin-bottom: 18px; margin-left: -8px; }
-  .box { width: 914px; max-width: 100%; background: #fff; padding: 24px; }
-  @media (max-width: 960px) { .top > div { padding: 32px 24px; } .row { display: block; } .row p { width: auto; font-size: 18px; line-height: 1.9; } .row .btn { margin: 20px auto 0; display: flex; } .book h2 { font-size: 40px; margin-left: 0; } }
+  .wide { max-width: 1160px; margin-inline: auto; padding-inline: 40px; }
+  h1, h2 { line-height: 1.12; text-wrap: balance; }
+  section { line-height: 1.55; }
+  ul { list-style: none; }
+
+  .top { background: #000; color: #fff; padding: 64px 0 80px; }
+  .top h1 { font-size: 60px; }
+  .top p { margin-top: 24px; max-width: 62ch; font-size: 21px; }
+  .go { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 140px; margin-top: 32px; padding: 8px 22px; background: #fff; color: #000; font-weight: 600; text-decoration: none; }
+  .go:hover { background: var(--yellow); }
+  .top :focus-visible { outline-color: #fff; }
+
+  .visits { background: var(--yellow); color: #000; padding: 72px 0; }
+  .visits ul { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+  .visits li { padding-top: 20px; border-top: 2px solid; }
+  .visits h2 { font-size: 40px; }
+  strong { display: block; margin: 8px 0 14px; font-size: 24px; font-weight: 600; }
+
+  .sessions { padding: 76px 0; }
+  .sessions ul { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 64px; }
+  .sessions li { display: grid; grid-template-columns: 140px 1fr; gap: 24px; align-items: start; }
+  .sessions img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  .sessions h2 { font-size: 27px; margin-bottom: 10px; }
+
+  .book { border-top: 2px solid #000; padding: 76px 0 84px; }
+  .book .wide { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px 80px; align-items: start; }
+  .book h2 { font-size: 48px; }
+  .help { margin-top: 32px; }
+  .help a { display: inline-flex; align-items: center; min-height: 48px; margin-top: 18px; padding: 8px 22px; border: 2px solid #000; font-weight: 600; text-decoration: none; }
+  .help a:hover { text-decoration: underline; }
+
+  @media (max-width: 1000px) { .sessions ul { grid-template-columns: 1fr; } .book .wide { grid-template-columns: 1fr; } }
+  @media (max-width: 750px) {
+    .wide { padding-inline: 22px; }
+    .top { padding: 32px 0 52px; } .top h1 { font-size: 42px; } .top p { font-size: 19px; }
+    .visits, .sessions, .book { padding: 52px 0; }
+    .visits ul { grid-template-columns: 1fr; } .visits h2, .book h2 { font-size: 34px; }
+    .sessions ul { gap: 36px; } .sessions li { grid-template-columns: 84px 1fr; gap: 18px; } .sessions h2 { font-size: 25px; }
+  }
 </style>
