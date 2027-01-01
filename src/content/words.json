@@ -851,8 +851,15 @@
       "key": "calendar.title",
       "page": "Calendar",
       "what": "Heading",
-      "text": "Coming Up Next",
+      "text": "Events",
       "order": 10
+    },
+    {
+      "key": "calendar.summary",
+      "page": "Calendar",
+      "what": "Summary box under the heading. Empty it to hide the box",
+      "text": "I don't have any events planned for 2027 yet. The ones below have already happened.\n\nWant me at your school, library or festival? [Book an author visit](/services-4)",
+      "order": 15
     },
     {
       "key": "calendar.none",

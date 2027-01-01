@@ -133,8 +133,11 @@ export function eventDates(event: Raw) {
   const day = { day: 'numeric', month: 'short', year: 'numeric' } as const;
   const end = s.hideEndDate || !s.endDate ? '' :
     ` – ${fmt(s.endDate, day) === fmt(s.startDate, day) ? '' : `${fmt(s.endDate, day)}, `}${fmt(s.endDate, time)}`;
+  // Show the year unless it is this year, so past events don't look like upcoming ones.
+  const year = (iso: string) => fmt(iso, { year: 'numeric' });
+  const showYear = year(s.startDate) === year(new Date().toISOString()) ? {} : { year: 'numeric' as const };
   return {
-    short: fmt(s.startDate, { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''),
+    short: fmt(s.startDate, { weekday: 'short', day: 'numeric', month: 'short', ...showYear }).replace(',', ''),
     long: `${fmt(s.startDate, day)}, ${fmt(s.startDate, time)}${end}`,
   };
 }
