@@ -17,6 +17,7 @@ const packages = [1, 2, 3].filter((n) => w.plain(`web.${n}.title`));
       <p set:html={lead} />
       <ul class="jump">{[1, 2].map((n) => <li><a href={w.link(`jump.${n}`)} set:html={w(`jump.${n}`)} /></li>)}</ul>
     </div>
+    <img src="/images/kat-writers.webp" width="1000" height="1072" alt="K.L. Kettle" />
   </section>
 
   <section class="services" id="editorial">
@@ -74,7 +75,9 @@ const packages = [1, 2, 3].filter((n) => w.plain(`web.${n}.title`));
   ul { list-style: none; padding: 0; }
   strong { font-size: 21px; font-weight: 600; white-space: nowrap; }
 
-  .top { background: #000; color: #fff; padding: 64px 0 80px; }
+  .top { display: grid; grid-template-columns: 1fr 36%; background: var(--pink); color: #fff; }
+  .top .wide { width: 100%; max-width: none; padding: 72px 56px 84px max(40px, calc(50vw - 540px)); align-self: center; }
+  .top img { width: 100%; height: 100%; min-height: 100%; object-fit: cover; object-position: 50% 20%; clip-path: ellipse(100% 118% at 100% 18%); }
   .top h1 { font-size: 60px; }
   .top p { margin-top: 24px; max-width: 62ch; font-size: 21px; }
   .jump { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -87,7 +90,7 @@ const packages = [1, 2, 3].filter((n) => w.plain(`web.${n}.title`));
   .services .wide { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px 72px; align-items: start; }
   .services h2, .web h2, .enquire h2 { font-size: 48px; }
   .services h2 + p { margin-top: 18px; }
-  .services li { display: grid; grid-template-columns: 1fr auto; gap: 8px 28px; align-items: baseline; padding: 22px 0 24px; border-top: 2px solid #000; }
+  .services li { display: grid; grid-template-columns: 1fr auto; gap: 8px 28px; align-items: baseline; padding: 22px 0 24px; border-top: 4px solid var(--pink); }
   h3 { font-size: 27px; }
   li p { grid-column: 1 / -1; max-width: 62ch; }
 
@@ -101,15 +104,15 @@ const packages = [1, 2, 3].filter((n) => w.plain(`web.${n}.title`));
   .go { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 22px; background: #fff; color: #000; font-weight: 600; text-decoration: none; }
   .go:hover { background: var(--yellow); }
 
-  .enquire { padding: 76px 0 84px; }
+  .enquire { background: var(--yellow); padding: 76px 0 84px; }
   .enquire .wide { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px 72px; align-items: start; }
   details { margin-top: 48px; border-top: 2px solid #000; }
   summary { padding: 16px 0; font-weight: 600; cursor: pointer; }
 
-  @media (max-width: 1000px) { .services .wide, .enquire .wide, .web ul { grid-template-columns: 1fr; } .web ul { gap: 32px; } }
+  @media (max-width: 1000px) { .top { grid-template-columns: 1fr; } .top .wide { padding: 48px 40px 56px; } .top img { height: 380px; min-height: 0; clip-path: ellipse(85% 100% at 62% 100%); } .services .wide, .enquire .wide, .web ul { grid-template-columns: 1fr; } .web ul { gap: 32px; } }
   @media (max-width: 750px) {
     .wide { padding-inline: 22px; }
-    .top { padding: 32px 0 52px; } .top h1 { font-size: 42px; } .top p { font-size: 19px; }
+    .top .wide { padding: 32px 22px 44px; } .top img { height: 300px; } .top h1 { font-size: 42px; } .top p { font-size: 19px; }
     .jump { display: grid; }
     .services, .web, .enquire { padding: 52px 0; }
     .services h2, .web h2, .enquire h2 { font-size: 34px; } h3 { font-size: 25px; }
