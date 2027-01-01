@@ -145,8 +145,12 @@ export function eventDates(event: Raw) {
   // Show the year unless it is this year, so past events don't look like upcoming ones.
   const year = (iso: string) => fmt(iso, { year: 'numeric' });
   const showYear = year(s.startDate) === year(new Date().toISOString()) ? {} : { year: 'numeric' as const };
+  // A convention that ran for several days shows as its month once it's over.
+  const severalDays = Boolean(s.endDate) && fmt(s.endDate, day) !== fmt(s.startDate, day);
   return {
-    short: fmt(s.startDate, { weekday: 'short', day: 'numeric', month: 'short', ...showYear }).replace(',', ''),
+    short: severalDays && eventOver(event)
+      ? fmt(s.startDate, { month: 'long', year: 'numeric' })
+      : fmt(s.startDate, { weekday: 'short', day: 'numeric', month: 'short', ...showYear }).replace(',', ''),
     long: `${fmt(s.startDate, day)}, ${fmt(s.startDate, time)}${end}`,
   };
 }
