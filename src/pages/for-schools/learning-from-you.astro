@@ -1,11 +1,12 @@
 ---
+// Hidden at Kat's request: not in the menu or search engines, but the address must keep working.
 import Base from '../../layouts/Base.astro';
 import WixForm from '../../components/WixForm.astro';
 import { FORMS } from '../../lib/wix';
 import { words } from '../../lib/content';
 const w = await words('learning');
 ---
-<Base title="Learning from you">
+<Base title="Learning from you" noindex>
   <section class="top">
     <div class="wrap">
       <h1 set:html={w('title')} />

@@ -645,14 +645,14 @@
       "key": "services.help",
       "page": "Talks, Workshops, More",
       "what": "Already booked: text",
-      "text": "Already booked an event and looking for support info, materials, press/promo and more?\nClick the button here for more info.",
+      "text": "",
       "order": 40
     },
     {
       "key": "services.help.button",
       "page": "Talks, Workshops, More",
       "what": "Already booked: button",
-      "text": "Event help",
+      "text": "",
       "order": 50,
       "link": "/event-support"
     },
@@ -1357,7 +1357,7 @@
       "what": "Dark panel: button",
       "text": "Tell me what you need",
       "order": 40,
-      "link": "/for-schools/learning-from-you"
+      "link": "/contact-8"
     },
     {
       "key": "schools.room.title",
@@ -1857,7 +1857,7 @@
       "what": "About: button",
       "text": "Bio, photos and covers",
       "order": 200,
-      "link": "/event-support"
+      "link": "/_files/archives/e9101d_674f0cd3e5a14298b975b742cd8e6ece.zip"
     },
     {
       "key": "festivals.form.title",
@@ -1924,13 +1924,13 @@
       "order": 10
     },
     {
-      "list": "Menu under For Schools",
+      "list": "Hidden (was Menu under For Schools)",
       "label": "After booking",
       "link": "/event-support",
       "order": 20
     },
     {
-      "list": "Menu under For Schools",
+      "list": "Hidden (was Menu under For Schools)",
       "label": "Learning from you",
       "link": "/for-schools/learning-from-you",
       "order": 30
@@ -2080,7 +2080,7 @@
       "order": 20
     },
     {
-      "list": "For Schools top buttons",
+      "list": "Hidden (was For Schools top buttons)",
       "label": "What you need",
       "link": "/for-schools/learning-from-you",
       "order": 30
