@@ -193,7 +193,7 @@
       "key": "home.price.1.text",
       "page": "Home",
       "what": "Prices: first description",
-      "text": "45 minutes, anywhere. Great for tight budgets and World Book Day.",
+      "text": "Up to 60 minutes, anywhere. Great for tight budgets and World Book Day.",
       "order": 360
     },
     {
@@ -207,21 +207,21 @@
       "key": "home.price.2.title",
       "page": "Home",
       "what": "Prices: second name",
-      "text": "One hour in school",
+      "text": "",
       "order": 380
     },
     {
       "key": "home.price.2.text",
       "page": "Home",
       "what": "Prices: second description",
-      "text": "A talk with readings and Q&A, or one workshop.",
+      "text": "",
       "order": 390
     },
     {
       "key": "home.price.2.cost",
       "page": "Home",
       "what": "Prices: second price",
-      "text": "£100",
+      "text": "",
       "order": 400
     },
     {
@@ -608,7 +608,7 @@
       "key": "services.fees",
       "page": "Talks, Workshops, More",
       "what": "Small print under the half-day and full-day visits",
-      "text": "Virtual events are £120 for 45 minutes. One-hour visits in person are £100.",
+      "text": "Virtual events are £120 for up to 60 minutes.",
       "order": 22
     },
     {
