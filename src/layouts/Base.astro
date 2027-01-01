@@ -21,7 +21,6 @@ const within = (item: { href?: string; children: { href?: string }[] }) =>
   path === item.href || item.children.some((c) => c.href === path) ? 'page' : undefined;
 const heading = fullTitle ?? `${title} | ${site.title}`;
 const basket = Number(Astro.cookies.get('klk_basket')?.value) || 0;
-const video = 'https://video.wixstatic.com/video/e9101d_d889246e564c445591745783a51b1e1e/480p/mp4/file.mp4';
 ---
 <!doctype html>
 <html lang="en">
@@ -44,7 +43,6 @@ const video = 'https://video.wixstatic.com/video/e9101d_d889246e564c445591745783
       <a class="skip" href="#main">Skip to content</a>
       <header class="site-header">
         <p class="wordmark">
-          <video muted loop playsinline autoplay src={video} aria-hidden="true" tabindex="-1"></video>
           <a href="/">{w.plain('wordmark')}</a>
         </p>
         <p class="tagline" set:html={w('tagline')} />
@@ -85,7 +83,6 @@ const video = 'https://video.wixstatic.com/video/e9101d_d889246e564c445591745783
         const menu = document.querySelector('.menu'), phone = matchMedia('(max-width: 750px)');
         const set = () => menu && (menu.open = !phone.matches);
         set(); phone.addEventListener('change', set);
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.wordmark video')?.remove();
       })();
     </script>
   </body>
