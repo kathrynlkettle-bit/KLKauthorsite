@@ -17,7 +17,7 @@ const praise = (await quotes('Control Alter Delete')).find((q) => q.who.includes
         <p set:html={w('intro')} />
         <a class="go" href={w.link('invite')} set:html={w('invite')} />
       </div>
-      <img src="/images/headshot-1.jpg" alt="K.L. Kettle" width="1492" height="1600" />
+      <img src="/images/mcm-panel.jpg" alt="A panel on stage at MCM Comic Con London, with one of the speakers talking into a microphone" width="1179" height="757" />
     </div>
   </section>
 
@@ -58,6 +58,7 @@ const praise = (await quotes('Control Alter Delete')).find((q) => q.who.includes
 
   <section class="about">
     <div class="wide">
+      <img class="me" src="/images/headshot-1.jpg" alt="K.L. Kettle" width="1492" height="1600" loading="lazy" />
       <div>
         <h2 class="display" set:html={w('about.title')} />
         {w.paras('about.text').map((p) => <p set:html={p} />)}
@@ -88,10 +89,10 @@ const praise = (await quotes('Control Alter Delete')).find((q) => q.who.includes
   .go:hover { background: var(--deep-teal); }
 
   .top { background: #000; color: #fff; padding: 64px 0 80px; }
-  .top .wide { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px 80px; align-items: center; }
+  .top .wide { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px 64px; align-items: center; }
   .top h1 { font-size: 60px; }
   .top p { margin-top: 24px; font-size: 21px; }
-  .top img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .top img { display: block; width: 100%; }
   .top .go { background: #fff; color: #000; }
   .top .go:hover { background: var(--yellow); }
   .top :focus-visible { outline-color: #fff; }
@@ -117,23 +118,24 @@ const praise = (await quotes('Control Alter Delete')).find((q) => q.who.includes
   .been a::after { content: ''; position: absolute; inset: 0; }
   .been li:hover a { text-decoration: underline; text-decoration-thickness: 2px; }
 
-  .about .wide { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px 80px; align-items: start; }
+  .about .wide { display: grid; grid-template-columns: 240px 1.7fr 1fr; gap: 48px 56px; align-items: start; }
+  .me { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
   .about p { margin-top: 22px; }
-  figure { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: start; }
-  figure img { display: block; width: 100%; }
+  figure { display: grid; gap: 20px; }
+  figure img { display: block; width: 150px; }
   blockquote { margin-bottom: 10px; font-size: 21px; line-height: 1.4; }
 
   .invite { border-top: 2px solid #000; }
   .invite .wide { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px 80px; align-items: start; }
   .invite p { margin-top: 20px; }
 
-  @media (max-width: 1000px) { .about .wide, .invite .wide { grid-template-columns: 1fr; } }
+  @media (max-width: 1000px) { .about .wide, .invite .wide { grid-template-columns: 1fr; } .me { width: 200px; } figure { grid-template-columns: 150px 1fr; align-items: start; } }
   @media (max-width: 750px) {
     section { padding: 52px 0; } .wide { padding-inline: 22px; } h2 { font-size: 34px; } h3 { font-size: 25px; }
     .top { padding: 32px 0 52px; } .top h1 { font-size: 42px; } .top p, .game p, .formats { font-size: 19px; }
     .top .wide, .game .wide, .topics ul { grid-template-columns: 1fr; } .topics ul { gap: 36px; margin-top: 32px; }
     .game h2 { font-size: 52px; }
     .been li { grid-template-columns: 1fr 120px; gap: 6px 18px; align-items: start; padding: 22px 0; } .been li > p, .been li > div { grid-column: 1; } .been img { grid-column: 2; grid-row: 1 / span 2; } .been h3 { font-size: 24px; }
-    figure { grid-template-columns: 110px 1fr; gap: 18px; } blockquote { font-size: 19px; }
+    figure { grid-template-columns: 110px 1fr; gap: 18px; } figure img { width: 100%; } blockquote { font-size: 19px; }
   }
 </style>
