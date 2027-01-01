@@ -116,12 +116,15 @@ export const blogDate = (iso: string) =>
 
 /* ---------- Events ---------- */
 
+/** Events still in the Wix dashboard that the site leaves out. This one never took place. */
+const leftOut = ['ya-evening-at-the-cobham-bookshop'];
+
 export async function listEvents(): Promise<Raw[]> {
   const res = await read('POST', '/events/v3/events/query', {
     query: { paging: { limit: 100 } }, fields: ['DETAILS', 'REGISTRATION', 'TEXTS'],
   });
   const start = (e: Raw) => e.dateAndTimeSettings?.startDate ?? '';
-  return ((res.events ?? []) as Raw[]).sort((a, b) => start(b).localeCompare(start(a)));
+  return ((res.events ?? []) as Raw[]).filter((e) => !leftOut.includes(e.slug)).sort((a, b) => start(b).localeCompare(start(a)));
 }
 
 /** True once an event has finished. One with no date yet still counts as coming up. */
