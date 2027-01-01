@@ -109,7 +109,7 @@ export const listCategories = async () =>
 
 export const postImage = (post: Post) => {
   const media = post.media;
-  const video = media?.wixMedia?.videoV2?.thumbnail?.url ?? media?.wixMedia?.videoV2?.thumbnail?.id;
+  const video = media?.wixMedia?.videoV2?.posters?.[0]?.url;
   return media?.wixMedia?.image?.url ?? video ?? media?.embedMedia?.thumbnail?.url;
 };
 

@@ -36,7 +36,7 @@ const video = 'https://video.wixstatic.com/video/e9101d_d889246e564c445591745783
       <a class="skip" href="#main">Skip to content</a>
       <header class="site-header">
         <p class="wordmark">
-          <video muted loop playsinline autoplay poster="/images/wordmark.jpg" src={video} aria-hidden="true" tabindex="-1"></video>
+          <video muted loop playsinline autoplay src={video} aria-hidden="true" tabindex="-1"></video>
           <a href="/">{site.wordmark}</a>
         </p>
         <p class="tagline">{site.tagline}</p>
@@ -73,7 +73,7 @@ const video = 'https://video.wixstatic.com/video/e9101d_d889246e564c445591745783
         const menu = document.querySelector('.menu'), phone = matchMedia('(max-width: 750px)');
         const set = () => menu && (menu.open = !phone.matches);
         set(); phone.addEventListener('change', set);
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.wordmark video')?.pause();
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.wordmark video')?.remove();
       })();
     </script>
   </body>

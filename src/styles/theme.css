@@ -37,7 +37,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* Header */
 .site-header { position: relative; height: 373px; background: rgb(6 8 0); color: #fff; text-align: center; }
-.wordmark { position: absolute; inset: 0 0 auto; height: 232px; overflow: hidden; isolation: isolate; font: 700 183px/1 var(--display-font); letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
+.wordmark { position: absolute; inset: 0 0 auto; height: 232px; overflow: hidden; isolation: isolate; background: #777; font: 700 183px/1 var(--display-font); letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
 .wordmark video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* White letters on black, multiplied over the film: it only shows through the letters. */
 .wordmark a { position: absolute; inset: 0; display: grid; place-content: center; padding: 0 0 24px .13em; background: rgb(6 8 0); color: #fff; text-decoration: none; mix-blend-mode: multiply; text-shadow: 0 0 14px rgb(150 150 150 / .8); }
