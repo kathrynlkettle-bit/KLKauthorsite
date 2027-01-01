@@ -1,29 +1,119 @@
 ---
 import Base from '../layouts/Base.astro';
-import TalkCards from '../components/TalkCards.astro';
 import WixForm from '../components/WixForm.astro';
-import { FORMS } from '../lib/wix';
+import { FORMS, listTalks } from '../lib/wix';
 import { words } from '../lib/content';
 const w = await words('writers');
+// The "Talks" list in the Wix dashboard, where the audience group is "Writers". Priced services lead.
+const services = (await listTalks('Writers')).sort((a, b) => Number(!a.price) - Number(!b.price));
+const [lead, ...more] = w.paras('intro');
+const packages = [1, 2, 3].filter((n) => w.plain(`web.${n}.title`));
 ---
-<Base title="Editorial services" description="Get expert editorial feedback on your YA or speculative fiction with K.L. Kettle’s professional editing services. From query critiques to partial manuscript reviews and mentoring, receive industry-aware insights to refine your writing and submission materials. Book your session today!">
+<Base title="Editorial services" description="Get expert editorial feedback on your YA or speculative fiction with K.L. Kettle’s professional editing services. From query critiques to partial manuscript reviews and mentoring, receive industry-aware insights to refine your writing and submission materials. Book your session today!" bar>
   <section class="top">
-    <h1 class="display" set:html={w('title')} />
-    {w.paras('intro').map((p) => <p set:html={p} />)}
+    <div class="wide">
+      <h1 class="display" set:html={w('title')} />
+      <p set:html={lead} />
+      <ul class="jump">{[1, 2].map((n) => <li><a href={w.link(`jump.${n}`)} set:html={w(`jump.${n}`)} /></li>)}</ul>
+    </div>
+    <img src="/images/kat-writers.webp" width="1000" height="1072" alt="K.L. Kettle" />
   </section>
-  <TalkCards group="Writers" />
-  <section class="feedback">
-    <div class="inner"><h2 class="h1" set:html={w('form.title').replace('/', '/<wbr />')} /><div class="box"><WixForm id={FORMS.writerFeedback} next="/talks" /></div></div>
+
+  <section class="services" id="editorial">
+    <div class="wide">
+      <div>
+        <h2 class="display" set:html={w('services.title')} />
+        {more.map((p) => <p set:html={p} />)}
+      </div>
+      <ul>
+        {services.map((t) => (
+          <li>
+            <h3 class="display">{t.title}</h3>
+            {t.price ? <strong>£{t.price}</strong> : <strong><a href="#enquire" set:html={w('ask')} /></strong>}
+            <p>{t.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="web" id="websites">
+    <div class="wide">
+      <h2 class="display" set:html={w('web.title')} />
+      <p class="by" set:html={w('web.text')} />
+      <ul>
+        {packages.map((n) => (
+          <li>
+            <h3 class="display" set:html={w(`web.${n}.title`)} />
+            <strong set:html={w(`web.${n}.cost`)} />
+            <p set:html={w(`web.${n}.text`)} />
+          </li>
+        ))}
+      </ul>
+      <div class="end"><a class="go" href={w.link('web.button')} set:html={w('web.button')} /></div>
+    </div>
+  </section>
+
+  <section class="enquire" id="enquire">
+    <div class="wide">
+      <h2 class="display" set:html={w('enquire.title')} />
+      <div>
+        <WixForm id={FORMS.contact} />
+        <details>
+          <summary set:html={w('form.title')} />
+          <WixForm id={FORMS.writerFeedback} next="/talks" />
+        </details>
+      </div>
+    </div>
   </section>
 </Base>
 <style>
-  .top { width: 1120px; max-width: 100%; margin: 40px auto; background: var(--pink); color: #fff; padding: 80px 78px 66px 90px; line-height: 1.33; }
-  .top h1 { color: var(--yellow); text-align: center; line-height: 82px; margin-bottom: 23px; }
-  .top p + p { margin-top: 24px; }
-  .feedback { background: var(--ink); color: #fff; padding: 68px 0 56px; }
-  .inner { width: 910px; max-width: calc(100% - 40px); margin: 0 auto; display: flex; justify-content: space-between; }
-  .inner h2 { width: 300px; margin-top: 13px; }
-  .inner::before { content: ''; position: absolute; }
-  .box { width: 500px; max-width: 100%; padding: 24px; background: #fff; color: var(--ink); }
-  @media (max-width: 960px) { .top { margin: 0; padding: 32px 24px; font-size: 20px; } .inner { display: block; } .inner h2 { margin-bottom: 24px; } }
+  .wide { max-width: 1160px; margin-inline: auto; padding-inline: 40px; }
+  h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+  section { line-height: 1.55; }
+  ul { list-style: none; padding: 0; }
+  strong { font-size: 21px; font-weight: 600; white-space: nowrap; }
+
+  .top { display: grid; grid-template-columns: 1fr 36%; background: var(--pink); color: #fff; }
+  .top .wide { width: 100%; max-width: none; padding: 72px 56px 84px max(40px, calc(50vw - 540px)); align-self: center; }
+  .top img { width: 100%; height: 100%; min-height: 100%; object-fit: cover; object-position: 50% 20%; clip-path: ellipse(100% 118% at 100% 18%); }
+  .top h1 { font-size: 60px; }
+  .top p { margin-top: 24px; max-width: 62ch; font-size: 21px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .jump a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 22px; border: 2px solid #fff; color: #fff; font-weight: 600; text-decoration: none; }
+  .jump li:first-child a { background: #fff; color: #000; }
+  .jump a:hover { text-decoration: underline; }
+  .top :focus-visible, .web :focus-visible { outline-color: #fff; }
+
+  .services { padding: 76px 0 80px; }
+  .services .wide { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px 72px; align-items: start; }
+  .services h2, .web h2, .enquire h2 { font-size: 48px; }
+  .services h2 + p { margin-top: 18px; }
+  .services li { display: grid; grid-template-columns: 1fr auto; gap: 8px 28px; align-items: baseline; padding: 22px 0 24px; border-top: 4px solid var(--pink); }
+  h3 { font-size: 27px; }
+  li p { grid-column: 1 / -1; max-width: 62ch; }
+
+  .web { background: rgb(10 68 90); color: #fff; padding: 76px 0 80px; }
+  .web h2 { max-width: 17em; }
+  .by { margin-top: 18px; font-size: 21px; }
+  .web ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 48px; }
+  .web li { padding-top: 20px; border-top: 2px solid; }
+  .web li strong { display: block; margin: 6px 0 12px; }
+  .end { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 44px; }
+  .go { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 22px; background: #fff; color: #000; font-weight: 600; text-decoration: none; }
+  .go:hover { background: var(--yellow); }
+
+  .enquire { background: var(--yellow); padding: 76px 0 84px; }
+  .enquire .wide { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px 72px; align-items: start; }
+  details { margin-top: 48px; border-top: 2px solid #000; }
+  summary { padding: 16px 0; font-weight: 600; cursor: pointer; }
+
+  @media (max-width: 1000px) { .top { grid-template-columns: 1fr; } .top .wide { padding: 48px 40px 56px; } .top img { height: 380px; min-height: 0; clip-path: ellipse(85% 100% at 62% 100%); } .services .wide, .enquire .wide, .web ul { grid-template-columns: 1fr; } .web ul { gap: 32px; } }
+  @media (max-width: 750px) {
+    .wide { padding-inline: 22px; }
+    .top .wide { padding: 32px 22px 44px; } .top img { height: 300px; } .top h1 { font-size: 42px; } .top p { font-size: 19px; }
+    .jump { display: grid; }
+    .services, .web, .enquire { padding: 52px 0; }
+    .services h2, .web h2, .enquire h2 { font-size: 34px; } h3 { font-size: 25px; }
+  }
 </style>

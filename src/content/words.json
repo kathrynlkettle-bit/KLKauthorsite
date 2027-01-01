@@ -656,6 +656,128 @@
       "order": 30
     },
     {
+      "key": "writers.jump.1",
+      "page": "For Writers",
+      "what": "Top button: editorial services",
+      "text": "Editorial services",
+      "link": "#editorial",
+      "order": 22
+    },
+    {
+      "key": "writers.jump.2",
+      "page": "For Writers",
+      "what": "Top button: websites and marketing",
+      "text": "Websites and marketing",
+      "link": "#websites",
+      "order": 24
+    },
+    {
+      "key": "writers.services.title",
+      "page": "For Writers",
+      "what": "Heading above the editorial services",
+      "text": "Editorial services",
+      "order": 26
+    },
+    {
+      "key": "writers.ask",
+      "page": "For Writers",
+      "what": "Shown in place of a price when a service has none",
+      "text": "Get in touch",
+      "order": 28
+    },
+    {
+      "key": "writers.web.title",
+      "page": "For Writers",
+      "what": "Websites: heading",
+      "text": "Website design and low-cost marketing set-up for authors",
+      "order": 40
+    },
+    {
+      "key": "writers.web.text",
+      "page": "For Writers",
+      "what": "Websites: line under the heading",
+      "text": "By an author and industry leading marketing technologist.",
+      "order": 50
+    },
+    {
+      "key": "writers.web.1.title",
+      "page": "For Writers",
+      "what": "Websites: package 1, name",
+      "text": "Site and marketing check-up",
+      "order": 60
+    },
+    {
+      "key": "writers.web.1.text",
+      "page": "For Writers",
+      "what": "Websites: package 1, what you get",
+      "text": "A 90-minute call and a prioritised fix list.",
+      "order": 62
+    },
+    {
+      "key": "writers.web.1.cost",
+      "page": "For Writers",
+      "what": "Websites: package 1, price",
+      "text": "£195",
+      "order": 64
+    },
+    {
+      "key": "writers.web.2.title",
+      "page": "For Writers",
+      "what": "Websites: package 2, name",
+      "text": "Launch set-up",
+      "order": 70
+    },
+    {
+      "key": "writers.web.2.text",
+      "page": "For Writers",
+      "what": "Websites: package 2, what you get",
+      "text": "A small site, mailing list, tracked links and basic search set-up.",
+      "order": 72
+    },
+    {
+      "key": "writers.web.2.cost",
+      "page": "For Writers",
+      "what": "Websites: package 2, price",
+      "text": "£950",
+      "order": 74
+    },
+    {
+      "key": "writers.web.3.title",
+      "page": "For Writers",
+      "what": "Websites: package 3, name",
+      "text": "Full redesign",
+      "order": 80
+    },
+    {
+      "key": "writers.web.3.text",
+      "page": "For Writers",
+      "what": "Websites: package 3, what you get",
+      "text": "The whole site, a page per book, marketing set-up and a training session.",
+      "order": 82
+    },
+    {
+      "key": "writers.web.3.cost",
+      "page": "For Writers",
+      "what": "Websites: package 3, price",
+      "text": "from £1,950",
+      "order": 84
+    },
+    {
+      "key": "writers.web.button",
+      "page": "For Writers",
+      "what": "Websites: button",
+      "text": "Ask about your website",
+      "link": "#enquire",
+      "order": 95
+    },
+    {
+      "key": "writers.enquire.title",
+      "page": "For Writers",
+      "what": "Heading beside the enquiry form",
+      "text": "Tell me what you’re working on",
+      "order": 100
+    },
+    {
       "key": "feedback.title",
       "page": "Feedback",
       "what": "Heading",
