@@ -5,7 +5,6 @@ import WixForm from '../components/WixForm.astro';
 import { FORMS, img, listTalks } from '../lib/wix';
 import { words } from '../lib/content';
 const w = await words('services');
-const home = await words('home');
 // The "Talks" list in the Wix dashboard. Half-day and full-day visits lead; every other session follows.
 const talks = await listTalks('Schools & Festivals');
 const isVisit = (t: (typeof talks)[number]) => /\bday visit/i.test(t.title);
@@ -27,7 +26,7 @@ const sessions = talks.filter((t) => !isVisit(t));
         {visits.map((t) => (
           <li>
             <h2 class="display">{t.title}</h2>
-            <strong set:html={home('price.3.cost')} />
+            {t.price && <strong>£{t.price}</strong>}
             <p>{t.description}</p>
           </li>
         ))}

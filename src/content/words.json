@@ -213,22 +213,43 @@
       "key": "home.price.3.title",
       "page": "Home",
       "what": "Prices: third name",
-      "text": "Half or full day",
+      "text": "Half day in school",
       "order": 410
     },
     {
       "key": "home.price.3.text",
       "page": "Home",
       "what": "Prices: third description",
-      "text": "Assembly, workshops and a book signing, tailored to your year groups. (Rate provisional.)",
+      "text": "An assembly and one workshop, or two workshops, plus a book signing.",
       "order": 420
     },
     {
       "key": "home.price.3.cost",
       "page": "Home",
       "what": "Prices: third price",
-      "text": "from £275",
+      "text": "£275",
       "order": 430
+    },
+    {
+      "key": "home.price.4.title",
+      "page": "Home",
+      "what": "Prices: fourth name",
+      "text": "Full day in school",
+      "order": 432
+    },
+    {
+      "key": "home.price.4.text",
+      "page": "Home",
+      "what": "Prices: fourth description",
+      "text": "One assembly plus up to three workshops, with a book signing.",
+      "order": 434
+    },
+    {
+      "key": "home.price.4.cost",
+      "page": "Home",
+      "what": "Prices: fourth price",
+      "text": "£450",
+      "order": 436
     },
     {
       "key": "home.about.title",
@@ -565,7 +586,7 @@
       "key": "services.intro",
       "page": "Talks, Workshops, More",
       "what": "Introduction",
-      "text": "Looking to book a talk, workshop, or a full author visit for your school, library, or festival? Get in touch and I'll help you find the right fit. I work with SOA recommended rates for events and travel. Virtual events for £80/45 mins, £100 for 1hour in person visits, half-day and full-day visits start from £275.",
+      "text": "Looking to book a talk, workshop, or a full author visit for your school, library, or festival? Get in touch and I'll help you find the right fit. I work with SOA recommended rates for events and travel. Virtual events for £80/45 mins, £100 for 1hour in person visits, half-day visits are £275 and full-day visits are £450.",
       "order": 20
     },
     {
