@@ -1293,6 +1293,34 @@
       "order": 20
     },
     {
+      "key": "calendar.next",
+      "page": "Calendar",
+      "what": "Heading over events still to come",
+      "text": "Coming up",
+      "order": 30
+    },
+    {
+      "key": "calendar.past",
+      "page": "Calendar",
+      "what": "Heading over events that have happened",
+      "text": "Past events",
+      "order": 40
+    },
+    {
+      "key": "calendar.over",
+      "page": "Calendar",
+      "what": "Shown on the page of an event that has happened",
+      "text": "This event has already happened.",
+      "order": 50
+    },
+    {
+      "key": "calendar.back",
+      "page": "Calendar",
+      "what": "Link from an event back to this page",
+      "text": "All events",
+      "order": 60
+    },
+    {
       "key": "pricing.title",
       "page": "Plans & Pricing",
       "what": "Heading",
