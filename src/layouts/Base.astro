@@ -6,8 +6,8 @@ import '@fontsource-variable/nunito-sans';
 import '../styles/theme.css';
 import site from '../content/site.json';
 import { links, pageInfo, words } from '../lib/content';
-interface Props { title: string; fullTitle?: string; description?: string; image?: string; noindex?: boolean; bare?: boolean }
-const { fullTitle, image, noindex, bare } = Astro.props;
+interface Props { title: string; fullTitle?: string; description?: string; image?: string; noindex?: boolean; bare?: boolean; compact?: boolean }
+const { fullTitle, image, noindex, bare, compact } = Astro.props;
 const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
 const info = await pageInfo(path);
 const title = info.title || Astro.props.title;
@@ -41,7 +41,7 @@ const basket = Number(Astro.cookies.get('klk_basket')?.value) || 0;
   <body>
     {!bare && (
       <a class="skip" href="#main">Skip to content</a>
-      <header class="site-header">
+      <header class:list={['site-header', { compact }]}>
         <p class="wordmark">
           <a href="/">{w.plain('wordmark')}</a>
         </p>

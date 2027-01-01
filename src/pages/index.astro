@@ -2,167 +2,163 @@
 import Base from '../layouts/Base.astro';
 import Subscribe from '../components/Subscribe.astro';
 import { img, listPosts, postImage } from '../lib/wix';
-import { words, quotes } from '../lib/content';
+import { links, quotes, words } from '../lib/content';
 // If Wix is down, the home page still loads, just without the news.
 const news = (await listPosts().catch(() => [])).slice(0, 3);
-const waterstones = 'https://www.waterstones.com/book/the-boy-i-am/k-l-kettle/9781788951227';
-const foyles = 'https://www.foyles.co.uk/book/the-boy-i-am/k-l-kettle/9781788951227';
-const bookshop = 'https://uk.bookshop.org/p/books/the-boy-i-am-k-l-kettle/2466542?ean=9781788951227';
-const amazon = 'https://www.amazon.co.uk/Boy-Am-K-L-Kettle/dp/1788951220';
-const cad = {
-  waterstones: 'https://www.waterstones.com/book/control-alter-delete/k-l-kettle/9781788951234',
-  foyles: 'https://www.foyles.co.uk/book/control-alter-delete/k-l-kettle/9781788951234',
-  amazon: 'https://www.amazon.co.uk/Control-Alter-Delete-K-Kettle/dp/1788951239',
-};
-const shops = [
-  { name: 'Waterstones', src: '/images/waterstones.jpg', href: cad.waterstones, at: 'left:167px;top:95px', w: 408, h: 93 },
-  { name: 'Foyles', src: '/images/foyles.png', href: cad.foyles, at: 'left:225px;top:280px', w: 292, h: 67 },
-  { name: 'NetGalley', src: '/images/netgalley.jpg', at: 'left:685px;top:100px', w: 358, h: 67 },
-  { name: 'Amazon', src: '/images/amazon.png', href: cad.amazon, stars: 5, at: 'left:748px;top:206px', w: 251, h: 76 },
-];
-const reviews = [
-  { name: 'Waterstones', src: '/images/waterstones.jpg', href: waterstones, stars: 4.5, at: 'left:223px;top:32px', w: 408, h: 93 },
-  { name: 'Foyles', src: '/images/foyles.png', href: foyles, stars: 4, at: 'left:320px;top:235px', w: 206, h: 47 },
-  { name: 'Bookshop.org', src: '/images/bookshop-org.jpg', href: bookshop, at: 'left:678px;top:76px', w: 294, h: 67 },
-  { name: 'Amazon', src: '/images/amazon.png', href: amazon, stars: 4, at: 'left:699px;top:218px', w: 251, h: 76 },
-];
+const w = await words('home');
 const [visit] = await quotes('Home page, top');
 const [praise] = await quotes('Home page, bottom');
-const star = 'M12 1l3.2 7.5 8 .7-6.100 5.300 1.900 7.900L12 18.200 5 22.400l1.900-7.900L.8 9.200l8-.7z';
-const w = await words('home');
+// Each book sits beside both ways in: shops from Site links, school links from Site text.
+const books = await Promise.all([
+  { id: 'cad', title: 'Control Alter Delete', cover: '/images/control-alter-delete-cover.jpg', width: 416, height: 638, alt: 'Cover of Control Alter Delete: a kingfisher bursting out of splashes of colour' },
+  { id: 'boy', title: 'The Boy I Am', cover: '/images/the-boy-i-am-cover.jpg', width: 1042, height: 1600, alt: 'Cover of The Boy I Am: a figure in pink seen from behind, under red and gold rays' },
+].map(async (b) => ({
+  ...b,
+  read: [...await links(`Buy ${b.title}`), ...await links(`Buy from me: ${b.title}`)],
+  teach: [1, 2].map((n) => `${b.id}.teach.${n}`).filter((key) => w.plain(key)),
+})));
+const prices = [1, 2, 3].filter((n) => w.plain(`price.${n}.title`));
+const quoted = (s: string) => (/^["“]/.test(s) ? s : `“${s}”`);
+const away = (href?: string) => (href?.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 ---
-<Base title="Home">
-  <section class="hero">
-    <div class="canvas">
-      <h1 class="display" set:html={w('hero.title')} />
-      <a class="btn red visit" href={w.link('hero.button')} set:html={w('hero.button')} />
-      <p class="intro" set:html={w('hero.intro')} />
-      <figure class="quote">
-        <svg viewBox="0 0 48 38" width="42" aria-hidden="true"><path d="M0 10a10 10 0 1 1 20 0c0 13-6 22-15 28l-2-3c6-5 9-10 9-15A10 10 0 0 1 0 10z" /><path d="M0 10a10 10 0 1 1 20 0c0 13-6 22-15 28l-2-3c6-5 9-10 9-15A10 10 0 0 1 0 10z" transform="translate(27)" /></svg>
-        <blockquote>{visit?.quote}</blockquote>
-        <figcaption>{visit?.who}</figcaption>
-      </figure>
+<Base title="Home" compact>
+  <section class="top">
+    <div class="wide">
+      <h1 class="display" set:html={w('top.title')} />
+      <p set:html={w('top.text')} />
     </div>
   </section>
 
-  <section class="cad">
-    <div>
-      <h2 class="display" set:html={w('cad.title')} />
-      <p class="buttons">
-        <a class="btn teal" href={w.link('cad.visit')} set:html={w('cad.visit')} />
-        <a class="btn teal" href={w.link('cad.press')} target="_blank" rel="noopener" set:html={w('cad.press')} />
-      </p>
-      <div class="blurb">
-        {w.paras('cad.text').map((p) => <p set:html={p} />)}
+  <div class="books">
+    {books.map((b) => (
+      <section class={`book ${b.id}`} aria-label={b.title}>
+        <div class="inner">
+          <div class="pitch">
+            <div>
+              <h2 class="display" set:html={w(`${b.id}.question`)} />
+              <p><em>{b.title}</em>. <Fragment set:html={w(`${b.id}.hook`)} /></p>
+            </div>
+            <img src={b.cover} alt={b.alt} width={b.width} height={b.height} />
+          </div>
+          <div class="ways">
+            <div>
+              <h3 class="display" set:html={w('read.title')} />
+              <ul>{b.read.map((s) => <li><a href={s.href} {...away(s.href)}>{s.label}</a></li>)}</ul>
+            </div>
+            <div>
+              <h3 class="display" set:html={w('teach.title')} />
+              <ul>{b.teach.map((key) => <li><a href={w.link(key)} {...away(w.link(key))} set:html={w(key)} /></li>)}</ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="visits">
+    <div class="wide">
+      <div>
+        <h2 class="display" set:html={w('visits.title')} />
+        <p set:html={w('visits.text')} />
+        {visit && <figure><blockquote>{quoted(visit.quote)}</blockquote><figcaption>{visit.who}</figcaption></figure>}
+        <a class="go" href={w.link('visits.button')} set:html={w('visits.button')} />
       </div>
+      <ul class="prices">
+        {prices.map((n) => (
+          <li>
+            <h3 class="display" set:html={w(`price.${n}.title`)} />
+            <p set:html={w(`price.${n}.text`)} />
+            <strong set:html={w(`price.${n}.cost`)} />
+          </li>
+        ))}
+      </ul>
     </div>
-    <a class="cover" href="/talks"><img src="/images/control-alter-delete-cover.jpg" alt="Cover of 'Control Alter Delete' an illustrated kingfisher bird explosively flying from a rainbow of coloured splashes, superimposed with the title of the book with te author's name 'k.l.kettle' below." width="333" height="511" /></a>
   </section>
 
-  {[{ id: 'cad', list: shops, colour: 'var(--teal)', label: 'Where to buy Control Alter Delete' }].map((s) => (
-    <section class="logos" style={`background:${s.colour}`} aria-label={s.label}>
-      <ul>{s.list.map((l) => <li style={`${l.at};width:${l.w}px;--h:${l.h}px`}>
-        {l.stars && <p class="stars" role="img" aria-label={`${l.stars} stars`}>{Array.from({ length: Math.ceil(l.stars) }, (_, i) => <svg viewBox="0 0 24 24"><path d={star} fill="none" stroke="#ffe010" stroke-width="1.500" /><path d={star} fill="#ffe010" style={i + 1 > l.stars! ? 'clip-path:inset(0 50% 0 0)' : ''} /></svg>)}</p>}
-        {l.href ? <a href={l.href} target="_blank" rel="noopener"><img src={l.src} alt={l.name} width={l.w} height={l.h} /></a> : <img src={l.src} alt={l.name} width={l.w} height={l.h} />}
-      </li>)}</ul>
-    </section>
-  ))}
-
-  <section class="boy">
-    <img src="/images/the-boy-i-am-cover.jpg" alt="The Boy I Am cover" width="333" height="511" loading="lazy" />
+  <section class="about wide">
+    <img src="/images/headshot-2.jpg" alt="K.L. Kettle, smiling, with long hair, glasses and a dark roll-neck jumper" width="960" height="960" loading="lazy" />
     <div>
-      <h2 set:html={w('boy.title')} />
-      <div class="stack">
-        {w.paras('boy.text').map((p) => <p set:html={p} />)}
-      </div>
+      <h2 class="display" set:html={w('about.title')} />
+      {w.paras('about.text').map((p) => <p set:html={p} />)}
+      {praise && <figure><blockquote>{quoted(praise.quote)}</blockquote><figcaption>{praise.who}</figcaption></figure>}
+      {w.plain('about.press') && <p><a href={w.link('about.press')} {...away(w.link('about.press'))} set:html={w('about.press')} /></p>}
     </div>
   </section>
 
-  {[{ list: reviews, label: 'Where to buy The Boy I Am' }].map((s) => (
-    <section class="logos" style="background:rgb(36 35 35)" aria-label={s.label}>
-      <ul>{s.list.map((l) => <li style={`${l.at};width:${l.w}px;--h:${l.h}px`}>
-        {l.stars && <p class="stars" role="img" aria-label={`${l.stars} stars`}>{Array.from({ length: Math.ceil(l.stars) }, (_, i) => <svg viewBox="0 0 24 24"><path d={star} fill="none" stroke="#ffe010" stroke-width="1.500" /><path d={star} fill="#ffe010" style={i + 1 > l.stars! ? 'clip-path:inset(0 50% 0 0)' : ''} /></svg>)}</p>}
-        <a href={l.href} target="_blank" rel="noopener"><img src={l.src} alt={l.name} width={l.w} height={l.h} loading="lazy" /></a>
-      </li>)}</ul>
+  {news.length > 0 && (
+    <section class="news wide">
+      <h2 class="display" set:html={w('news.title')} />
+      <ul>
+        {news.map((p) => (
+          <li><a href={`/post/${p.slug}`}>{postImage(p) && <img src={img(postImage(p), 720, 480)} alt="" width="720" height="480" loading="lazy" />}<span>{p.title}</span></a></li>
+        ))}
+      </ul>
     </section>
-  ))}
-
-  <section class="news">
-    <h2 class="display" set:html={w('news.title')} />
-    <ul>
-      {news.map((p) => (
-        <li><a href={`/post/${p.slug}`}>{postImage(p) && <img src={img(postImage(p), 344, 258)} alt="" width="172" height="129" loading="lazy" />}<span>{p.title}</span></a></li>
-      ))}
-    </ul>
-    <iframe class="tiktok" src="https://www.tiktok.com/player/v1/7575168587749395734?music_info=1&description=1" title="TikTok video from K.L. Kettle" loading="lazy" allow="fullscreen"></iframe>
-  </section>
+  )}
 
   <section class="join"><Subscribe /></section>
-
-  <figure class="praise">
-    <blockquote>{praise?.quote}</blockquote>
-    <figcaption>{praise?.who}</figcaption>
-  </figure>
 </Base>
 <style>
-  .hero { background: #000; color: #fff; }
-  .canvas { position: relative; width: 980px; min-height: 588px; margin-inline: auto; padding: 31px 0 60px 35px; }
-  .visit, .quote { position: absolute; }
-  .hero h1 { width: 535px; font-size: 72px; font-weight: 700; line-height: 106px; }
-  .hero h1 :global(strong) { font-weight: inherit; }
-  .visit { left: 730px; top: 58px; width: 194px; height: 55px; }
-  .intro { margin-top: 47px; width: 495px; font-size: 22px; line-height: 48px; }
-  .quote { left: 578px; top: 241px; width: 347px; height: 211px; padding: 30px 50px; background: #fff; color: var(--ink); text-align: center; font: 700 15px/25px var(--plain-font); }
-  .quote blockquote { color: var(--dark-red); font-weight: 400; font-size: 14px; line-height: 17.5px; margin: 14px 0 12px; }
-  .cad { display: flex; justify-content: space-between; width: 1009px; max-width: 100%; margin: 0 auto; translate: 14px 0; padding: 57px 0 26px; }
-  .cad > div { width: 575px; }
-  .cad h2 { margin-left: 31px; font-size: 56px; line-height: 82px; letter-spacing: 2.8px; white-space: nowrap; }
-  .buttons { display: flex; gap: 12px; margin: 93px 0 30px 32px; }
-  .buttons .btn { min-height: 57px; min-width: 176px; padding-inline: 48px; }
-  .blurb { color: var(--teal); }
-  .cover { margin-top: 57px; }
-  .logos { overflow: hidden; }
-  .logos ul { position: relative; width: 1280px; height: 400px; margin: 0 0 0 calc(50% - 640px); padding: 0; list-style: none; }
-  .logos li { position: absolute; line-height: 0; text-align: center; }
-  .logos a { display: block; }
-  .logos img { display: block; object-fit: cover; height: var(--h); }
-  .stars { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; }
-  .stars svg { width: 50px; }
-  .boy { background: var(--pink); color: #fff; letter-spacing: .9px; }
-  .boy { display: grid; grid-template-columns: 333px minmax(0, 580px); gap: 113px; align-items: start; justify-content: center; padding: 70px 0 39px; }
-  .boy > img { margin-top: 44px; width: 333px; height: 511px; object-fit: cover; }
-  .boy h2 { font-size: 56px; font-weight: 600; letter-spacing: 2.8px; text-align: center; margin: 0 20px 37px 0; }
-  .news { position: relative; width: 980px; max-width: 100%; height: 769px; margin: 0 auto; }
-  .news h2 { position: absolute; left: 15px; top: 16px; font-size: 56px; letter-spacing: 2.8px; line-height: 82px; }
-  .news ul { position: absolute; left: 51px; top: 158px; width: 421px; padding: 0; list-style: none; display: grid; gap: 32px; }
-  .news li a { display: flex; height: 129px; border: 1px solid rgb(195 192 192 / .82); text-decoration: none; font-size: 20px; line-height: 27px; overflow: hidden; }
-  .news li img { width: 172px; object-fit: cover; flex: none; }
-  .news li span { padding: 24px 19px; }
-  .tiktok { position: absolute; left: 527px; top: 169px; width: 403px; height: 550px; border: 0; }
-  .join { width: 920px; max-width: calc(100% - 40px); margin: 0 auto; padding: 84px 0 108px; }
-  .praise { text-align: center; padding: 51px 20px 42px; }
-  .praise blockquote { font-size: 56px; line-height: 70px; width: 780px; max-width: 100%; margin: 0 auto 38px; color: var(--heading); }
-  .praise figcaption { font-size: 34px; line-height: 42.5px; width: 430px; max-width: 100%; margin: 0 auto; font-weight: 300; }
-  @media (max-width: 1040px) { .cad { translate: none; } }
+  .wide { max-width: 1160px; margin-inline: auto; padding-inline: 40px; }
+  h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+  section { line-height: 1.55; }
+
+  .top { background: #000; color: #fff; padding: 20px 0 40px; }
+  .top .wide { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px 56px; align-items: end; }
+  .top h1 { font-size: 54px; }
+
+  .books { display: grid; grid-template-columns: 1fr 1fr; }
+  .book { padding: 52px 48px 56px; color: #fff; }
+  .cad { background: rgb(10 68 90); } .boy { background: rgb(168 36 107); }
+  .inner { max-width: 492px; } .cad .inner { margin-left: auto; }
+  .pitch { display: grid; grid-template-columns: 1fr 180px; gap: 28px; align-items: start; min-height: 276px; }
+  .pitch h2 { font-size: 42px; } .pitch p { margin-top: 16px; }
+  .pitch img { display: block; width: 100%; }
+  .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 36px; }
+  .ways h3 { font-size: 28px; margin-bottom: 8px; }
+  ul { list-style: none; padding: 0; }
+  .ways a { display: block; padding: 10px 0; border-top: 1px solid rgb(255 255 255 / .5); line-height: 1.4; }
+  .ways a:hover { text-decoration-thickness: 3px; }
+  .book :focus-visible { outline-color: #fff; }
+
+  .visits { background: var(--yellow); padding: 64px 0; }
+  .visits .wide { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
+  .visits h2 { font-size: 48px; margin-bottom: 12px; }
+  blockquote { font-size: 22px; line-height: 1.4; margin: 22px 0 6px; }
+  .go { display: inline-flex; align-items: center; min-height: 48px; margin-top: 24px; padding: 8px 22px; background: #000; color: #fff; font-weight: 600; text-decoration: none; }
+  .go:hover { background: var(--deep-teal); }
+  .visits :focus-visible { outline-color: #000; }
+  .prices li { display: grid; grid-template-columns: 190px 1fr 110px; gap: 6px 28px; align-items: baseline; padding: 20px 0; border-top: 2px solid; }
+  .prices h3 { font-size: 25px; }
+  .prices strong { font-size: 21px; font-weight: 600; text-align: right; white-space: nowrap; }
+
+  .about { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: start; padding-block: 72px; }
+  .about h2, .news h2 { font-size: 38px; margin-bottom: 14px; }
+  .about p { max-width: 60ch; } .about p + p { margin-top: 12px; }
+  .about figure { margin-bottom: 18px; max-width: 60ch; }
+
+  .news { padding-bottom: 40px; }
+  .news ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .news a { text-decoration: none; } .news a:hover { text-decoration: underline; }
+  .news img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 12px; }
+  .join { width: 920px; max-width: calc(100% - 40px); margin: 0 auto; padding: 40px 0 72px; }
+
   @media (max-width: 1000px) {
-    .canvas { width: auto; min-height: 0; display: flex; flex-direction: column; align-items: center; padding: 20px 0 60px; gap: 20px; }
-    .visit, .quote { position: static; }
-    .hero h1 { width: 100%; padding: 0 32px; font-size: 52px; line-height: 74px; }
-    .quote { width: 100%; height: auto; order: 1; } .intro { order: 2; width: auto; margin-top: 0; padding: 0 46px; line-height: 1.6; }
-    .visit { width: 250px; }
-    .cad { display: block; translate: none; padding: 48px 24px; } .cad > div { width: auto; }
-    .cad h2 { margin: 0; white-space: normal; text-align: center; font-size: 46px; line-height: 64px; }
-    .buttons { margin: 30px 0; } .buttons .btn { flex: 1; min-width: 0; padding-inline: 8px; font-size: 18px; }
-    .cover img { display: block; width: 100%; margin-top: 30px; }
-    .blurb { font-size: 14px; line-height: 23px; }
-    /* The old phone layout left out the shop logos and The Boy I Am, and put the sign-up before the news. */
-    .logos, .boy { display: none; }
-    :global(main) { display: flex; flex-direction: column; } .join { order: 1; width: 100%; } .news { order: 2; } .praise { order: 3; }
-    .news { height: auto; padding: 40px 24px; } .news > * { position: static !important; max-width: 100%; }
-    .news ul { width: auto; margin: 24px 0; }
-    .tiktok { display: block; margin: 0 auto; }
-    .news { display: grid; } .news h2, .news ul { grid-column: 1; } .news ul { order: 1; } .news li a { justify-content: space-between; } .news li img { order: 1; width: 68px; height: 68px; margin: 15px; } .news li span { padding: 15px; }
-    .join { padding: 40px 0; }
-    .praise blockquote { font-size: 32px; line-height: 1.3; } .praise figcaption { font-size: 22px; line-height: 1.3; }
+    .top .wide, .books, .visits .wide { grid-template-columns: 1fr; }
+    .book { padding-inline: 40px; } .inner { max-width: none; }
+  }
+  @media (max-width: 750px) {
+    .wide { padding-inline: 22px; }
+    .top { padding: 8px 0 30px; } .top h1 { font-size: 38px; }
+    .book { padding: 36px 22px 40px; }
+    .pitch { grid-template-columns: 1fr 124px; gap: 18px; min-height: 0; } .pitch h2 { font-size: 31px; }
+    .ways { gap: 20px; margin-top: 26px; }
+    .visits { padding: 44px 0; } .visits .wide { gap: 28px; } .visits h2 { font-size: 36px; }
+    .prices li { grid-template-columns: 1fr auto; } .prices p { grid-column: 1 / -1; grid-row: 2; }
+    .about { grid-template-columns: 1fr; gap: 24px; padding-block: 48px; } .about > img { width: 180px; }
+    .about h2, .news h2 { font-size: 32px; }
+    .news ul { grid-template-columns: 1fr; gap: 0; }
+    .news a { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--grey); }
+    .news img { margin: 0; }
   }
 </style>
