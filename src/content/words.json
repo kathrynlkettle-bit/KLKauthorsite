@@ -171,7 +171,7 @@
       "key": "home.visits.text",
       "page": "Home",
       "what": "School visits: text",
-      "text": "Part storytelling, part how-a-book-gets-made, part honest conversation about the ideas that actually matter to your students.",
+      "text": "Part storytelling, part how-a-book-gets-made, part honest conversation about the ideas that actually matter to your students.\n\nNew prices for 2027.",
       "order": 330
     },
     {
@@ -200,7 +200,7 @@
       "key": "home.price.1.cost",
       "page": "Home",
       "what": "Prices: first price",
-      "text": "£120",
+      "text": "£100",
       "order": 370
     },
     {
@@ -608,7 +608,7 @@
       "key": "services.fees",
       "page": "Talks, Workshops, More",
       "what": "Small print under the half-day and full-day visits",
-      "text": "Virtual events are £120 for up to 60 minutes.",
+      "text": "Virtual events are £100 for up to 60 minutes.\nNew prices for 2027.",
       "order": 22
     },
     {
