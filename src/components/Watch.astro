@@ -1,0 +1,67 @@
+---
+// Videos of Kat speaking. Nothing comes from YouTube until someone presses play.
+import { videos, VIDEO_LISTS } from '../lib/videos';
+interface Props { list: (typeof VIDEO_LISTS)[number]; title: string }
+const list = await videos(Astro.props.list);
+---
+{list.length > 0 && (
+  <section class="watch" id="watch">
+    <div class:list={['wide', { one: list.length === 1, three: list.length === 3 }]}>
+      <h2 class="display" set:html={Astro.props.title} />
+      <ul>
+        {list.map((v) => (
+          <li>
+            <a class="play" href={v.href} data-video={v.id} data-title={v.title} target="_blank" rel="noopener">
+              <span class="still"><img src={`/video-image/${v.id}.jpg`} alt="" width="1280" height="720" loading="lazy" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg></span>
+              <span class="name"><span class="sr">Play video: </span>{v.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+<script>
+  // Without this script, the link opens the video on YouTube.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-video]').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const { video, title } = a.dataset;
+    const player = document.createElement('iframe');
+    player.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0`;
+    player.title = title ?? '';
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    const name = document.createElement('p');
+    name.className = 'name';
+    name.textContent = title ?? '';
+    a.replaceWith(player, name);
+    player.focus();
+  }));
+</script>
+<style>
+  .watch { background: #000; color: #fff; padding: 72px 0; line-height: 1.55; }
+  .wide { max-width: 1160px; margin-inline: auto; padding-inline: 40px; }
+  h2 { font-size: 48px; line-height: 1.12; }
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 48px; margin-top: 32px; padding: 0; list-style: none; }
+  .one { display: grid; grid-template-columns: 1fr 2.6fr; gap: 32px 64px; align-items: start; }
+  .one ul { grid-template-columns: 1fr; margin-top: 0; }
+  .three ul { grid-template-columns: 2fr 1fr; gap: 32px 48px; }
+  .three li:first-child { grid-row: 1 / span 2; }
+  .play { display: block; text-decoration: none; }
+  .still { position: relative; display: block; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+  .still img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .still svg { position: absolute; left: 0; bottom: 0; width: 76px; height: 76px; padding: 18px; background: var(--yellow); fill: #000; }
+  .play:hover .still svg { background: #fff; }
+  .play:hover .name { text-decoration: underline; }
+  .watch :global(.name) { display: block; margin-top: 14px; font-size: 21px; font-weight: 600; }
+  .watch :global(iframe) { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+  .watch :focus-visible { outline-color: #fff; }
+  @media (max-width: 750px) {
+    .watch { padding: 52px 0; } .wide { padding-inline: 22px; } h2 { font-size: 34px; }
+    ul, .one, .three ul { grid-template-columns: 1fr; } .three li:first-child { grid-row: auto; } .one { gap: 24px; }
+    .still svg { width: 60px; height: 60px; padding: 14px; }
+    .watch :global(.name) { font-size: 19px; }
+  }
+</style>

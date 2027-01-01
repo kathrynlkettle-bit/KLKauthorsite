@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ChoiceBar from '../components/ChoiceBar.astro';
+import Watch from '../components/Watch.astro';
 import WixForm from '../components/WixForm.astro';
 import { FORMS, img, listTalks } from '../lib/wix';
 import { words } from '../lib/content';
@@ -29,6 +30,8 @@ const sessions = talks.filter((t) => !t.price);
       ))}
     </ul>
   </section>
+
+  <Watch list="Videos: Talks" title={w('watch.title')} />
 
   {fees.length > 0 && (
     <section class="fees" id="fees">
