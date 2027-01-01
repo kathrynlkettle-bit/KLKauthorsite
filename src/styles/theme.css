@@ -36,12 +36,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn.caps { background: var(--deep-teal); font: 700 13px/1.15 var(--small-font); letter-spacing: 2.6px; text-transform: uppercase; }
 
 /* Header */
-.site-header { position: relative; height: 373px; background: rgb(6 8 0); color: #fff; text-align: center; }
-.wordmark { position: absolute; inset: 0 0 auto; height: 232px; overflow: hidden; isolation: isolate; background: #777; font: 700 183px/1 var(--display-font); letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
-.wordmark video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* White letters on black, multiplied over the film: it only shows through the letters. */
-.wordmark a { position: absolute; inset: 0; display: grid; place-content: center; padding: 0 0 24px .13em; background: rgb(6 8 0); color: #fff; text-decoration: none; mix-blend-mode: multiply; text-shadow: 0 0 14px rgb(150 150 150 / .8); }
-.wordmark::after { content: ''; position: absolute; inset: 0; background: rgb(61 155 233 / .46); mix-blend-mode: multiply; pointer-events: none; }
+.site-header { position: relative; height: 373px; background: #000; color: #fff; text-align: center; }
+.wordmark { position: absolute; inset: 0 0 auto; height: 232px; overflow: hidden; font: 700 183px/1 var(--display-font); letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
+.wordmark a { position: absolute; inset: 0; display: grid; place-content: center; padding: 0 0 24px .13em; color: #fff; text-decoration: none; }
 .tagline { position: absolute; top: 243px; left: 50%; width: min(940px, 100% - 40px); translate: -50% 0; border-top: 1px solid rgb(0 167 193 / .85); padding-top: 18px; font-size: 20px; letter-spacing: .03em; }
 .menu { position: absolute; inset: 305px 0 auto; }
 .menu summary { display: none; }
@@ -52,7 +49,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .menu a:hover, .menu a[aria-current] { color: rgb(236 106 10); }
 .menu li ul { display: none; position: absolute; z-index: 5; left: 50%; translate: -50% 0; background: rgb(6 8 0); padding: 8px; white-space: nowrap; }
 .menu li:is(:hover, :focus-within) > ul { display: block; }
-.basket { position: absolute; z-index: 3; top: 343px; left: calc(50% + 455px); width: 30px; color: var(--teal); line-height: 0; }
+.basket { position: absolute; z-index: 3; top: 300px; left: calc(50% + 455px); width: 30px; color: var(--teal); line-height: 0; }
 .basket span { position: absolute; inset: 24px 0 auto; text-align: center; color: #fff; font: 14px/1 var(--plain-font); }
 
 /* Footer and the "Get in touch" button */
@@ -80,7 +77,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .wordmark { height: 92px; }
   .wordmark a { padding-bottom: 0; }
   .tagline { top: 100px; border-top: 0; border-bottom: 1px solid rgb(0 167 193 / .85); padding: 0 16px 6px; text-align: left; }
-  .basket { top: 152px; left: 34px; right: auto; width: 38px; }
+  .basket { top: 154px; left: 34px; right: auto; width: 38px; }
   .basket span { top: 28px; font-size: 18px; }
   .menu { inset: 152px 0 auto; z-index: 6; }
   .menu summary { display: grid; place-content: center; width: 44px; height: 44px; margin: 4px 20px 0 auto; list-style: none; cursor: pointer; }

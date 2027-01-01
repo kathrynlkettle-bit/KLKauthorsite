@@ -5,9 +5,6 @@ const API = 'https://www.wixapis.com';
 /** Public id of the "KLK author site (git)" headless client in the Wix dashboard. Not a secret. */
 const CLIENT_ID: string = import.meta.env.PUBLIC_WIX_CLIENT_ID || 'd67a0b44-876f-421f-b29e-d1b4d22d723c';
 
-/** Files uploaded to the Wix dashboard (school resources and so on) are served from here. */
-export const WIX_FILES = 'https://102f69fa-774c-4383-adf2-f98d3e644d84.usrfiles.com';
-
 export type Raw = Record<string, any>;
 interface Tokens { access: string; refresh: string; expires: number }
 

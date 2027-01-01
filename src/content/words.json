@@ -60,7 +60,7 @@
     {
       "key": "home.hero.title",
       "page": "Home",
-      "what": "Top banner: heading. **Bold** is the red part",
+      "what": "Top banner: heading. **Bold** goes on its own line on computers",
       "text": "Stories that start **something**",
       "order": 10
     },
@@ -882,28 +882,6 @@
       "text": "Back to site",
       "order": 20,
       "link": "/"
-    },
-    {
-      "key": "guest.title",
-      "page": "Guest Area",
-      "what": "Heading",
-      "text": "Guest Area",
-      "order": 10
-    },
-    {
-      "key": "guest.text",
-      "page": "Guest Area",
-      "what": "Text",
-      "text": "This page is for event guests. Please get in touch for the materials.",
-      "order": 20
-    },
-    {
-      "key": "guest.button",
-      "page": "Guest Area",
-      "what": "Button",
-      "text": "Get in touch",
-      "order": 30,
-      "link": "/contact-8"
     },
     {
       "key": "ordered.title",

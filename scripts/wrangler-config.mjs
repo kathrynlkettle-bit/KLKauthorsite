@@ -23,6 +23,8 @@ const config = {
   workers_dev: true,
   kv_namespaces: named('kv'),
   images: named('images')[0],
+  // Cloudflare builds branches other than the live one with `wrangler preview`, which needs this.
+  previews: { images: named('images')[0] },
   assets: { directory: 'assets', ...named('assets')[0] },
 };
 await writeFile(`${build}/wrangler.json`, JSON.stringify(config, null, 2));
